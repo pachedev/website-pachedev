@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- CTA compacto para cerrar el artículo. Versión inline del
+         pdev_website.s_pdev_cta_banner, que es un snippet de estructura y no
+         cabe dentro del contenido de un blog.post. -->
+    <template id="s_pdev_blog_cta" name="PDEV Blog CTA">
+        <section class="s_pdev_blog_cta pdev-blog-cta my-4" data-name="CTA">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                    <h5 class="fw-semibold mb-1">¿Tienes un proyecto en mente?</h5>
+                    <p class="mb-0">Cuéntame qué necesitas y vemos cómo resolverlo.</p>
+                </div>
+                <a href="/contact" class="btn btn-primary flex-shrink-0">Hablemos <i class="fa fa-arrow-right ms-1"/></a>
+            </div>
+        </section>
+    </template>
+
+</odoo>

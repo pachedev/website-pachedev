@@ -1,0 +1,321 @@
+//
+// Pachedev — Estilos de snippets propios (s_pdev_*)
+//
+
+.pdev-link {
+    font-weight: 600;
+    color: var(--pdev-primary);
+    text-decoration: none;
+
+    i {
+        transition: transform var(--pdev-transition);
+    }
+
+    &:hover i {
+        transform: translateX(3px);
+    }
+}
+
+.s_pdev_hero {
+    .pdev-hero-highlights small {
+        color: var(--pdev-text);
+        font-weight: 500;
+    }
+
+    .pdev-hero-image {
+        max-height: 480px;
+        object-fit: cover;
+    }
+}
+
+.s_pdev_stats_band .pdev-stats-band {
+    border-radius: var(--pdev-radius-lg);
+    box-shadow: var(--pdev-shadow-md);
+}
+
+.s_pdev_cta_banner .pdev-cta-banner {
+    border-radius: var(--pdev-radius-lg);
+    border: 1px solid var(--pdev-border);
+}
+
+// ── Proceso de trabajo (stepper: iconos unidos por una línea) ─────────────
+// Cada columna dibuja el tramo que va del icono anterior al suyo, a la altura
+// del centro del icono (relativo a la columna, no al row → sin desfase por el
+// gutter). El fondo sólido del icono "corta" la línea dando continuidad.
+@media (min-width: 992px) {
+    .pdev-process>[class*="col"] {
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 2rem; // centro vertical del icono (4rem de alto, al top de la columna)
+            left: -50%; // arranca en el centro de la columna anterior
+            width: 100%; // llega al centro de esta columna
+            height: 2px;
+            background-color: var(--pdev-border);
+            z-index: 0;
+        }
+
+        &:first-child::before {
+            display: none; // el primer paso no tiene tramo previo
+        }
+    }
+}
+
+.pdev-process-icon {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    border: 1px solid var(--pdev-border);
+    background-color: var(--pdev-surface);
+    color: var(--pdev-primary);
+    font-size: 1.25rem;
+    box-shadow: var(--pdev-shadow-sm);
+}
+
+// ── Testimonios ───────────────────────────────────────────────────────────
+.pdev-testimonial-logo {
+    max-height: 2.5rem;
+    max-width: 6rem;
+    object-fit: contain;
+}
+
+// Carrusel de testimonios del Home: scroll-snap (sin JS).
+// Móvil 1 por vista · Desktop 2. Swipe/scroll horizontal.
+.pdev-testimonials-carousel {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: .75rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pdev-border) transparent;
+
+    &::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: var(--pdev-border);
+        border-radius: var(--pdev-radius-pill);
+    }
+
+    // Un solo testimonio: ocupa todo el ancho sin scroll
+    &[data-single="true"] .pdev-testimonial-slide {
+        flex-basis: 100%;
+    }
+}
+
+.pdev-testimonial-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+
+    @media (min-width: 992px) {
+        flex: 0 0 calc(50% - .75rem);
+    }
+}
+
+// ── Footer (mockup: oscuro, 5 columnas, barra de copyright) ──────────────
+.pdev-footer {
+    .pdev-footer-logo {
+        max-height: 2.25rem;
+    }
+
+    .pdev-footer-title {
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: #FFFFFF;
+        margin-bottom: 1rem;
+    }
+
+    ul a {
+        color: #A9B4C7;
+        font-size: .875rem;
+        text-decoration: none;
+        transition: color var(--pdev-transition);
+
+        &:hover {
+            color: #FFFFFF;
+        }
+    }
+
+    .pdev-footer-social a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, .15);
+        color: #A9B4C7;
+        transition: all var(--pdev-transition);
+
+        &:hover {
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, .4);
+        }
+    }
+
+    .pdev-footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+}
+
+// Barra de copyright nativa integrada al footer dark del mockup.
+// No ocultarla: el back-to-top nativo se centra sobre ella (h-0 wrapper);
+// sin la barra, el botón cuelga fuera del footer y deja franja blanca.
+.o_footer .o_footer_copyright {
+    background-color: var(--pdev-dark);
+    color: #A9B4C7;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+
+    a {
+        color: #A9B4C7;
+
+        &:hover {
+            color: #FFFFFF;
+        }
+    }
+}
+
+// ── Selector de idioma discreto (header claro / footer oscuro) ────────────
+.pdev-lang-selector {
+    .dropdown-toggle {
+        color: var(--pdev-text);
+        font-weight: 600;
+        font-size: .8125rem;
+
+        &::after {
+            margin-left: .3rem;
+        }
+    }
+
+    .dropdown-menu {
+        min-width: auto;
+        border-color: var(--pdev-border);
+        box-shadow: var(--pdev-shadow-md);
+    }
+}
+
+.o_footer_copyright .pdev-lang-selector .dropdown-toggle {
+    color: #A9B4C7;
+
+    &:hover {
+        color: #FFFFFF;
+    }
+}
+
+// ── Chips de tecnología (mientras no hay logos definitivos) ──────────────
+.pdev-tech-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem 1rem;
+    border-radius: var(--pdev-radius-pill);
+    border: 1px solid var(--pdev-border);
+    background-color: var(--pdev-background);
+    color: var(--pdev-primary);
+    font-weight: 600;
+    font-size: .875rem;
+    line-height: 1.2;
+    transition: border-color var(--pdev-transition), background-color var(--pdev-transition);
+
+    &:hover {
+        border-color: var(--pdev-secondary);
+        background-color: var(--pdev-surface);
+    }
+}
+
+// Variante compacta para listas densas de tecnologías (detalles y cards)
+.pdev-tech-chip-sm {
+    padding: .3rem .75rem;
+    font-size: .8125rem;
+    font-weight: 500;
+}
+
+// Fondo blanco + ajuste de brillo/contraste/saturación para atenuar el gris
+.pdev-filter-image {
+    background: #fff;
+    filter: brightness(1.12) contrast(1.08) saturate(1.03);
+    transition: filter .3s ease;
+}
+
+// ── Barras de habilidades (Sobre mí) ─────────────────────────────────────
+.pdev-skill {
+    .progress {
+        height: .375rem;
+        border-radius: var(--pdev-radius-pill);
+        background-color: var(--pdev-border);
+    }
+
+    .progress-bar {
+        background-color: var(--pdev-primary);
+        border-radius: var(--pdev-radius-pill);
+    }
+}
+
+// ── Portfolio ─────────────────────────────────────────────────────────────
+.pdev-project-cover {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.pdev-fact {
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+    padding-bottom: .875rem;
+    margin-bottom: .875rem;
+    border-bottom: 1px solid var(--pdev-border);
+
+    >i {
+        color: var(--pdev-primary);
+        margin-top: .2rem;
+    }
+
+    &:last-child,
+    &.mb-0 {
+        border-bottom: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+}
+
+// ── Timeline vertical (trayectoria profesional) ──────────────────────────
+.pdev-timeline {
+    position: relative;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--pdev-border);
+
+    .pdev-timeline-item {
+        position: relative;
+        padding-bottom: 2rem;
+
+        &:last-child {
+            padding-bottom: 0;
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: -1.5rem;
+            top: .35rem;
+            width: .75rem;
+            height: .75rem;
+            border-radius: 50%;
+            background-color: var(--pdev-primary);
+            transform: translateX(-50%);
+            margin-left: 1px;
+        }
+    }
+}

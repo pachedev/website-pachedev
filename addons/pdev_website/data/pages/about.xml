@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="view_page_sobre_mi" model="ir.ui.view">
+        <field name="name">Sobre mí</field>
+        <field name="type">qweb</field>
+        <field name="key">pdev_website.page_sobre_mi</field>
+        <field name="arch" type="xml">
+<t t-name="pdev_website.page_sobre_mi">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+
+            <!-- Hero con foto -->
+            <section class="o_cc o_cc1 pt56 pb56">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-12 col-lg-6">
+                            <span class="pdev-badge mb-3">Sobre mí</span>
+                            <h1 class="display-5 fw-bold mb-2">Hola, soy Gerardo Pacheco</h1>
+                            <p class="fw-semibold text-o-color-2 mb-3">Software Engineer | Odoo Expert | Building business solutions</p>
+                            <p>Ingeniero en Sistemas Computacionales con más de 8 años de experiencia diseñando y desarrollando soluciones de software que impulsan la eficiencia y el crecimiento de las empresas.</p>
+                            <p class="mb-4">Me especializo en Odoo, Python, automatización de procesos y arquitecturas en la nube. Me apasiona resolver problemas complejos y convertir ideas en soluciones tecnológicas reales que generan impacto.</p>
+                            <div class="row g-3 text-center">
+                                <div class="col-6 col-lg-3"><i class="fa fa-bolt fa-lg text-o-color-1 d-block mb-2"></i><small class="fw-medium">Enfocado en soluciones reales</small></div>
+                                <div class="col-6 col-lg-3"><i class="fa fa-users fa-lg text-o-color-1 d-block mb-2"></i><small class="fw-medium">Trabajo en equipo y liderazgo</small></div>
+                                <div class="col-6 col-lg-3"><i class="fa fa-code fa-lg text-o-color-1 d-block mb-2"></i><small class="fw-medium">Código limpio y escalable</small></div>
+                                <div class="col-6 col-lg-3"><i class="fa fa-line-chart fa-lg text-o-color-1 d-block mb-2"></i><small class="fw-medium">Mejora continua e innovación</small></div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 text-center mt-5 mt-lg-0">
+                            <img src="/pdev_website/static/src/img/about_hero.png" class="img-fluid pdev-hero-image pdev-filter-image" alt="Gerardo Pacheco"/>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Qué me define + métricas -->
+            <section class="o_cc o_cc2 pt56 pb56">
+                <div class="container">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-12 col-lg-6">
+                            <span class="pdev-badge mb-3">Qué me define</span>
+                            <h2 class="mb-3">Pasión por la tecnología, compromiso con los resultados</h2>
+                            <p class="mb-4">Creo en el poder de la tecnología para transformar negocios. Mi enfoque combina conocimiento técnico, pensamiento estratégico y metodologías ágiles para entregar soluciones de alto valor.</p>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2"><i class="fa fa-check-circle text-o-color-1 me-2"></i>Pensamiento analítico y resolución de problemas complejos</li>
+                                <li class="mb-2"><i class="fa fa-check-circle text-o-color-1 me-2"></i>Comunicación clara y trabajo colaborativo</li>
+                                <li class="mb-2"><i class="fa fa-check-circle text-o-color-1 me-2"></i>Metodologías ágiles y gestión de proyectos</li>
+                                <li class="mb-0"><i class="fa fa-check-circle text-o-color-1 me-2"></i>Orientación a resultados y mejora continua</li>
+                            </ul>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <div class="row g-3">
+                                <div class="col-6"><div class="pdev-card p-4 h-100"><i class="fa fa-smile-o fa-lg text-o-color-1 mb-2 d-block"></i><h4 class="mb-1">+40%</h4><small>reducción promedio en tiempos de procesos</small></div></div>
+                                <div class="col-6"><div class="pdev-card p-4 h-100"><i class="fa fa-money fa-lg text-o-color-1 mb-2 d-block"></i><h4 class="mb-1">+35%</h4><small>reducción de costos operativos lograda</small></div></div>
+                                <div class="col-6"><div class="pdev-card p-4 h-100"><i class="fa fa-building-o fa-lg text-o-color-1 mb-2 d-block"></i><h4 class="mb-1">+5</h4><small>empresas transformadas con automatización (RPA)</small></div></div>
+                                <div class="col-6"><div class="pdev-card p-4 h-100"><i class="fa fa-bar-chart fa-lg text-o-color-1 mb-2 d-block"></i><h4 class="mb-1">+5,900</h4><small>reportes generados en sistemas implementados</small></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Habilidades + tecnologías -->
+            <section class="o_cc o_cc1 pt56 pb56">
+                <div class="container">
+                    <div class="row g-5">
+                        <div class="col-12 col-lg-6">
+                            <span class="pdev-badge mb-3">Habilidades</span>
+                            <h2 class="mb-4">Tecnologías con las que construyo soluciones</h2>
+                            <div class="pdev-skill mb-3">
+                                <div class="d-flex justify-content-between mb-1"><small class="fw-medium">Desarrollo Backend (Python, Django, Odoo)</small><small class="fw-bold">95%</small></div>
+                                <div class="progress"><div class="progress-bar" style="width:95%"></div></div>
+                            </div>
+                            <div class="pdev-skill mb-3">
+                                <div class="d-flex justify-content-between mb-1"><small class="fw-medium">Automatización (RPA, UiPath, Python)</small><small class="fw-bold">90%</small></div>
+                                <div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+                            </div>
+                            <div class="pdev-skill mb-3">
+                                <div class="d-flex justify-content-between mb-1"><small class="fw-medium">Desarrollo Frontend (Angular, JS, Ionic, Flutter)</small><small class="fw-bold">85%</small></div>
+                                <div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+                            </div>
+                            <div class="pdev-skill mb-3">
+                                <div class="d-flex justify-content-between mb-1"><small class="fw-medium">Cloud &amp; DevOps (AWS, Docker, Linux)</small><small class="fw-bold">85%</small></div>
+                                <div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+                            </div>
+                            <div class="pdev-skill mb-3">
+                                <div class="d-flex justify-content-between mb-1"><small class="fw-medium">Bases de Datos (PostgreSQL, MySQL)</small><small class="fw-bold">90%</small></div>
+                                <div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+                            </div>
+                            <div class="pdev-skill">
+                                <div class="d-flex justify-content-between mb-1"><small class="fw-medium">Integración &amp; APIs</small><small class="fw-bold">90%</small></div>
+                                <div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <small class="text-uppercase fw-semibold d-block mb-2" style="letter-spacing:.08em;">Lenguajes &amp; Frameworks</small>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <span class="pdev-tech-chip">Python</span><span class="pdev-tech-chip">Django</span><span class="pdev-tech-chip">Odoo</span><span class="pdev-tech-chip">JavaScript</span><span class="pdev-tech-chip">TypeScript</span><span class="pdev-tech-chip">Angular</span><span class="pdev-tech-chip">Ionic</span><span class="pdev-tech-chip">Flutter</span><span class="pdev-tech-chip">HTML</span><span class="pdev-tech-chip">CSS3</span><span class="pdev-tech-chip">C#</span><span class="pdev-tech-chip">PHP</span>
+                            </div>
+                            <small class="text-uppercase fw-semibold d-block mb-2" style="letter-spacing:.08em;">Cloud &amp; DevOps</small>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <span class="pdev-tech-chip">AWS</span><span class="pdev-tech-chip">Google Cloud</span><span class="pdev-tech-chip">Alibaba Cloud</span><span class="pdev-tech-chip">Docker</span><span class="pdev-tech-chip">Linux</span><span class="pdev-tech-chip">Git</span>
+                            </div>
+                            <small class="text-uppercase fw-semibold d-block mb-2" style="letter-spacing:.08em;">Herramientas &amp; Otros</small>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="pdev-tech-chip">UiPath</span><span class="pdev-tech-chip">Robot Framework</span><span class="pdev-tech-chip">PostgreSQL</span><span class="pdev-tech-chip">MySQL</span><span class="pdev-tech-chip">MongoDB</span><span class="pdev-tech-chip">GitHub</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trayectoria -->
+            <section class="o_cc o_cc2 pt56 pb56">
+                <div class="container">
+                    <span class="pdev-badge mb-3">Mi experiencia</span>
+                    <h2 class="mb-4">Trayectoria profesional</h2>
+                    <div class="pdev-timeline">
+                        <div class="pdev-timeline-item">
+                            <small class="fw-bold text-o-color-2">Dic 2023 – Actualidad</small>
+                            <h5 class="fw-semibold mb-1">Tech Lead</h5>
+                            <small class="d-block mb-2">OPIT · Ciudad de México, México</small>
+                            <p class="mb-0">Lidero equipos técnicos y proyectos de automatización e integración. Diseño soluciones RPA con UiPath, ElectroNeek y Robocorp. Planifico arquitecturas y estrategias tecnológicas que optimizan procesos y generan impacto medible en las empresas.</p>
+                        </div>
+                        <div class="pdev-timeline-item">
+                            <small class="fw-bold text-o-color-2">Jul 2021 – Nov 2023</small>
+                            <h5 class="fw-semibold mb-1">Desarrollador Full-Stack</h5>
+                            <small class="d-block mb-2">OPIT · Ciudad de México, México</small>
+                            <p class="mb-0">Desarrollo de aplicaciones web, APIs y automatización de procesos. Implementación de chatbots con Python e Infobip. Administración de arquitecturas en la nube y bases de datos.</p>
+                        </div>
+                        <div class="pdev-timeline-item">
+                            <small class="fw-bold text-o-color-2">Mar 2018 – Jun 2021</small>
+                            <h5 class="fw-semibold mb-1">Desarrollador de Software</h5>
+                            <small class="d-block mb-2">OPIT · Ciudad de México, México</small>
+                            <p class="mb-0">Desarrollo y mantenimiento de sistemas con Odoo, Django y tecnologías web. Automatización de pruebas con Robot Framework. Participación en proyectos de alto impacto para sector público y privado.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Educación + certificaciones -->
+            <section class="o_cc o_cc1 pt56 pb40">
+                <div class="container">
+                    <div class="row g-4">
+                        <div class="col-12 col-lg-6">
+                            <span class="pdev-badge mb-3">Educación</span>
+                            <div class="pdev-card p-4 mb-3 d-flex gap-3">
+                                <span class="pdev-icon-box flex-shrink-0"><i class="fa fa-graduation-cap"></i></span>
+                                <div>
+                                    <h6 class="fw-semibold mb-1">Ingeniería en Sistemas Computacionales</h6>
+                                    <small>ESCOM — IPN, CDMX · Mar 2015 – May 2020</small>
+                                </div>
+                            </div>
+                            <div class="pdev-card p-4 d-flex gap-3">
+                                <span class="pdev-icon-box flex-shrink-0"><i class="fa fa-book"></i></span>
+                                <div>
+                                    <h6 class="fw-semibold mb-1">Diplomado en Liderazgo y Gestión Agile para el Desarrollo de Software</h6>
+                                    <small>UNAM</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <span class="pdev-badge mb-3">Certificaciones</span>
+                            <div class="pdev-card p-4 mb-3 d-flex gap-3">
+                                <span class="pdev-icon-box flex-shrink-0"><i class="fa fa-certificate"></i></span>
+                                <div>
+                                    <h6 class="fw-semibold mb-1">Infobip Professional Advanced</h6>
+                                    <small>Infobip</small>
+                                </div>
+                            </div>
+                            <div class="pdev-card p-4 d-flex gap-3">
+                                <span class="pdev-icon-box flex-shrink-0"><i class="fa fa-certificate"></i></span>
+                                <div>
+                                    <h6 class="fw-semibold mb-1">Alibaba Cloud Certified Professional</h6>
+                                    <small>Alibaba Cloud</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="s_pdev_cta_banner pt40 pb56">
+                <div class="container">
+                    <div class="o_cc o_cc2 pdev-cta-banner p-4 p-lg-5">
+                        <div class="row align-items-center">
+                            <div class="col-12 col-lg-8 d-flex align-items-center gap-3">
+                                <span class="pdev-icon-box flex-shrink-0"><i class="fa fa-commenting-o"></i></span>
+                                <div>
+                                    <h3 class="mb-1">¿Tienes un proyecto en mente?</h3>
+                                    <p class="mb-0">Hablemos y construyamos algo increíble juntos.</p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-4 text-lg-end mt-3 mt-lg-0">
+                                <a href="/contact" class="btn btn-primary">Contáctame ahora <i class="fa fa-arrow-right ms-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </t>
+</t>
+        </field>
+    </record>
+
+    <record id="page_sobre_mi" model="website.page">
+        <field name="name">Sobre mí</field>
+        <field name="url">/about</field>
+        <field name="view_id" ref="view_page_sobre_mi"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Rejilla de tarjetas temáticas (2x2 en desktop) para agrupar listados
+         largos: categorías, herramientas, ventajas/desventajas… -->
+    <template id="s_pdev_blog_topic_cards" name="PDEV Blog Tarjetas">
+        <section class="s_pdev_blog_topic_cards my-4" data-name="Tarjetas">
+            <div class="row g-4">
+                <div class="col-12 col-md-6" data-name="Tarjeta">
+                    <div class="pdev-card h-100 p-4">
+                        <h5 class="fw-semibold mb-3"><i class="fa fa-code text-o-color-2 me-2"/>Primer grupo</h5>
+                        <ul class="mb-0">
+                            <li>Primer elemento</li>
+                            <li>Segundo elemento</li>
+                            <li>Tercer elemento</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6" data-name="Tarjeta">
+                    <div class="pdev-card h-100 p-4">
+                        <h5 class="fw-semibold mb-3"><i class="fa fa-sitemap text-o-color-2 me-2"/>Segundo grupo</h5>
+                        <ul class="mb-0">
+                            <li>Primer elemento</li>
+                            <li>Segundo elemento</li>
+                            <li>Tercer elemento</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

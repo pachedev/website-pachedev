@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- CTA final de página — presente en todos los mockups -->
+    <template id="s_pdev_cta_banner" name="PDEV CTA">
+        <section class="s_pdev_cta_banner pt40 pb56">
+            <div class="container">
+                <div class="o_cc o_cc2 pdev-cta-banner p-4 p-lg-5">
+                    <div class="row align-items-center s_nb_column_fixed">
+                        <div class="col-12 col-lg-8 d-flex align-items-center gap-3">
+                            <span class="pdev-icon-box flex-shrink-0"><i class="fa fa-commenting-o"/></span>
+                            <div>
+                                <h3 class="mb-1">¿Tienes un proyecto en mente?</h3>
+                                <p class="mb-0">Hablemos y construyamos algo increíble juntos.</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-4 text-lg-end mt-3 mt-lg-0">
+                            <a href="/contact" class="btn btn-primary">Contáctame ahora <i class="fa fa-arrow-right ms-1"/></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

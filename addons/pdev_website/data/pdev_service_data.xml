@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Contenido inicial tomado de los mockups. Editable desde el backend. -->
+
+    <record id="service_odoo" model="pdev.service">
+        <field name="name">Desarrollo con Odoo</field>
+        <field name="subtitle">Soluciones ERP a la medida de tu negocio</field>
+        <field name="sequence">10</field>
+        <field name="show_on_home" eval="True"/>
+        <field name="icon">fa-th</field>
+        <field name="is_published" eval="True"/>
+        <field name="summary">Implementación, personalización y desarrollo de módulos a medida para Odoo ERP.</field>
+        <field name="card_bullets">Implementaciones completas
+Desarrollo de módulos personalizados
+Integraciones y conectores
+Migraciones y actualizaciones</field>
+        <field name="description">Diseñamos, desarrollamos e implementamos soluciones en Odoo que optimizan tus procesos, integran todas las áreas de tu empresa y te ayudan a tomar mejores decisiones.</field>
+        <field name="hero_badges">Soluciones 100% a medida
+Implementación ágil
+Soporte y acompañamiento</field>
+        <field name="what_is">Odoo es un ERP modular, flexible y escalable que integra todas las áreas de tu negocio en una sola plataforma.</field>
+        <field name="value_proposition">No solo implementamos Odoo, creamos soluciones que se adaptan a tus procesos, no al revés. Automatizamos, integramos y optimizamos para generar resultados reales.</field>
+        <field name="approach">Acompañamiento cercano, comunicación clara y enfoque en ROI desde el primer día.</field>
+        <field name="problems">Procesos manuales e ineficientes
+Información dispersa en múltiples sistemas
+Falta de visibilidad y reportes en tiempo real
+Dificultad para escalar y crecer
+Altos costos operativos y humanos</field>
+        <field name="benefits">Unifica y centraliza toda la información en un solo sistema.
+Automatiza procesos y reduce tareas repetitivas.
+Toma decisiones basadas en datos en tiempo real.
+Escala tu operación sin perder el control.
+Retorno de inversión medible y sostenible.</field>
+        <field name="ideal_client_intro">Empresas pequeñas, medianas y grandes que buscan profesionalizar su gestión, optimizar procesos y crecer de forma sostenible.</field>
+        <field name="ideal_client">Empresas en crecimiento
+Negocios con procesos complejos
+Organizaciones que buscan digitalización
+Equipos que necesitan información confiable</field>
+        <field name="scope">Análisis y levantamiento de requerimientos
+Diseño de la solución
+Desarrollo e implementación
+Integraciones con sistemas externos
+Capacitación y acompañamiento
+Soporte y mejora continua</field>
+        <field name="features">Desarrollos a medida en Odoo
+Módulos personalizados
+Integraciones API y servicios web
+Reportes y tableros personalizados
+Automatización de procesos (RPA)
+Multiempresa, multidioma y multi-moneda</field>
+        <field name="technologies">Odoo
+Python
+PostgreSQL
+Docker
+JavaScript
+XML/HTML
+OAuth
+GitHub</field>
+        <field name="deliverables">Solución implementada en Odoo
+Módulos y desarrollos personalizados
+Integraciones con terceros
+Documentación técnica y funcional
+Capacitación para usuarios clave
+Soporte post-implementación</field>
+        <field name="use_cases">Gestión integral de ventas y compras
+Control de inventario y almacenes
+Contabilidad y facturación electrónica
+Gestión de proyectos y servicios
+Recursos humanos y nómina
+Manufactura y producción</field>
+        <field name="methodologies_intro">Utilizamos metodologías ágiles para garantizar entregas iterativas, comunicación constante y adaptación a tus necesidades.</field>
+        <field name="methodologies">Agile
+Scrum
+Lean
+DevOps</field>
+    </record>
+
+    <record id="service_odoo_faq_1" model="pdev.service.faq">
+        <field name="service_id" ref="service_odoo"/>
+        <field name="sequence">10</field>
+        <field name="question">¿Cuánto tiempo toma implementar Odoo?</field>
+        <field name="answer">Depende del alcance: una implementación básica toma de 4 a 8 semanas; proyectos con desarrollos a medida e integraciones pueden tomar de 3 a 6 meses. Siempre trabajamos con entregas iterativas para que veas valor desde las primeras semanas.</field>
+    </record>
+    <record id="service_odoo_faq_2" model="pdev.service.faq">
+        <field name="service_id" ref="service_odoo"/>
+        <field name="sequence">20</field>
+        <field name="question">¿Odoo es adecuado para mi tipo de negocio?</field>
+        <field name="answer">Odoo es modular y cubre ventas, compras, inventario, contabilidad, manufactura, servicios y más. Se adapta a la mayoría de las industrias; en la primera reunión evaluamos tu caso concreto sin costo.</field>
+    </record>
+    <record id="service_odoo_faq_3" model="pdev.service.faq">
+        <field name="service_id" ref="service_odoo"/>
+        <field name="sequence">30</field>
+        <field name="question">¿Pueden integrarse con mis sistemas actuales?</field>
+        <field name="answer">Sí. Desarrollamos integraciones vía API REST, webhooks y conectores con sistemas externos: pasarelas de pago, ecommerce, logística, facturación electrónica y aplicaciones internas.</field>
+    </record>
+    <record id="service_odoo_faq_4" model="pdev.service.faq">
+        <field name="service_id" ref="service_odoo"/>
+        <field name="sequence">40</field>
+        <field name="question">¿Qué tipo de soporte ofrecen después de la implementación?</field>
+        <field name="answer">Soporte correctivo y evolutivo con acuerdos de nivel de servicio: resolución de incidencias, mejoras continuas, actualizaciones y acompañamiento a tu equipo.</field>
+    </record>
+    <record id="service_odoo_faq_5" model="pdev.service.faq">
+        <field name="service_id" ref="service_odoo"/>
+        <field name="sequence">50</field>
+        <field name="question">¿Odoo es escalable para mi crecimiento futuro?</field>
+        <field name="answer">Sí. Puedes comenzar con los módulos esenciales y activar más conforme creces. La arquitectura soporta multiempresa, multi-moneda y altos volúmenes de operación.</field>
+    </record>
+
+    <record id="service_software" model="pdev.service">
+        <field name="name">Desarrollo de Software</field>
+        <field name="subtitle">Aplicaciones web y móviles a la medida</field>
+        <field name="sequence">20</field>
+        <field name="show_on_home" eval="True"/>
+        <field name="icon">fa-code</field>
+        <field name="is_published" eval="True"/>
+        <field name="summary">Aplicaciones web y móviles escalables, seguras y adaptadas a tus procesos.</field>
+        <field name="card_bullets">Aplicaciones web (Django, Python)
+Aplicaciones móviles (Flutter, Ionic)
+APIs REST y microservicios
+Sistemas a la medida</field>
+        <field name="description">Construimos software a la medida: aplicaciones web, móviles y APIs que se adaptan a tus procesos y crecen con tu negocio.</field>
+        <field name="hero_badges">Arquitectura escalable
+Código limpio y mantenible
+Entregas iterativas</field>
+        <field name="what_is">Desarrollo de aplicaciones a la medida cuando el software comercial no cubre tus procesos o necesitas una ventaja competitiva propia.</field>
+        <field name="value_proposition">Software bien diseñado desde la arquitectura: seguro, escalable y fácil de mantener, construido con las mejores prácticas de la industria.</field>
+        <field name="approach">Análisis profundo del problema antes de escribir código, y comunicación constante durante todo el desarrollo.</field>
+        <field name="problems">Procesos que ningún software comercial cubre
+Sistemas legados difíciles de mantener
+Falta de integración entre aplicaciones
+Experiencias de usuario deficientes</field>
+        <field name="benefits">Software que se adapta exactamente a tu operación.
+Arquitectura preparada para crecer.
+Propiedad total del código y la solución.
+Reducción de trabajo manual y errores.</field>
+        <field name="ideal_client">Empresas con procesos únicos
+Startups que construyen su producto
+Negocios que modernizan sistemas legados</field>
+        <field name="scope">Levantamiento de requerimientos
+Diseño de arquitectura y base de datos
+Desarrollo iterativo
+Pruebas funcionales y de seguridad
+Despliegue y capacitación</field>
+        <field name="features">Aplicaciones web responsivas
+Apps móviles multiplataforma
+APIs REST y microservicios
+Integraciones con terceros</field>
+        <field name="technologies">Python
+Django
+Angular
+Flutter
+Ionic
+PostgreSQL
+Docker</field>
+        <field name="deliverables">Aplicación en producción
+Código fuente documentado
+Documentación técnica
+Capacitación</field>
+        <field name="use_cases">Portales y plataformas web
+Apps móviles empresariales
+Sistemas internos de gestión
+APIs para integraciones</field>
+        <field name="methodologies">Agile
+Scrum
+DevOps</field>
+    </record>
+
+    <record id="service_rpa" model="pdev.service">
+        <field name="name">Automatización (RPA)</field>
+        <field name="subtitle">Procesos automáticos, equipos enfocados en lo importante</field>
+        <field name="sequence">30</field>
+        <field name="show_on_home" eval="True"/>
+        <field name="icon">fa-cogs</field>
+        <field name="is_published" eval="True"/>
+        <field name="summary">Automatizo tareas repetitivas para reducir tiempos, errores y costos operativos.</field>
+        <field name="card_bullets">UiPath, ElectroNeek, Robocorp
+Automatización de procesos
+Bots y asistentes digitales
+Integración con sistemas existentes</field>
+        <field name="description">Automatizamos tareas repetitivas con RPA para que tu equipo se enfoque en lo que genera valor: menos errores, menos costos, más velocidad.</field>
+        <field name="hero_badges">Hasta -70% en tiempos de proceso
+Sin cambiar tus sistemas actuales
+ROI medible</field>
+        <field name="what_is">RPA (Robotic Process Automation) usa bots de software que ejecutan tareas repetitivas en tus sistemas igual que lo haría una persona, pero sin errores y 24/7.</field>
+        <field name="value_proposition">Identificamos los procesos con mayor retorno, los automatizamos y medimos el impacto real en horas ahorradas y errores eliminados.</field>
+        <field name="approach">Empezamos por un proceso piloto de alto impacto para demostrar valor rápido antes de escalar.</field>
+        <field name="problems">Captura manual de datos entre sistemas
+Generación repetitiva de reportes
+Procesos lentos y propensos a error
+Personal saturado con tareas operativas</field>
+        <field name="benefits">Reducción drástica de tiempos de proceso.
+Eliminación de errores humanos.
+Operación continua 24/7.
+Liberación del equipo para tareas de valor.</field>
+        <field name="ideal_client">Empresas con procesos repetitivos de alto volumen
+Áreas administrativas y de operaciones
+Equipos que trabajan con múltiples sistemas</field>
+        <field name="scope">Descubrimiento y priorización de procesos
+Diseño del flujo automatizado
+Desarrollo del bot
+Pruebas y puesta en producción
+Monitoreo y mantenimiento</field>
+        <field name="features">Bots atendidos y desatendidos
+Orquestación de procesos
+Integración con sistemas legados
+Tableros de monitoreo</field>
+        <field name="technologies">UiPath
+ElectroNeek
+Robocorp
+Python
+Robot Framework</field>
+        <field name="deliverables">Bots en producción
+Documentación de procesos
+Tablero de monitoreo
+Capacitación del equipo</field>
+        <field name="use_cases">Facturación y conciliaciones
+Generación automática de reportes
+Migración de datos entre sistemas
+Atención de solicitudes repetitivas</field>
+        <field name="methodologies">Agile
+Lean</field>
+    </record>
+
+    <record id="service_integrations" model="pdev.service">
+        <field name="name">Integraciones &amp; APIs</field>
+        <field name="subtitle">Tus sistemas hablando el mismo idioma</field>
+        <field name="sequence">40</field>
+        <field name="show_on_home" eval="True"/>
+        <field name="icon">fa-puzzle-piece</field>
+        <field name="is_published" eval="True"/>
+        <field name="summary">Conecto sistemas y servicios para que tu información fluya sin fricciones.</field>
+        <field name="card_bullets">APIs REST / SOAP
+Integraciones con terceros
+Webhooks y conectores
+Sincronización de datos</field>
+        <field name="description">Diseñamos y construimos integraciones que conectan tus sistemas: la información correcta, en el sistema correcto, en el momento correcto.</field>
+        <field name="hero_badges">Datos sincronizados en tiempo real
+Integraciones seguras
+Arquitectura desacoplada</field>
+        <field name="what_is">Integraciones que conectan tus aplicaciones (ERP, ecommerce, CRM, pagos, logística) para eliminar capturas dobles y silos de información.</field>
+        <field name="value_proposition">Integraciones robustas con manejo de errores, reintentos y trazabilidad — no scripts frágiles que fallan en silencio.</field>
+        <field name="approach">Diseño primero el contrato de datos y los flujos; después implemento con monitoreo desde el día uno.</field>
+        <field name="problems">Captura doble de información
+Sistemas aislados entre sí
+Datos inconsistentes entre plataformas
+Procesos detenidos por falta de sincronización</field>
+        <field name="benefits">Información consistente en todos tus sistemas.
+Eliminación de capturas manuales.
+Procesos end-to-end sin fricción.
+Visibilidad y trazabilidad completa.</field>
+        <field name="ideal_client">Empresas con múltiples sistemas
+Negocios ecommerce con ERP
+Operaciones con socios y proveedores digitales</field>
+        <field name="scope">Análisis de sistemas y flujos de datos
+Diseño de la integración
+Desarrollo y pruebas
+Despliegue y monitoreo</field>
+        <field name="features">APIs REST y SOAP
+Webhooks en tiempo real
+Colas y procesamiento asíncrono
+Manejo de errores y reintentos</field>
+        <field name="technologies">Python
+REST API
+PostgreSQL
+Docker
+OAuth</field>
+        <field name="deliverables">Integración en producción
+Documentación de la API
+Monitoreo y alertas
+Soporte post-implementación</field>
+        <field name="use_cases">ERP con ecommerce
+Pasarelas de pago
+Facturación electrónica
+Logística y última milla
+SAP, HubSpot, Salesforce</field>
+        <field name="methodologies">Agile
+DevOps</field>
+    </record>
+
+    <record id="service_cloud" model="pdev.service">
+        <field name="name">Cloud &amp; DevOps</field>
+        <field name="subtitle">Infraestructura confiable, despliegues sin miedo</field>
+        <field name="sequence">50</field>
+        <field name="show_on_home" eval="True"/>
+        <field name="icon">fa-cloud</field>
+        <field name="is_published" eval="True"/>
+        <field name="summary">Despliegues seguros, escalables y altamente disponibles en la nube.</field>
+        <field name="card_bullets">AWS, Google Cloud, Alibaba Cloud
+Docker y contenedores
+CI/CD y automatización
+Monitoreo y optimización</field>
+        <field name="description">Diseñamos y operamos infraestructura en la nube: despliegues automatizados, monitoreo y alta disponibilidad para tus aplicaciones.</field>
+        <field name="hero_badges">99.9% de disponibilidad
+Despliegues automatizados
+Costos optimizados</field>
+        <field name="what_is">Arquitectura, migración y operación de infraestructura cloud con prácticas DevOps: contenedores, CI/CD, monitoreo y seguridad.</field>
+        <field name="value_proposition">Infraestructura como código, reproducible y documentada — sin servidores frágiles que nadie sabe cómo funcionan.</field>
+        <field name="approach">Automatizar todo lo repetible y monitorear todo lo crítico, con costos bajo control desde el diseño.</field>
+        <field name="problems">Despliegues manuales y riesgosos
+Caídas de servicio sin alertas
+Costos de nube fuera de control
+Infraestructura indocumentada</field>
+        <field name="benefits">Despliegues frecuentes y sin fricción.
+Alta disponibilidad y recuperación ante fallos.
+Costos de nube optimizados.
+Seguridad y respaldos desde el diseño.</field>
+        <field name="ideal_client">Equipos que despliegan software con frecuencia
+Empresas que migran a la nube
+Operaciones con aplicaciones críticas</field>
+        <field name="scope">Diseño de arquitectura cloud
+Contenerización de aplicaciones
+Pipelines CI/CD
+Monitoreo y alertas
+Optimización de costos</field>
+        <field name="features">Docker y orquestación
+Pipelines de CI/CD
+Infraestructura como código
+Monitoreo y observabilidad</field>
+        <field name="technologies">AWS
+Google Cloud
+Alibaba Cloud
+Docker
+Linux
+Nginx
+GitHub Actions</field>
+        <field name="deliverables">Infraestructura en producción
+Pipelines de despliegue
+Documentación y runbooks
+Monitoreo configurado</field>
+        <field name="use_cases">Migración a la nube
+Despliegue de Odoo en producción
+Alta disponibilidad de aplicaciones
+Automatización de respaldos</field>
+        <field name="methodologies">DevOps
+Lean</field>
+    </record>
+
+    <record id="service_consulting" model="pdev.service">
+        <field name="name">Consultoría IT</field>
+        <field name="subtitle">Decisiones tecnológicas con dirección</field>
+        <field name="sequence">60</field>
+        <field name="icon">fa-lightbulb-o</field>
+        <field name="is_published" eval="True"/>
+        <field name="summary">Acompañamiento estratégico para tomar mejores decisiones tecnológicas.</field>
+        <field name="card_bullets">Arquitectura de software
+Evaluación y mejora de procesos
+Planeación tecnológica
+Mentoría y liderazgo técnico</field>
+        <field name="description">Acompaño a empresas y equipos en sus decisiones de tecnología: arquitectura, procesos, selección de herramientas y liderazgo técnico.</field>
+        <field name="hero_badges">Experiencia real en producción
+Recomendaciones sin sesgo comercial
+Enfoque en resultados</field>
+        <field name="what_is">Consultoría práctica basada en experiencia real construyendo y operando software empresarial — no presentaciones genéricas.</field>
+        <field name="value_proposition">Te ayudo a evitar errores costosos: evaluación honesta de opciones, arquitecturas probadas y planes de acción concretos.</field>
+        <field name="approach">Entender el negocio primero; la tecnología es el medio, no el fin.</field>
+        <field name="problems">Decisiones tecnológicas sin dirección clara
+Proyectos estancados o desviados
+Deuda técnica creciente
+Equipos sin liderazgo técnico</field>
+        <field name="benefits">Decisiones informadas y con menor riesgo.
+Arquitecturas sostenibles a largo plazo.
+Equipos técnicos más sólidos.
+Roadmap tecnológico claro.</field>
+        <field name="ideal_client">Dirección general y de tecnología
+Equipos de desarrollo en crecimiento
+Empresas en transformación digital</field>
+        <field name="scope">Diagnóstico de situación actual
+Evaluación de arquitectura y procesos
+Plan de acción y roadmap
+Acompañamiento en la ejecución</field>
+        <field name="features">Auditoría de arquitectura
+Revisión de procesos de desarrollo
+Selección de tecnología
+Mentoría a equipos técnicos</field>
+        <field name="technologies">Arquitectura de Software
+Odoo
+Python
+Cloud
+Agile</field>
+        <field name="deliverables">Diagnóstico documentado
+Roadmap tecnológico
+Recomendaciones priorizadas
+Sesiones de mentoría</field>
+        <field name="use_cases">Selección de ERP
+Definición de arquitectura de producto
+Rescate de proyectos
+Formación de equipos técnicos</field>
+        <field name="methodologies">Agile
+Lean</field>
+    </record>
+
+</odoo>

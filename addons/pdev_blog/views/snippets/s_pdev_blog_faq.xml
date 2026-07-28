@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- FAQ del artículo (accordion Bootstrap).
+         `uniq` replica el patrón de website.s_accordion: los ids se generan al
+         renderizar el snippet para que dos FAQ en la misma página no colisionen.
+         La clase `s_accordion` hereda las opciones nativas del editor (añadir/
+         quitar preguntas, icono). -->
+    <template id="s_pdev_blog_faq" name="PDEV Blog Preguntas frecuentes">
+        <t t-set="uniq" t-value="datetime.datetime.now().microsecond"/>
+        <section class="s_pdev_blog_faq s_accordion my-4" data-name="Preguntas frecuentes">
+            <div t-attf-id="pdev_faq{{uniq}}" class="accordion">
+                <div class="accordion-item" data-name="Pregunta">
+                    <h6 class="accordion-header">
+                        <button type="button" class="accordion-button" data-bs-toggle="collapse"
+                                t-attf-data-bs-target="#pdev_faq{{uniq}}_1" aria-expanded="true"
+                                t-attf-aria-controls="pdev_faq{{uniq}}_1">
+                            <span class="flex-grow-1">Primera pregunta frecuente</span>
+                        </button>
+                    </h6>
+                    <div t-attf-id="pdev_faq{{uniq}}_1" class="accordion-collapse collapse show"
+                         t-attf-data-bs-parent="#pdev_faq{{uniq}}" role="region">
+                        <div class="accordion-body">
+                            <p class="mb-0">Respuesta breve y directa, de dos o tres líneas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item" data-name="Pregunta">
+                    <h6 class="accordion-header">
+                        <button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
+                                t-attf-data-bs-target="#pdev_faq{{uniq}}_2" aria-expanded="false"
+                                t-attf-aria-controls="pdev_faq{{uniq}}_2">
+                            <span class="flex-grow-1">Segunda pregunta frecuente</span>
+                        </button>
+                    </h6>
+                    <div t-attf-id="pdev_faq{{uniq}}_2" class="accordion-collapse collapse"
+                         t-attf-data-bs-parent="#pdev_faq{{uniq}}" role="region">
+                        <div class="accordion-body">
+                            <p class="mb-0">Respuesta breve y directa, de dos o tres líneas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item" data-name="Pregunta">
+                    <h6 class="accordion-header">
+                        <button type="button" class="accordion-button collapsed" data-bs-toggle="collapse"
+                                t-attf-data-bs-target="#pdev_faq{{uniq}}_3" aria-expanded="false"
+                                t-attf-aria-controls="pdev_faq{{uniq}}_3">
+                            <span class="flex-grow-1">Tercera pregunta frecuente</span>
+                        </button>
+                    </h6>
+                    <div t-attf-id="pdev_faq{{uniq}}_3" class="accordion-collapse collapse"
+                         t-attf-data-bs-parent="#pdev_faq{{uniq}}" role="region">
+                        <div class="accordion-body">
+                            <p class="mb-0">Respuesta breve y directa, de dos o tres líneas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

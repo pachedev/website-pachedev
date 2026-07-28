@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Proyectos destacados en el Home: dinámico. Solo los marcados con
+         show_on_home, publicados y NO archivados (search excluye active=False),
+         respetando la secuencia. Si no hay, la sección no se muestra. -->
+    <template id="home_projects" name="Home Featured Projects">
+        <t t-set="projects" t-value="request.env['pdev.portfolio.project'].sudo().search([('is_published', '=', True), ('show_on_home', '=', True)])"/>
+        <section t-if="projects" class="o_cc o_cc2 pt56 pb56">
+            <div class="container">
+                <span class="pdev-badge mb-3">Proyectos destacados</span>
+                <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+                    <h2 class="mb-0">Soluciones reales, impacto tangible</h2>
+                    <a href="/portfolio" class="pdev-link">Ver todos los proyectos <i class="fa fa-arrow-right ms-1"/></a>
+                </div>
+                <div class="row g-4">
+                    <div t-foreach="projects" t-as="project" class="col-12 col-md-6 col-lg-3 d-flex">
+                        <div class="pdev-card pdev-card-hover w-100 overflow-hidden">
+                            <div class="p-4">
+                                <span class="pdev-badge mb-2" t-out="project.category_id.name"/>
+                                <h6 class="fw-semibold" t-field="project.name"/>
+                                <p class="small mb-3" t-field="project.subtitle"/>
+                                <a t-att-href="project.website_url" class="pdev-link small">Ver proyecto <i class="fa fa-arrow-right ms-1"/></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

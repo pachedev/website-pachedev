@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════════════════ /contact ══════════════════ -->
+    <template id="contact_page" name="Contacto">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+
+                <section class="o_cc o_cc2 pt56 pb40">
+                    <div class="container">
+                        <span class="pdev-badge mb-3">Contacto</span>
+                        <h1 class="display-6 fw-bold mb-2">¿Tienes un proyecto en mente?</h1>
+                        <p class="lead mb-0">Cuéntame qué necesitas y te responderé lo antes posible.</p>
+                    </div>
+                </section>
+
+                <section class="o_cc o_cc1 pt40 pb56">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-12 col-lg-7">
+                                <div class="pdev-card p-4 p-lg-5">
+                                    <form action="/contact/send" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <!-- Honeypot anti-spam: invisible para humanos -->
+                                        <input type="text" name="website_url_hp" value="" tabindex="-1"
+                                               autocomplete="off" class="d-none" aria-hidden="true"/>
+
+                                        <div class="row g-3">
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-medium" for="pdevName">Nombre *</label>
+                                                <input type="text" class="form-control" id="pdevName" name="name"
+                                                       required="required"
+                                                       t-att-value="values and values.get('name')"/>
+                                                <small t-if="errors and errors.get('name')" class="text-danger"
+                                                       t-out="errors['name']"/>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-medium" for="pdevEmail">Correo electrónico *</label>
+                                                <input type="email" class="form-control" id="pdevEmail" name="email"
+                                                       required="required"
+                                                       t-att-value="values and values.get('email')"/>
+                                                <small t-if="errors and errors.get('email')" class="text-danger"
+                                                       t-out="errors['email']"/>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-medium" for="pdevCompany">Empresa</label>
+                                                <input type="text" class="form-control" id="pdevCompany" name="company"
+                                                       t-att-value="values and values.get('company')"/>
+                                            </div>
+                                            <div class="col-12 col-md-6">
+                                                <label class="form-label fw-medium" for="pdevService">Servicio de interés</label>
+                                                <select class="form-select" id="pdevService" name="service_id">
+                                                    <option value="">— Selecciona una opción —</option>
+                                                    <option t-foreach="services" t-as="service"
+                                                            t-att-value="service.id"
+                                                            t-out="service.name"/>
+                                                </select>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label fw-medium" for="pdevMessage">Mensaje *</label>
+                                                <textarea class="form-control" id="pdevMessage" name="message" rows="5"
+                                                          required="required"><t t-esc="values.get('message') if values else ''"/></textarea>
+                                                <small t-if="errors and errors.get('message')" class="text-danger"
+                                                       t-out="errors['message']"/>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="pdevConsent"
+                                                           name="consent" required="required"/>
+                                                    <label class="form-check-label small" for="pdevConsent">
+                                                        He leído y acepto el
+                                                        <a href="/privacy-policy" target="_blank">aviso de privacidad</a>
+                                                        y autorizo el uso de mis datos para dar seguimiento a mi solicitud. *
+                                                    </label>
+                                                </div>
+                                                <small t-if="errors and errors.get('consent')" class="text-danger"
+                                                       t-out="errors['consent']"/>
+                                            </div>
+                                            <!-- Widget Cloudflare Turnstile (render automático de api.js).
+                                                 Al validar, Cloudflare inyecta el input oculto
+                                                 cf-turnstile-response en el form; el server lo verifica con
+                                                 la secret nativa (cf.turnstile_secret_key). Claves en Ajustes. -->
+                                            <div class="col-12" t-if="turnstile_site_key">
+                                                <div class="cf-turnstile" t-att-data-sitekey="turnstile_site_key"/>
+                                                <small t-if="errors and errors.get('turnstile')" class="text-danger"
+                                                       t-out="errors['turnstile']"/>
+                                            </div>
+                                            <div class="col-12">
+                                                <button type="submit" class="btn btn-primary">
+                                                    Enviar mensaje <i class="fa fa-paper-plane ms-1"/>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-5">
+                                <div class="pdev-card p-4 mb-3">
+                                    <span class="pdev-icon-box mb-3"><i class="fa fa-envelope-o"/></span>
+                                    <h6 class="fw-semibold mb-1">Correo</h6>
+                                    <a href="mailto:contact@pachedev.com" class="pdev-link">contact@pachedev.com</a>
+                                </div>
+                                <div class="pdev-card p-4 mb-3">
+                                    <span class="pdev-icon-box mb-3"><i class="fa fa-map-marker"/></span>
+                                    <h6 class="fw-semibold mb-1">Ubicación</h6>
+                                    <p class="mb-0 small">Ciudad de México, México · Trabajo remoto con todo el mundo</p>
+                                </div>
+                                <div class="pdev-card p-4">
+                                    <span class="pdev-icon-box mb-3"><i class="fa fa-share-alt"/></span>
+                                    <h6 class="fw-semibold mb-2">Redes</h6>
+                                    <div class="d-flex gap-3">
+                                        <a href="https://www.linkedin.com/in/gerardo-pacheco-bautista" target="_blank"
+                                           rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin fa-lg"/></a>
+                                        <a href="https://x.com/pachedev" target="_blank"
+                                           rel="noopener" aria-label="X"><i class="fa fa-twitter fa-lg"/></a>
+                                        <a href="https://github.com/pachedev" target="_blank"
+                                           rel="noopener" aria-label="GitHub"><i class="fa fa-github fa-lg"/></a>
+                                        <a href="https://www.youtube.com/@pachedevmx" target="_blank"
+                                           rel="noopener" aria-label="YouTube"><i class="fa fa-youtube-play fa-lg"/></a>
+                                        <a href="https://www.facebook.com/pachedevmx" target="_blank"
+                                           rel="noopener" aria-label="Facebook"><i class="fa fa-facebook fa-lg"/></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <script t-if="turnstile_site_key"
+                    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+                    async="async" defer="defer"/>
+        </t>
+    </template>
+
+    <!-- ══════════════════ /contact/thanks ══════════════════ -->
+    <template id="contact_thanks" name="Gracias por tu mensaje">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="o_cc o_cc1 pt56 pb56">
+                    <div class="container text-center" style="max-width:640px;">
+                        <span class="pdev-icon-box mb-4" style="width:4.5rem;height:4.5rem;font-size:1.75rem;">
+                            <i class="fa fa-check"/>
+                        </span>
+                        <h1 class="mb-3">¡Gracias por tu mensaje!</h1>
+                        <p class="lead mb-4">
+                            He recibido tu solicitud y te responderé lo antes posible,
+                            normalmente en menos de 24 horas hábiles.
+                        </p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="/" class="btn btn-outline-primary">Volver al inicio</a>
+                            <a href="/blog" class="btn btn-primary">Visitar el blog</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

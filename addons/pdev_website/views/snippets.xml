@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="snippets" inherit_id="website.snippets">
+        <xpath expr="//t[@id='installed_snippets_hook']" position="after">
+            <t snippet-group="pdev" t-snippet="website.s_snippet_group" string="Pachedev"
+               t-thumbnail="/pdev_website/static/src/img/snippets_thumbs/g_pdev.svg"/>
+        </xpath>
+        <t t-snippet="website.s_banner" position="before">
+            <t t-snippet="pdev_website.s_pdev_hero" string="PDEV Hero" group="pdev">
+                <keywords>pachedev, hero, portada</keywords>
+            </t>
+            <t t-snippet="pdev_website.s_pdev_section_heading" string="PDEV Encabezado de sección" group="pdev">
+                <keywords>pachedev, heading, titulo, seccion</keywords>
+            </t>
+            <t t-snippet="pdev_website.s_pdev_service_cards" string="PDEV Servicios" group="pdev">
+                <keywords>pachedev, servicios, cards</keywords>
+            </t>
+            <t t-snippet="pdev_website.s_pdev_stats_band" string="PDEV Banda de métricas" group="pdev">
+                <keywords>pachedev, stats, metricas, numeros</keywords>
+            </t>
+            <t t-snippet="pdev_website.s_pdev_cta_banner" string="PDEV CTA" group="pdev">
+                <keywords>pachedev, cta, contacto</keywords>
+            </t>
+        </t>
+    </template>
+
+</odoo>

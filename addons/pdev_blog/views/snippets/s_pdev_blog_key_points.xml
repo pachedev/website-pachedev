@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Caja de puntos clave / resumen — al inicio o al cierre del artículo -->
+    <template id="s_pdev_blog_key_points" name="PDEV Blog Puntos clave">
+        <section class="s_pdev_blog_key_points pdev-card p-4 my-4" data-name="Puntos clave">
+            <h6 class="fw-semibold mb-3"><i class="fa fa-bookmark-o text-o-color-2 me-2"/>Puntos clave</h6>
+            <ul class="list-unstyled mb-0 pdev-key-points">
+                <li><i class="fa fa-check text-o-color-2 me-2"/>Primera idea que el lector debe llevarse.</li>
+                <li><i class="fa fa-check text-o-color-2 me-2"/>Segunda idea, redactada en una sola línea.</li>
+                <li><i class="fa fa-check text-o-color-2 me-2"/>Tercera idea: el porqué detrás de la decisión.</li>
+            </ul>
+        </section>
+    </template>
+
+</odoo>

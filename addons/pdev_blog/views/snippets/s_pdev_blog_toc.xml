@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tabla de contenidos del artículo — anclas manuales a los <h2 id="..."> -->
+    <template id="s_pdev_blog_toc" name="PDEV Blog Tabla de contenidos">
+        <section class="s_pdev_blog_toc pdev-card p-4 my-4" data-name="Tabla de contenidos">
+            <h6 class="fw-semibold mb-3">Tabla de contenidos</h6>
+            <ol class="mb-0">
+                <li><a href="#introduccion">Introducción</a></li>
+                <li><a href="#seccion-1">Primera sección</a></li>
+                <li><a href="#seccion-2">Segunda sección</a></li>
+                <li><a href="#conclusion">Conclusión</a></li>
+            </ol>
+        </section>
+    </template>
+
+</odoo>

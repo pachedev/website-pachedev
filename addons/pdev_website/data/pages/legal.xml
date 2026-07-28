@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- ══════════════════ Aviso de privacidad ══════════════════ -->
+    <record id="view_page_aviso_privacidad" model="ir.ui.view">
+        <field name="name">Aviso de privacidad</field>
+        <field name="type">qweb</field>
+        <field name="key">pdev_website.page_aviso_privacidad</field>
+        <field name="arch" type="xml">
+<t t-name="pdev_website.page_aviso_privacidad">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+            <section class="o_cc o_cc1 pt56 pb56">
+                <div class="container" style="max-width:860px;">
+                    <span class="pdev-badge mb-3">Legal</span>
+                    <h1 class="mb-4">Aviso de privacidad</h1>
+                    <p>Pachedev, representado por Gerardo Pacheco, con sitio web pachedev.com, es responsable del tratamiento de los datos personales que nos proporciones, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+                    <h4 class="mt-4">Datos que recabamos</h4>
+                    <p>A través del formulario de contacto recabamos: nombre, correo electrónico, empresa (opcional) y la información que decidas compartir en tu mensaje.</p>
+                    <h4 class="mt-4">Finalidades del tratamiento</h4>
+                    <ul>
+                        <li>Responder a tus solicitudes de información o cotización.</li>
+                        <li>Dar seguimiento a propuestas de servicios.</li>
+                        <li>Enviarte información relacionada con tu solicitud.</li>
+                    </ul>
+                    <h4 class="mt-4">Protección y conservación</h4>
+                    <p>Tus datos se almacenan en sistemas protegidos con acceso restringido y no se venden ni comparten con terceros, salvo obligación legal.</p>
+                    <h4 class="mt-4">Derechos ARCO</h4>
+                    <p>Puedes ejercer tus derechos de Acceso, Rectificación, Cancelación u Oposición escribiendo a <a href="mailto:contact@pachedev.com">contact@pachedev.com</a>.</p>
+                    <h4 class="mt-4">Cambios al aviso</h4>
+                    <p>Cualquier modificación a este aviso se publicará en esta misma página.</p>
+                    <p class="text-muted mt-4"><small>Última actualización: julio 2026.</small></p>
+                </div>
+            </section>
+        </div>
+    </t>
+</t>
+        </field>
+    </record>
+
+    <record id="page_aviso_privacidad" model="website.page">
+        <field name="name">Aviso de privacidad</field>
+        <field name="url">/privacy-policy</field>
+        <field name="view_id" ref="view_page_aviso_privacidad"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <!-- ══════════════════ Términos y condiciones ══════════════════ -->
+    <record id="view_page_terminos" model="ir.ui.view">
+        <field name="name">Términos y condiciones</field>
+        <field name="type">qweb</field>
+        <field name="key">pdev_website.page_terminos</field>
+        <field name="arch" type="xml">
+<t t-name="pdev_website.page_terminos">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+            <section class="o_cc o_cc1 pt56 pb56">
+                <div class="container" style="max-width:860px;">
+                    <span class="pdev-badge mb-3">Legal</span>
+                    <h1 class="mb-4">Términos y condiciones</h1>
+                    <p>El uso de este sitio web implica la aceptación de los presentes términos y condiciones.</p>
+                    <h4 class="mt-4">Uso del sitio</h4>
+                    <p>El contenido de este sitio tiene fines informativos y de difusión profesional. Queda prohibido su uso con fines ilícitos o que afecten la operación del sitio.</p>
+                    <h4 class="mt-4">Propiedad intelectual</h4>
+                    <p>Los textos, artículos del blog, código de ejemplo, imágenes y la marca Pachedev son propiedad de Gerardo Pacheco, salvo que se indique lo contrario. El contenido del blog puede citarse con atribución y enlace a la fuente.</p>
+                    <h4 class="mt-4">Servicios</h4>
+                    <p>La información de servicios publicada no constituye una oferta vinculante. Los alcances, tiempos y costos de cada proyecto se acuerdan por escrito en propuestas individuales.</p>
+                    <h4 class="mt-4">Responsabilidad</h4>
+                    <p>No nos hacemos responsables por el uso que terceros den a la información publicada, ni por interrupciones temporales del servicio del sitio.</p>
+                    <p class="text-muted mt-4"><small>Última actualización: julio 2026.</small></p>
+                </div>
+            </section>
+        </div>
+    </t>
+</t>
+        </field>
+    </record>
+
+    <record id="page_terminos" model="website.page">
+        <field name="name">Términos y condiciones</field>
+        <field name="url">/terms</field>
+        <field name="view_id" ref="view_page_terminos"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <!-- ══════════════════ Política de cookies ══════════════════ -->
+    <record id="view_page_cookies" model="ir.ui.view">
+        <field name="name">Política de cookies</field>
+        <field name="type">qweb</field>
+        <field name="key">pdev_website.page_cookies</field>
+        <field name="arch" type="xml">
+<t t-name="pdev_website.page_cookies">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure">
+            <section class="o_cc o_cc1 pt56 pb56">
+                <div class="container" style="max-width:860px;">
+                    <span class="pdev-badge mb-3">Legal</span>
+                    <h1 class="mb-4">Política de cookies</h1>
+                    <p>Este sitio utiliza cookies para su funcionamiento y para medir de forma anónima el uso del contenido.</p>
+                    <h4 class="mt-4">Cookies esenciales</h4>
+                    <p>Necesarias para la operación del sitio (sesión, idioma, seguridad). No pueden desactivarse.</p>
+                    <h4 class="mt-4">Cookies de analítica</h4>
+                    <p>Utilizamos herramientas de medición (Google Tag Manager) para entender qué contenido es más útil. No usamos cookies publicitarias ni de rastreo de terceros con fines comerciales.</p>
+                    <h4 class="mt-4">Gestión de cookies</h4>
+                    <p>Puedes eliminar o bloquear las cookies desde la configuración de tu navegador en cualquier momento.</p>
+                    <p class="text-muted mt-4"><small>Última actualización: julio 2026.</small></p>
+                </div>
+            </section>
+        </div>
+    </t>
+</t>
+        </field>
+    </record>
+
+    <record id="page_cookies" model="website.page">
+        <field name="name">Política de cookies</field>
+        <field name="url">/cookies</field>
+        <field name="view_id" ref="view_page_cookies"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+</odoo>

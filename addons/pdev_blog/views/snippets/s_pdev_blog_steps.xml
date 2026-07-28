@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Banda de pasos / ciclo. Reemplaza a los diagramas (mermaid y similares),
+         que no renderizan dentro del contenido de un blog.post. Reutiliza el
+         componente .pdev-process de pdev_website (línea conectora en ≥992px). -->
+    <template id="s_pdev_blog_steps" name="PDEV Blog Pasos">
+        <section class="s_pdev_blog_steps my-4" data-name="Pasos">
+            <div class="row text-center g-4 pdev-process">
+                <div class="col-6 col-lg" data-name="Paso">
+                    <span class="pdev-process-icon mb-3"><i class="fa fa-search"/></span>
+                    <div class="small fw-bold text-o-color-2 mb-1">01</div>
+                    <h6 class="fw-semibold">Primer paso</h6>
+                    <p class="small mb-0">Una línea que explica qué ocurre en esta etapa.</p>
+                </div>
+                <div class="col-6 col-lg" data-name="Paso">
+                    <span class="pdev-process-icon mb-3"><i class="fa fa-pencil"/></span>
+                    <div class="small fw-bold text-o-color-2 mb-1">02</div>
+                    <h6 class="fw-semibold">Segundo paso</h6>
+                    <p class="small mb-0">Una línea que explica qué ocurre en esta etapa.</p>
+                </div>
+                <div class="col-6 col-lg" data-name="Paso">
+                    <span class="pdev-process-icon mb-3"><i class="fa fa-cogs"/></span>
+                    <div class="small fw-bold text-o-color-2 mb-1">03</div>
+                    <h6 class="fw-semibold">Tercer paso</h6>
+                    <p class="small mb-0">Una línea que explica qué ocurre en esta etapa.</p>
+                </div>
+                <div class="col-6 col-lg" data-name="Paso">
+                    <span class="pdev-process-icon mb-3"><i class="fa fa-rocket"/></span>
+                    <div class="small fw-bold text-o-color-2 mb-1">04</div>
+                    <h6 class="fw-semibold">Cuarto paso</h6>
+                    <p class="small mb-0">Una línea que explica qué ocurre en esta etapa.</p>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

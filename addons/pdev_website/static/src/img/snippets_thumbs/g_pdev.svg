@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="79" height="79" viewBox="0 0 79 79">
+    <rect width="79" height="79" rx="8" fill="#F9FAFE"/>
+    <rect x="12" y="18" width="34" height="8" rx="2" fill="#172B4D"/>
+    <rect x="12" y="30" width="26" height="5" rx="2" fill="#304274" opacity=".5"/>
+    <rect x="12" y="43" width="16" height="7" rx="3.5" fill="#172B4D"/>
+    <rect x="52" y="18" width="15" height="32" rx="4" fill="#304274" opacity=".25"/>
+    <text x="12" y="68" font-family="sans-serif" font-size="9" font-weight="700" fill="#172B4D">PDEV</text>
+</svg>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Banda de métricas sobre fondo primario — mockups Inicio -->
+    <template id="s_pdev_stats_band" name="PDEV Banda de métricas">
+        <section class="s_pdev_stats_band pt40 pb40">
+            <div class="container">
+                <div class="o_cc o_cc3 pdev-stats-band p-4 p-lg-5">
+                    <div class="row text-center g-4">
+                        <div class="col-6 col-lg-3">
+                            <i class="fa fa-rocket fa-lg mb-2 d-block"/>
+                            <h3 class="mb-1">+50</h3>
+                            <p class="mb-0 small">Proyectos completados</p>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <i class="fa fa-users fa-lg mb-2 d-block"/>
+                            <h3 class="mb-1">+30</h3>
+                            <p class="mb-0 small">Clientes satisfechos</p>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <i class="fa fa-briefcase fa-lg mb-2 d-block"/>
+                            <h3 class="mb-1">+8</h3>
+                            <p class="mb-0 small">Años de experiencia</p>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <i class="fa fa-line-chart fa-lg mb-2 d-block"/>
+                            <h3 class="mb-1">+40%</h3>
+                            <p class="mb-0 small">Reducción promedio en tiempos de procesos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

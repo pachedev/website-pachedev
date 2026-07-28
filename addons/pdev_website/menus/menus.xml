@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════════════════ Acciones ══════════════════ -->
+
+    <record id="pdev_contact_lead_action" model="ir.actions.act_window">
+        <field name="name">Contact leads</field>
+        <field name="res_model">pdev.contact.lead</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No contact messages yet
+            </p>
+            <p>
+                Messages sent from /contact will appear here with their follow-up
+                pipeline.
+            </p>
+        </field>
+    </record>
+
+    <record id="pdev_service_action" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">pdev.service</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create the first service
+            </p>
+            <p>
+                Each published service gets its own landing at
+                /services/&lt;slug&gt; and appears in the /services listing.
+            </p>
+        </field>
+    </record>
+
+    <record id="pdev_portfolio_project_action" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">pdev.portfolio.project</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first project</p>
+            <p>Each published project appears in /portfolio with its own case-study page.</p>
+        </field>
+    </record>
+
+    <record id="pdev_testimonial_action" model="ir.actions.act_window">
+        <field name="name">Testimonials</field>
+        <field name="res_model">pdev.testimonial</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_group_usage': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create the first testimonial
+            </p>
+            <p>
+                Testimonials are shown on Home, on each service detail and on each
+                portfolio project detail.
+            </p>
+        </field>
+    </record>
+
+    <record id="pdev_contact_tag_action" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">pdev.contact.tag</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="pdev_portfolio_category_action" model="ir.actions.act_window">
+        <field name="name">Project categories</field>
+        <field name="res_model">pdev.portfolio.category</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ══════════════════ Menús ══════════════════ -->
+
+    <!-- App única Pachedev: todo el contenido y la configuración del sitio -->
+    <menuitem id="menu_pdev_root"
+        name="Pachedev"
+        web_icon="pdev_website,static/description/icon_menu.png"
+        sequence="55" />
+
+    <menuitem id="menu_pdev_contact_leads"
+        name="Leads"
+        parent="menu_pdev_root"
+        action="pdev_contact_lead_action"
+        sequence="10" />
+
+    <menuitem id="menu_pdev_service"
+        name="Services"
+        parent="menu_pdev_root"
+        action="pdev_service_action"
+        sequence="20" />
+
+    <menuitem id="menu_pdev_portfolio_project"
+        name="Projects"
+        parent="menu_pdev_root"
+        action="pdev_portfolio_project_action"
+        sequence="30" />
+
+    <menuitem id="menu_pdev_testimonial"
+        name="Testimonials"
+        parent="menu_pdev_root"
+        action="pdev_testimonial_action"
+        sequence="40" />
+
+    <menuitem id="menu_pdev_pages"
+        name="Pages"
+        parent="menu_pdev_root"
+        action="website.action_website_pages_list"
+        sequence="60" />
+
+    <menuitem id="menu_pdev_config"
+        name="Configuration"
+        parent="menu_pdev_root"
+        sequence="90" />
+
+    <menuitem id="menu_pdev_contact_tags"
+        name="Lead tags"
+        parent="menu_pdev_config"
+        action="pdev_contact_tag_action"
+        sequence="10" />
+
+    <menuitem id="menu_pdev_portfolio_category"
+        name="Project categories"
+        parent="menu_pdev_config"
+        action="pdev_portfolio_category_action"
+        sequence="20" />
+
+    <menuitem id="menu_pdev_website_settings"
+        name="Website settings"
+        parent="menu_pdev_config"
+        action="website.action_website_configuration"
+        sequence="90" />
+
+</odoo>

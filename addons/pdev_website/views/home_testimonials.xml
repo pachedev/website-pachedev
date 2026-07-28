@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Carrusel dinámico de testimonios en el Home (usage='general').
+         Desktop: 2 por vista · Móvil: 1. Si no hay ninguno, no se muestra. -->
+    <template id="home_testimonials" name="Home Testimonials">
+        <t t-set="testimonials" t-value="request.env['pdev.testimonial'].sudo()._get_home_testimonials()"/>
+        <section t-if="testimonials" class="o_cc o_cc1 pt40 pb56">
+            <div class="container">
+                <span class="pdev-badge mb-3">Lo que dicen mis clientes</span>
+                <h2 class="mb-4">Clientes que confían en mi trabajo</h2>
+                <div class="pdev-testimonials-carousel" t-att-data-single="len(testimonials) == 1">
+                    <div t-foreach="testimonials" t-as="testimonial" class="pdev-testimonial-slide">
+                        <div class="pdev-card w-100 h-100 p-4">
+                            <i class="fa fa-quote-left fa-lg text-o-color-2 mb-3 d-block"/>
+                            <p class="fst-italic" t-field="testimonial.text"/>
+                            <div class="d-flex align-items-center gap-3 mt-3">
+                                <img t-if="testimonial.company_logo"
+                                     t-attf-src="/web/image/pdev.testimonial/#{testimonial.id}/company_logo"
+                                     class="pdev-testimonial-logo" t-att-alt="testimonial.company"/>
+                                <div>
+                                    <div class="fw-semibold" t-field="testimonial.name"/>
+                                    <small>
+                                        <t t-out="testimonial.position"/><t t-if="testimonial.position and testimonial.company">, </t><t t-out="testimonial.company"/>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

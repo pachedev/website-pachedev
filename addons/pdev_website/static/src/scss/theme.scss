@@ -1,0 +1,235 @@
+//
+// Pachedev — Design tokens y utilidades base
+// Todos los estilos de marca viven en selectores .pdev-* para no colisionar
+//
+
+// Bloque de cuenta/e-commerce de Theme Prime en el sidebar móvil (menú
+// hamburguesa). Aún no hay tienda: se oculta hasta habilitar el ecommerce.
+.tp-hook-account-info {
+    display: none !important;
+}
+
+:root {
+    // Paleta (espejo de la paleta 'pachedev-1' para uso en CSS plano)
+    --pdev-primary: #172B4D;
+    --pdev-secondary: #304274;
+    --pdev-background: #F9FAFE;
+    --pdev-surface: #FFFFFF;
+    --pdev-dark: #232F3E;
+    --pdev-text: #4D5B7C;
+    --pdev-text-soft: #A9B4C7;
+    --pdev-border: #E6EAF4;
+
+    // Radios — "bordes redondeados moderados"
+    --pdev-radius-sm: .5rem; // botones, inputs
+    --pdev-radius-md: .75rem; // cards compactas, thumbnails
+    --pdev-radius-lg: 1rem; // cards principales, bandas
+    --pdev-radius-pill: 100rem; // badges y etiquetas de sección
+
+    // Sombras suaves
+    --pdev-shadow-sm: 0 1px 2px rgba(23, 43, 77, .06);
+    --pdev-shadow-md: 0 6px 24px rgba(23, 43, 77, .08);
+    --pdev-shadow-lg: 0 16px 40px rgba(23, 43, 77, .12);
+
+    // Ritmo vertical — mucho espacio entre bloques
+    --pdev-section-py: 5rem;
+    --pdev-section-gap: 3rem;
+
+    --pdev-transition: .2s ease;
+}
+
+// Ancho de contenido: se usa el default de Bootstrap/Theme Prime (1302px en
+// ≥1400px). El "contenido pegado a los laterales" original era un bug de
+// pdev_general_utilities (.container{max-width:100%} global, ya corregido);
+// si se requiere un cap distinto, agregarlo aquí sin min()/var() (Sass
+// intercepta min() y no evalúa var() en compile).
+
+// ── Jerarquía tipográfica (Reeni: H1 muy grande, tracking apretado) ───────
+#wrap {
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        letter-spacing: -.02em;
+        line-height: 1.15;
+    }
+
+    h1 {
+        font-weight: 700;
+    }
+
+    h2 {
+        font-weight: 700;
+        font-size: calc(1.375rem + 1.05vw); // ~2.4rem en desktop
+    }
+
+    p.lead {
+        font-size: 1.125rem;
+        line-height: 1.7;
+    }
+
+    p,
+    li {
+        line-height: 1.7;
+    }
+}
+
+@media (min-width: 992px) {
+    #wrap h2 {
+        font-size: 2.25rem;
+    }
+}
+
+// ── Botones (pill suave, hover con elevación discreta) ────────────────────
+#wrap,
+.pdev-footer {
+    .btn {
+        font-weight: 600;
+        border-radius: .625rem;
+        transition: all var(--pdev-transition);
+    }
+
+    .btn-primary,
+    .btn-outline-primary {
+        padding: .625rem 1.5rem;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(23, 43, 77, .25);
+    }
+}
+
+// ── Ritmo vertical: más aire entre secciones (mucho espacio en blanco) ────
+#wrap section.pt56 {
+    padding-top: 4.5rem;
+}
+
+#wrap section.pb56 {
+    padding-bottom: 4.5rem;
+}
+
+@media (min-width: 992px) {
+    #wrap section.pt56 {
+        padding-top: 5.5rem;
+    }
+
+    #wrap section.pb56 {
+        padding-bottom: 5.5rem;
+    }
+}
+
+// ── Header: aire lateral extra dentro del nav ─────────────────────────────
+header .navbar #o_main_nav {
+    padding-inline: 1.5rem;
+}
+
+// El header que aparece al hacer scroll (o_header_affixed) usa otro logo
+// (img.logo) de mayor tamaño; se fuerza a la misma altura que el principal.
+header.o_header_affixed {
+
+    .navbar-brand img,
+    img.logo {
+        height: 2.25rem !important;
+        max-height: 2.25rem;
+        width: auto !important;
+    }
+}
+
+// ── CTA "Hablemos" del header (mockup: botón oscuro con flecha) ───────────
+header .navbar #top_menu .nav-link[href="/contacto"] {
+    background-color: var(--pdev-primary);
+    color: #FFFFFF !important;
+    border-radius: .625rem;
+    padding: .5rem 1.25rem !important;
+    margin-left: .75rem;
+    font-weight: 600;
+    transition: all var(--pdev-transition);
+
+    &::after {
+        content: "\2192"; // →
+        margin-left: .5rem;
+        display: inline-block;
+        transition: transform var(--pdev-transition);
+    }
+
+    &:hover {
+        background-color: var(--pdev-secondary);
+
+        &::after {
+            transform: translateX(3px);
+        }
+    }
+}
+
+// ── Etiqueta de sección (pill con punto, ej. "● SERVICIOS") ────────────────
+.pdev-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .375rem 1rem;
+    border-radius: var(--pdev-radius-pill);
+    background-color: rgba(23, 43, 77, .06);
+    color: var(--pdev-primary);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+
+    &::before {
+        content: "";
+        width: .375rem;
+        height: .375rem;
+        border-radius: 50%;
+        background-color: var(--pdev-primary);
+    }
+}
+
+// ── Card base ──────────────────────────────────────────────────────────────
+.pdev-card {
+    background-color: var(--pdev-surface);
+    border: 1px solid var(--pdev-border);
+    border-radius: var(--pdev-radius-lg);
+    box-shadow: var(--pdev-shadow-sm);
+    transition: box-shadow var(--pdev-transition), transform var(--pdev-transition);
+
+    &.pdev-card-hover:hover {
+        box-shadow: var(--pdev-shadow-md);
+        transform: translateY(-2px);
+    }
+}
+
+// ── Contenedor de icono (cuadro suave con icono de línea) ─────────────────
+.pdev-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--pdev-radius-md);
+    background-color: rgba(23, 43, 77, .06);
+    color: var(--pdev-primary);
+    font-size: 1.25rem;
+}
+
+// ── Animación discreta de entrada (usada por snippets propios) ────────────
+@media (prefers-reduced-motion: no-preference) {
+    .pdev-fade-up {
+        animation: pdev-fade-up .5s ease both;
+    }
+
+    @keyframes pdev-fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}

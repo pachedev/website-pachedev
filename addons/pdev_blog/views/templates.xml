@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Activa opciones estándar del blog que piden los mockups -->
+    <record id="website_blog.opt_blog_sidebar_show" model="ir.ui.view">
+        <field name="active" eval="True"/>
+    </record>
+    <record id="website_blog.opt_blog_cards_design" model="ir.ui.view">
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Header del detalle: se usa el modo nativo "Title Above Cover"
+         (opt_blog_post_regular_cover) como base y se restiliza a un header split
+         (texto + imagen al lado) tipo detalle de servicio. La activación de esa
+         opción y la desactivación del breadcrumb nativo (el header pdev ya trae
+         "Volver al blog") se hacen en hooks.py::setup_blog_options, porque estas
+         opciones tienen copias por website (COW) que un <record> no toca. El
+         toggle "Title on/above Cover" del editor sigue disponible. -->
+
+    <!-- Header pdev: REEMPLAZA #title con una estructura idéntica al detalle de
+         servicio (breadcrumb arriba → "Volver al blog" → row: texto col-6 |
+         imagen col-6). priority alta: se aplica después de opt_blog_post_regular_cover
+         (que envuelve #title en un .container). #title existe en el arch base
+         (default) y en el de regular_cover, así el xpath valida siempre.
+         La imagen se edita con la herramienta nativa de Portada (record_cover);
+         solo se muestra si hay imagen (o en edición, para poder añadirla). -->
+    <template id="pdev_blog_header" inherit_id="website_blog.blog_post_complete"
+              priority="99" name="PDEV Blog Header">
+        <xpath expr="//section[@id='o_wblog_post_top']//div[@id='title']" position="replace">
+            <!-- Modo "Title Above Cover" (regular): header split estilo detalle
+                 de servicio. Bordes alineados al container (ps/pe-lg-0) para
+                 coincidir con el contenido de abajo; gap interno por gutter. -->
+            <t t-set="pdev_header_wrap"
+               t-value="'o_wblog_read_with_sidebar mx-auto' if (opt_blog_post_readable and opt_blog_post_sidebar) else ''"/>
+            <div id="title" t-if="opt_blog_post_regular_cover"
+                 t-attf-class="blog_header o_wblog_regular_cover_container pdev-blog-header #{pdev_header_wrap}" t-ignore="True">
+                <!-- Ruta de navegación (opcional) arriba del todo, como en la base -->
+                <t t-if="opt_blog_post_breadcrumb" t-call="website_blog.post_breadcrumbs">
+                    <t t-set="additionnal_classes" t-value="'mb-3 bg-transparent'"/>
+                </t>
+                <a href="/blog" class="pdev-link small d-inline-flex align-items-center mb-3">
+                    <i class="fa fa-arrow-left me-1"/>Volver al blog
+                </a>
+                <!-- Estructura idéntica al detalle de servicio: gutter por
+                     defecto (gap y alineación al borde del container), sin
+                     ps/pe/g custom (empujan el contenido fuera del container).
+                     align-items-stretch → la imagen iguala la altura del texto
+                     y su borde superior queda alineado con el badge/título. -->
+                <div class="row align-items-stretch">
+                    <div class="col-12 col-lg-6">
+                        <span class="pdev-badge mb-3" t-out="blog_post.blog_id.name"/>
+                        <h1 t-field="blog_post.name" class="o_wblog_post_name o_editable_no_shadow fw-bold mb-2"
+                            data-oe-expression="blog_post.name" t-att-data-blog-id="blog_post.id" placeholder="Título"/>
+                        <div t-field="blog_post.subtitle" class="o_wblog_post_subtitle lead mb-3"
+                             placeholder="Subtítulo"/>
+                        <t t-call="website_blog.blog_post_info"/>
+                    </div>
+                    <div class="col-12 col-lg-6 mt-4 mt-lg-0"
+                         t-if="editable or blog_post._get_background() != 'none'">
+                        <t t-call="website.record_cover">
+                            <t t-set="_record" t-value="blog_post"/>
+                            <t t-set="use_size" t-value="True"/>
+                            <t t-set="use_filters" t-value="True"/>
+                            <t t-set="display_opt_name">Blog Post Cover</t>
+                            <t t-set="additionnal_classes" t-value="'pdev-blog-cover-img'"/>
+                        </t>
+                    </div>
+                </div>
+            </div>
+            <!-- Modo "Title on Cover" (portada de fondo, título encima): se
+                 conserva el header nativo de Odoo (no romperlo). -->
+            <div id="title" t-else="" class="blog_header" t-ignore="True">
+                <t t-call="website.record_cover">
+                    <t t-set="_record" t-value="blog_post"/>
+                    <t t-set="snippet_autofocus" t-value="True"/>
+                    <t t-set="use_filters" t-value="True"/>
+                    <t t-set="use_size" t-value="True"/>
+                    <t t-set="display_opt_name">Blog Post Cover</t>
+                    <t t-set="additionnal_classes" t-value="'o_wblog_post_page_cover'"/>
+                    <div class="container text-center position-relative h-100 d-flex flex-column flex-grow-1 justify-content-around">
+                        <div t-attf-class="o_wblog_post_title">
+                            <h1 t-field="blog_post.name" class="o_wblog_post_name o_editable_no_shadow" data-oe-expression="blog_post.name" t-att-data-blog-id="blog_post.id" placeholder="Blog Post Title"/>
+                            <div t-field="blog_post.subtitle" class="o_wblog_post_subtitle o_editable_no_shadow" placeholder="Subtitle"/>
+                        </div>
+                        <t t-set="resize_classes" t-value="set(json.loads(_record.cover_properties).get('resize_class', '').split(' '))"/>
+                        <a t-if="{'o_full_screen_height', 'o_half_screen_height', 'cover_full', 'cover_mid'}.intersection(resize_classes)"
+                            id="o_wblog_post_content_jump" href="#o_wblog_post_main"
+                            class="css_editable_mode_hidden justify-content-center align-items-center rounded-circle mx-auto mb-5 text-decoration-none">
+                            <i class="fa fa-angle-down fa-3x text-white" aria-label="To blog content" title="To blog content"/>
+                        </a>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Tiempo de lectura junto a la fecha/autor en el info del post -->
+    <template id="pdev_blog_post_info" inherit_id="website_blog.blog_post_info" name="PDEV Tiempo de lectura">
+        <xpath expr="//div[@id='o_wblog_post_info']" position="inside">
+            <span class="ms-2 text-nowrap"><i class="fa fa-clock-o fa-fw"/><t t-out="blog_post.reading_time"/> min de lectura</span>
+        </xpath>
+    </template>
+
+    <!-- Hero del blog (estilo Pachedev) al inicio del listado -->
+    <template id="blog_index_hero" inherit_id="website_blog.blog_post_short" name="PDEV Blog Hero">
+        <xpath expr="//div[@id='o_wblog_blog_top']" position="before">
+            <section class="o_cc o_cc2 pt56 pb40 pdev-blog-hero">
+                <div class="container">
+                    <span class="pdev-badge mb-3">Blog</span>
+                    <h1 class="display-5 fw-bold mb-3" t-out="blog.name if blog else 'Blog'"/>
+                    <p class="lead mb-0">
+                        <t t-if="blog and blog.subtitle" t-out="blog.subtitle"/>
+                        <t t-else="">Ideas, experiencias y conocimiento sobre Odoo, desarrollo de software, automatización, cloud y buenas prácticas.</t>
+                    </p>
+                </div>
+            </section>
+        </xpath>
+    </template>
+
+    <!-- Oculta el bloque 'About us' placeholder del sidebar estándar -->
+    <template id="blog_sidebar_hide_about" inherit_id="website_blog.sidebar_blog_index" name="PDEV Blog Sidebar Cleanup">
+        <xpath expr="//div[hasclass('o_wblog_sidebar_block')][1]" position="attributes">
+            <attribute name="class">o_wblog_sidebar_block pb-5 d-none</attribute>
+        </xpath>
+    </template>
+
+    <!-- Artículos populares en el sidebar del listado -->
+    <template id="blog_sidebar_popular" inherit_id="website_blog.sidebar_blog_index" name="PDEV Artículos populares">
+        <xpath expr="//div[@id='o_wblog_sidebar']" position="inside">
+            <t t-set="popular_posts" t-value="request.env['blog.post']._get_popular_posts(blog=blog if blog else None)"/>
+            <div t-if="popular_posts" class="pdev-card p-3 mt-4">
+                <h6 class="fw-semibold mb-3">Artículos populares</h6>
+                <div t-foreach="popular_posts" t-as="popular" class="d-flex gap-2 mb-3">
+                    <span class="fw-bold text-o-color-2" t-out="popular_index + 1"/>
+                    <div>
+                        <a t-att-href="popular.website_url" class="pdev-link small d-block" t-out="popular.name"/>
+                        <small class="text-muted"><i class="fa fa-clock-o me-1"/><t t-out="popular.reading_time"/> min de lectura</small>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

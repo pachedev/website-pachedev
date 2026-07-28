@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════════════════════ /services — listado ══════════════════════ -->
+    <template id="services_index" name="Servicios">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+
+                <!-- Hero -->
+                <section class="o_cc o_cc2 pt56 pb56">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-12 col-lg-7">
+                                <span class="pdev-badge mb-3">Servicios</span>
+                                <h1 class="display-5 fw-bold mb-3">
+                                    Soluciones tecnológicas que <span class="text-o-color-2">impulsan tu negocio</span>
+                                </h1>
+                                <p class="lead mb-0">
+                                    Ayudo a empresas a optimizar procesos, automatizar
+                                    operaciones y construir software a la medida con
+                                    tecnologías modernas y metodologías ágiles.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Grid de servicios -->
+                <section class="o_cc o_cc1 pt56 pb56">
+                    <div class="container">
+                        <span class="pdev-badge mb-3">Nuestros servicios</span>
+                        <h2 class="mb-4">¿En qué puedo ayudarte?</h2>
+                        <div class="row g-4">
+                            <div t-foreach="services" t-as="service" class="col-12 col-md-6 col-lg-4 d-flex">
+                                <div class="pdev-card pdev-card-hover w-100 p-4">
+                                    <span class="pdev-icon-box mb-3">
+                                        <i t-att-class="'fa ' + (service.icon or 'fa-cube')"/>
+                                    </span>
+                                    <h5 class="fw-semibold" t-field="service.name"/>
+                                    <p class="mb-3" t-field="service.summary"/>
+                                    <ul class="list-unstyled mb-3">
+                                        <li t-foreach="service._split_lines(service.card_bullets)"
+                                            t-as="bullet" class="mb-1">
+                                            <i class="fa fa-check-circle text-o-color-1 me-2"/>
+                                            <small t-out="bullet"/>
+                                        </li>
+                                    </ul>
+                                    <a t-att-href="service.website_url" class="pdev-link">
+                                        Más información <i class="fa fa-arrow-right ms-1"/>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Proceso -->
+                <section class="o_cc o_cc2 pt56 pb56">
+                    <div class="container">
+                        <span class="pdev-badge mb-3">Nuestro proceso</span>
+                        <h2 class="mb-4">Así trabajamos contigo</h2>
+                        <t t-call="pdev_website.process_steps"/>
+                    </div>
+                </section>
+
+                <!-- CTA -->
+                <t t-call="pdev_website.s_pdev_cta_banner"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- Proceso de trabajo compartido (5 pasos) -->
+    <!-- Pasos como HTML explícito para que los textos sean traducibles (model_terms). -->
+    <template id="process_steps" name="Proceso de trabajo">
+        <div class="row text-center g-4 pdev-process">
+            <div class="col-6 col-lg">
+                <span class="pdev-process-icon mb-3"><i class="fa fa-user-o" title="Paso"/></span>
+                <div class="small fw-bold text-o-color-2 mb-1">01</div>
+                <h6 class="fw-semibold">Entendemos tu negocio</h6>
+                <p class="small mb-0">Escuchamos tus necesidades y analizamos tus procesos para entender el problema real.</p>
+            </div>
+            <div class="col-6 col-lg">
+                <span class="pdev-process-icon mb-3"><i class="fa fa-bullseye" title="Paso"/></span>
+                <div class="small fw-bold text-o-color-2 mb-1">02</div>
+                <h6 class="fw-semibold">Proponemos la solución</h6>
+                <p class="small mb-0">Diseñamos la mejor estrategia tecnológica alineada a tus objetivos.</p>
+            </div>
+            <div class="col-6 col-lg">
+                <span class="pdev-process-icon mb-3"><i class="fa fa-code" title="Paso"/></span>
+                <div class="small fw-bold text-o-color-2 mb-1">03</div>
+                <h6 class="fw-semibold">Desarrollamos</h6>
+                <p class="small mb-0">Construimos la solución con buenas prácticas, calidad y seguridad.</p>
+            </div>
+            <div class="col-6 col-lg">
+                <span class="pdev-process-icon mb-3"><i class="fa fa-rocket" title="Paso"/></span>
+                <div class="small fw-bold text-o-color-2 mb-1">04</div>
+                <h6 class="fw-semibold">Implementamos</h6>
+                <p class="small mb-0">Desplegamos, integramos y capacitamos a tu equipo para el uso.</p>
+            </div>
+            <div class="col-6 col-lg">
+                <span class="pdev-process-icon mb-3"><i class="fa fa-line-chart" title="Paso"/></span>
+                <div class="small fw-bold text-o-color-2 mb-1">05</div>
+                <h6 class="fw-semibold">Optimizamos y escalamos</h6>
+                <p class="small mb-0">Monitoreamos resultados y mejoramos continuamente para escalar tu negocio.</p>
+            </div>
+        </div>
+    </template>
+
+    <!-- ══════════════════ /services/slug — detalle ══════════════════ -->
+    <template id="service_detail" name="Detalle de servicio">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+
+                <!-- Hero -->
+                <section class="o_cc o_cc1 pt40 pb40">
+                    <div class="container">
+                        <a href="/services" class="pdev-link small">
+                            <i class="fa fa-arrow-left me-1"/> Volver a servicios
+                        </a>
+                        <div class="row align-items-center mt-3">
+                            <div class="col-12 col-lg-6">
+                                <span class="pdev-badge mb-3">Servicio</span>
+                                <h1 class="fw-bold mb-1" t-field="service.name"/>
+                                <h2 class="h4 text-o-color-2 mb-3" t-field="service.subtitle"/>
+                                <p class="lead mb-4" t-field="service.description"/>
+                                <div class="d-flex flex-wrap gap-2 mb-4">
+                                    <a href="/contact" class="btn btn-primary">
+                                        Agendar una reunión <i class="fa fa-arrow-right ms-1"/>
+                                    </a>
+                                    <a href="/contact" class="btn btn-outline-primary">Solicitar cotización</a>
+                                </div>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <small t-foreach="service._split_lines(service.hero_badges)" t-as="badge"
+                                           class="d-inline-flex align-items-center gap-1">
+                                        <i class="fa fa-check-circle text-o-color-1"/> <t t-out="badge"/>
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 text-center mt-4 mt-lg-0" t-if="service.image">
+                                <img t-attf-src="/web/image/pdev.service/#{service.id}/image"
+                                     class="img-fluid pdev-hero-image pdev-filter-image" t-att-alt="service.name"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Trío: qué es / propuesta / enfoque -->
+                <section class="o_cc o_cc1 pt24 pb40"
+                         t-if="service.what_is or service.value_proposition or service.approach">
+                    <div class="container">
+                        <div class="pdev-card p-4">
+                            <div class="row g-4">
+                                <div class="col-12 col-lg-4" t-if="service.what_is">
+                                    <span class="pdev-icon-box mb-2"><i class="fa fa-info-circle"/></span>
+                                    <h6 class="fw-semibold">¿Qué es?</h6>
+                                    <p class="small mb-0" t-field="service.what_is"/>
+                                </div>
+                                <div class="col-12 col-lg-4" t-if="service.value_proposition">
+                                    <span class="pdev-icon-box mb-2"><i class="fa fa-diamond"/></span>
+                                    <h6 class="fw-semibold">Nuestra propuesta de valor</h6>
+                                    <p class="small mb-0" t-field="service.value_proposition"/>
+                                </div>
+                                <div class="col-12 col-lg-4" t-if="service.approach">
+                                    <span class="pdev-icon-box mb-2"><i class="fa fa-handshake-o"/></span>
+                                    <h6 class="fw-semibold">Enfoque</h6>
+                                    <p class="small mb-0" t-field="service.approach"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Problemas -->
+                <section class="o_cc o_cc1 pt24 pb40" t-if="service.problems">
+                    <div class="container">
+                        <span class="pdev-badge mb-3">Problemas que resolvemos</span>
+                        <h2 class="mb-4">¿Qué problemas resolvemos?</h2>
+                        <div class="row g-3">
+                            <div t-foreach="service._split_lines(service.problems)" t-as="problem"
+                                 class="col-12 col-md-6 col-lg d-flex">
+                                <div class="pdev-card w-100 p-3 d-flex align-items-center gap-2">
+                                    <i class="fa fa-exclamation-circle text-o-color-2"/>
+                                    <small class="fw-medium" t-out="problem"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Beneficios + Cliente ideal -->
+                <section class="o_cc o_cc2 pt56 pb56" t-if="service.benefits or service.ideal_client">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-12 col-lg-6 d-flex" t-if="service.benefits">
+                                <div class="pdev-card w-100 p-4">
+                                    <span class="pdev-badge mb-3">Beneficios clave</span>
+                                    <h4 class="mb-3">Beneficios para tu empresa</h4>
+                                    <ul class="list-unstyled mb-0">
+                                        <li t-foreach="service._split_lines(service.benefits)" t-as="benefit"
+                                            class="mb-2">
+                                            <i class="fa fa-check-square text-o-color-1 me-2"/>
+                                            <t t-out="benefit"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 d-flex" t-if="service.ideal_client">
+                                <div class="pdev-card w-100 p-4">
+                                    <span class="pdev-badge mb-3">¿Para quién es este servicio?</span>
+                                    <h4 class="mb-3">Cliente ideal</h4>
+                                    <p t-if="service.ideal_client_intro" t-field="service.ideal_client_intro"/>
+                                    <ul class="list-unstyled mb-0">
+                                        <li t-foreach="service._split_lines(service.ideal_client)" t-as="client"
+                                            class="mb-2">
+                                            <i class="fa fa-check-circle text-o-color-1 me-2"/>
+                                            <t t-out="client"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Alcance / Características / Tecnologías -->
+                <section class="o_cc o_cc1 pt56 pb40"
+                         t-if="service.scope or service.features or service.technologies">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-12 col-lg-4 d-flex" t-if="service.scope">
+                                <div class="pdev-card w-100 p-4">
+                                    <span class="pdev-icon-box mb-3"><i class="fa fa-tasks"/></span>
+                                    <h5 class="fw-semibold mb-3">Alcance del servicio</h5>
+                                    <ul class="list-unstyled mb-0">
+                                        <li t-foreach="service._split_lines(service.scope)" t-as="item" class="mb-2">
+                                            <i class="fa fa-check text-o-color-1 me-2"/><small t-out="item"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-4 d-flex" t-if="service.features">
+                                <div class="pdev-card w-100 p-4">
+                                    <span class="pdev-icon-box mb-3"><i class="fa fa-list-ul"/></span>
+                                    <h5 class="fw-semibold mb-3">Características principales</h5>
+                                    <ul class="list-unstyled mb-0">
+                                        <li t-foreach="service._split_lines(service.features)" t-as="item" class="mb-2">
+                                            <i class="fa fa-check text-o-color-1 me-2"/><small t-out="item"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-4 d-flex" t-if="service.technologies">
+                                <div class="pdev-card w-100 p-4">
+                                    <span class="pdev-icon-box mb-3"><i class="fa fa-wrench"/></span>
+                                    <h5 class="fw-semibold mb-3">Tecnologías y herramientas</h5>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <span t-foreach="service._split_lines(service.technologies)" t-as="tech"
+                                              class="pdev-tech-chip pdev-tech-chip-sm"
+                                              t-out="tech"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Proceso -->
+                <section class="o_cc o_cc1 pt24 pb40">
+                    <div class="container">
+                        <h2 class="mb-4">Nuestro proceso de trabajo</h2>
+                        <t t-call="pdev_website.process_steps"/>
+                    </div>
+                </section>
+
+                <!-- Entregables / Casos de uso / Metodologías -->
+                <section class="o_cc o_cc2 pt56 pb56"
+                         t-if="service.deliverables or service.use_cases or service.methodologies">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-12 col-lg-4 d-flex" t-if="service.deliverables">
+                                <div class="pdev-card w-100 p-4">
+                                    <span class="pdev-icon-box mb-3"><i class="fa fa-cube"/></span>
+                                    <h5 class="fw-semibold mb-3">Entregables incluidos</h5>
+                                    <ul class="list-unstyled mb-0">
+                                        <li t-foreach="service._split_lines(service.deliverables)" t-as="item" class="mb-2">
+                                            <i class="fa fa-check text-o-color-1 me-2"/><small t-out="item"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-4 d-flex" t-if="service.use_cases">
+                                <div class="pdev-card w-100 p-4">
+                                    <span class="pdev-icon-box mb-3"><i class="fa fa-lightbulb-o"/></span>
+                                    <h5 class="fw-semibold mb-3">Casos de uso</h5>
+                                    <ul class="list-unstyled mb-0">
+                                        <li t-foreach="service._split_lines(service.use_cases)" t-as="item" class="mb-2">
+                                            <i class="fa fa-check text-o-color-1 me-2"/><small t-out="item"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-4 d-flex" t-if="service.methodologies">
+                                <div class="pdev-card w-100 p-4">
+                                    <span class="pdev-icon-box mb-3"><i class="fa fa-refresh"/></span>
+                                    <h5 class="fw-semibold mb-3">Metodologías</h5>
+                                    <p t-if="service.methodologies_intro" class="small"
+                                       t-field="service.methodologies_intro"/>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <span t-foreach="service._split_lines(service.methodologies)" t-as="method"
+                                              class="pdev-tech-chip pdev-tech-chip-sm"
+                                              t-out="method"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Testimonios -->
+                <section class="o_cc o_cc1 pt56 pb40" t-if="service.testimonial_ids">
+                    <div class="container">
+                        <span class="pdev-badge mb-3">Lo que dicen mis clientes</span>
+                        <div class="row g-4 mt-1">
+                            <div t-foreach="service.testimonial_ids" t-as="testimonial"
+                                 class="col-12 col-lg-6 d-flex">
+                                <div class="pdev-card w-100 p-4">
+                                    <i class="fa fa-quote-left fa-lg text-o-color-2 mb-3 d-block"/>
+                                    <p class="fst-italic" t-field="testimonial.text"/>
+                                    <div class="d-flex align-items-center gap-3 mt-3">
+                                        <img t-if="testimonial.company_logo"
+                                             t-attf-src="/web/image/pdev.testimonial/#{testimonial.id}/company_logo"
+                                             class="pdev-testimonial-logo" t-att-alt="testimonial.company"/>
+                                        <div>
+                                            <div class="fw-semibold" t-field="testimonial.name"/>
+                                            <small>
+                                                <t t-out="testimonial.position"/><t t-if="testimonial.position and testimonial.company">, </t><t t-out="testimonial.company"/>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ + CTA de contacto -->
+                <section class="o_cc o_cc1 pt24 pb56" t-if="service.faq_ids">
+                    <div class="container">
+                        <span class="pdev-badge mb-3">Preguntas frecuentes</span>
+                        <div class="row g-4 mt-1">
+                            <div class="col-12 col-lg-7">
+                                <div class="accordion" id="pdevServiceFaq">
+                                    <div t-foreach="service.faq_ids" t-as="faq" class="accordion-item">
+                                        <h6 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button"
+                                                    data-bs-toggle="collapse"
+                                                    t-attf-data-bs-target="#pdevFaq#{faq.id}">
+                                                <t t-out="faq.question"/>
+                                            </button>
+                                        </h6>
+                                        <div t-attf-id="pdevFaq#{faq.id}" class="accordion-collapse collapse"
+                                             data-bs-parent="#pdevServiceFaq">
+                                            <div class="accordion-body">
+                                                <t t-out="faq.answer"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-5 d-flex">
+                                <div class="o_cc o_cc2 pdev-card w-100 p-4 text-center align-self-start">
+                                    <h4 class="mb-2">¿Listo para transformar tu negocio?</h4>
+                                    <p class="mb-3">
+                                        Hablemos sobre tu proyecto y descubramos cómo
+                                        podemos ayudarte a alcanzar tus objetivos.
+                                    </p>
+                                    <a href="/contact" class="btn btn-primary">
+                                        Agendar reunión <i class="fa fa-arrow-right ms-1"/>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CTA final -->
+                <t t-call="pdev_website.s_pdev_cta_banner"/>
+            </div>
+        </t>
+    </template>
+
+</odoo>

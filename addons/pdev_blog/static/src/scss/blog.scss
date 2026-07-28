@@ -1,0 +1,203 @@
+//
+// Pachedev — Estilos del blog (alineados a los design tokens de pdev_website)
+//
+
+// ── Hero ──────────────────────────────────────────────────────────────────
+.pdev-blog-hero {
+    h1 {
+        letter-spacing: -.02em;
+    }
+}
+
+// El header editable vacío del blog no debe dejar hueco
+#o_wblog_blog_top:empty {
+    display: none;
+}
+
+// ── Navegación de categorías (chips tipo pill) ────────────────────────────
+#o_wblog_nav {
+    .nav-link,
+    .dropdown-toggle {
+        border-radius: var(--pdev-radius-pill);
+        font-weight: 600;
+        font-size: .875rem;
+        color: var(--pdev-text);
+        padding: .375rem 1rem;
+
+        &.active,
+        &:hover {
+            background-color: rgba(23, 43, 77, .06);
+            color: var(--pdev-primary);
+        }
+    }
+}
+
+// ── Cards de artículos ────────────────────────────────────────────────────
+#o_wblog_index_content {
+    .card,
+    .o_wblog_post {
+        border: 1px solid var(--pdev-border);
+        border-radius: var(--pdev-radius-lg);
+        box-shadow: var(--pdev-shadow-sm);
+        overflow: hidden;
+        transition: box-shadow var(--pdev-transition), transform var(--pdev-transition);
+
+        &:hover {
+            box-shadow: var(--pdev-shadow-md);
+            transform: translateY(-2px);
+        }
+    }
+
+    .card-body {
+        padding: 1.25rem;
+    }
+
+    // Título del artículo
+    .o_wblog_post_title,
+    h2 a,
+    h3 a {
+        color: var(--pdev-primary);
+        font-weight: 700;
+        letter-spacing: -.01em;
+
+        &:hover {
+            color: var(--pdev-secondary);
+        }
+    }
+}
+
+// Imagen de portada de la card (altura consistente en el listado)
+#o_wblog_index_content {
+    .o_wblog_post_cover,
+    .o_record_cover_container {
+        border-radius: var(--pdev-radius-lg) var(--pdev-radius-lg) 0 0;
+        min-height: 180px !important;
+        height: 180px !important;
+    }
+}
+
+// ── Sidebar ───────────────────────────────────────────────────────────────
+#o_wblog_sidebar {
+    h6 {
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--pdev-primary);
+    }
+
+    .form-control {
+        border-radius: var(--pdev-radius-sm);
+        border-color: var(--pdev-border);
+    }
+
+    // Tags como pills suaves
+    .badge,
+    .o_tag {
+        border-radius: var(--pdev-radius-pill);
+    }
+}
+
+// ── Meta de lectura (autor · fecha · minutos) ─────────────────────────────
+.pdev-blog-meta {
+    color: var(--pdev-text);
+
+    small {
+        color: var(--pdev-text);
+    }
+}
+
+// ── Header del detalle (estilo detalle de servicio) ───────────────────────
+// #title se reemplaza (templates.xml → pdev_blog_header) por: breadcrumb →
+// "Volver al blog" → row [texto col-6 | imagen col-6]. El layout lo da el grid
+// de Bootstrap (row/col); aquí solo tokens de marca y el tamaño de la imagen.
+.pdev-blog-header {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+
+    .o_wblog_post_name {
+        letter-spacing: -.02em;
+        font-weight: 700;
+    }
+
+    .o_wblog_post_subtitle {
+        color: var(--pdev-text);
+        font-size: 1.125rem;
+    }
+
+    #o_wblog_post_info {
+        color: var(--pdev-text) !important;
+    }
+
+    // Imagen de portada al lado del título. Iguala la altura del bloque de
+    // texto (col estirada con align-items-stretch) para que su borde superior
+    // quede alineado con el badge/título. Sin bordes redondeados (se ven mal).
+    .pdev-blog-cover-img {
+        height: 100% !important;
+        min-height: 220px !important;
+        border-radius: 0;
+        overflow: hidden;
+    }
+}
+
+// Fallback: si el usuario cambia a "Title on Cover" (portada de fondo), se
+// limita la altura gigante del banner nativo (y sin bordes redondeados).
+#o_wblog_post_top {
+    .o_wblog_post_page_cover.o_half_screen_height,
+    .o_record_cover_container.o_half_screen_height {
+        min-height: 320px !important;
+        height: 320px !important;
+        border-radius: 0;
+    }
+
+    .o_wblog_post_title {
+        letter-spacing: -.02em;
+        font-weight: 700;
+    }
+}
+
+// Contenido del artículo con ancho legible y buen ritmo
+#o_wblog_post_main {
+    .o_wblog_post_content_field,
+    #o_wblog_post_content {
+        font-size: 1.05rem;
+        line-height: 1.75;
+    }
+}
+
+// ── Sin barra lateral: el contenido llena el ancho ────────────────────────
+// Con la opción "Barra lateral" desactivada (default), website_blog deja el
+// contenido encajonado en `o_container_small` (~md) centrado, dejando huecos
+// laterales. Cuando NO existe la columna de sidebar en el DOM, se expande el
+// contenido al ancho del `.container` (#o_wblog_post_main), conservando los
+// márgenes laterales del sitio. Sin tocar el HTML del core (solo :has()).
+#o_wblog_post_main:not(:has(#o_wblog_post_sidebar_col)) {
+    .o_container_small {
+        max-width: 100%;
+        // #o_wblog_post_main ya es .container y aporta el margen lateral del
+        // sitio; se anula el padding anidado para no duplicarlo.
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+#o_wblog_post_content {
+    h2, h3, h4 {
+        letter-spacing: -.01em;
+        margin-top: 2rem;
+    }
+
+    pre {
+        background-color: var(--pdev-dark);
+        color: #E6EAF4;
+        border-radius: var(--pdev-radius-md);
+        padding: 1rem 1.25rem;
+    }
+
+    blockquote {
+        border-left: 3px solid var(--pdev-primary);
+        background-color: var(--pdev-background);
+        padding: 1rem 1.25rem;
+        border-radius: 0 var(--pdev-radius-md) var(--pdev-radius-md) 0;
+    }
+}

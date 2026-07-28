@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Bloque de código con etiqueta de lenguaje. El editor no ofrece <pre>,
+         por eso el snippet. Sin resaltado de sintaxis: el estilo dark viene de
+         blog.scss / blog_snippets.scss. -->
+    <template id="s_pdev_blog_code" name="PDEV Blog Código">
+        <section class="s_pdev_blog_code pdev-code my-4" data-name="Código">
+            <div class="pdev-code-label">bash</div>
+            <pre class="mb-0"><code>docker exec -it mi-contenedor bash</code></pre>
+        </section>
+    </template>
+
+</odoo>

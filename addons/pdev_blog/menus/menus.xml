@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Pachedev > Artículos del blog (acción estándar de website_blog) -->
+    <menuitem id="menu_pdev_blog_posts"
+              name="Artículos del blog"
+              parent="pdev_website.menu_pdev_root"
+              action="website_blog.action_blog_post"
+              sequence="50"/>
+
+</odoo>

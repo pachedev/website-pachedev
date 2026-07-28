@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Nota destacada dentro del texto. Variantes de color cambiando la clase
+         del bloque: pdev-callout-info (default), -tip, -warn. -->
+    <template id="s_pdev_blog_callout" name="PDEV Blog Nota">
+        <section class="s_pdev_blog_callout pdev-callout pdev-callout-info my-4" data-name="Nota">
+            <div class="d-flex gap-3">
+                <i class="fa fa-info-circle pdev-callout-icon"/>
+                <div>
+                    <strong class="d-block mb-1">Nota</strong>
+                    <p class="mb-0">
+                        Texto de la nota: un matiz, una advertencia o un dato que
+                        complementa el párrafo anterior sin interrumpir la lectura.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

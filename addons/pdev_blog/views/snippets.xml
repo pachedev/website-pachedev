@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Los bloques del blog se agrupan en un grupo propio "Pachedev Blog": al
+         seleccionar la tarjeta del grupo se abre el diálogo con los bloques.
+         El diálogo de grupos solo lista snippets de ESTRUCTURA (root <section>
+         con group="pdev_blog"); por eso estos snippets son de estructura y no
+         de contenido interno. Caen en el campo `content` del artículo, que en
+         edición es [data-oe-type=html] (zona de drop de estructura). -->
+    <template id="snippets" inherit_id="website.snippets" name="PDEV Blog snippets">
+        <!-- Tarjeta del grupo en el panel de categorías -->
+        <xpath expr="//t[@id='installed_snippets_hook']" position="after">
+            <t snippet-group="pdev_blog" t-snippet="website.s_snippet_group" string="Pachedev Blog"
+               t-thumbnail="/pdev_blog/static/src/img/snippets_thumbs/g_pdev_blog.svg"/>
+        </xpath>
+        <!-- Bloques del grupo (estructura) -->
+        <t t-snippet="website.s_banner" position="before">
+            <t t-snippet="pdev_blog.s_pdev_blog_toc" string="PDEV Tabla de contenidos" group="pdev_blog"
+               t-thumbnail="/pdev_blog/static/src/img/snippets_thumbs/s_pdev_blog_toc.svg">
+                <keywords>pachedev, blog, toc, indice, contenidos</keywords>
+            </t>
+            <t t-snippet="pdev_blog.s_pdev_blog_key_points" string="PDEV Puntos clave" group="pdev_blog"
+               t-thumbnail="/pdev_blog/static/src/img/snippets_thumbs/s_pdev_blog_key_points.svg">
+                <keywords>pachedev, blog, resumen, puntos, takeaways</keywords>
+            </t>
+            <t t-snippet="pdev_blog.s_pdev_blog_callout" string="PDEV Nota" group="pdev_blog"
+               t-thumbnail="/pdev_blog/static/src/img/snippets_thumbs/s_pdev_blog_callout.svg">
+                <keywords>pachedev, blog, nota, aviso, tip, callout</keywords>
+            </t>
+            <t t-snippet="pdev_blog.s_pdev_blog_steps" string="PDEV Pasos" group="pdev_blog"
+               t-thumbnail="/pdev_blog/static/src/img/snippets_thumbs/s_pdev_blog_steps.svg">
+                <keywords>pachedev, blog, pasos, proceso, flujo, diagrama</keywords>
+            </t>
+            <t t-snippet="pdev_blog.s_pdev_blog_topic_cards" string="PDEV Tarjetas" group="pdev_blog"
+               t-thumbnail="/pdev_blog/static/src/img/snippets_thumbs/s_pdev_blog_topic_cards.svg">
+                <keywords>pachedev, blog, tarjetas, cards, categorias</keywords>
+            </t>
+            <t t-snippet="pdev_blog.s_pdev_blog_code" string="PDEV Código" group="pdev_blog"
+               t-thumbnail="/pdev_blog/static/src/img/snippets_thumbs/s_pdev_blog_code.svg">
+                <keywords>pachedev, blog, codigo, code, snippet, terminal</keywords>
+            </t>
+            <t t-snippet="pdev_blog.s_pdev_blog_faq" string="PDEV Preguntas frecuentes" group="pdev_blog"
+               t-thumbnail="/pdev_blog/static/src/img/snippets_thumbs/s_pdev_blog_faq.svg">
+                <keywords>pachedev, blog, faq, preguntas, accordion</keywords>
+            </t>
+            <t t-snippet="pdev_blog.s_pdev_blog_cta" string="PDEV CTA de artículo" group="pdev_blog"
+               t-thumbnail="/pdev_blog/static/src/img/snippets_thumbs/s_pdev_blog_cta.svg">
+                <keywords>pachedev, blog, cta, contacto, hablemos</keywords>
+            </t>
+        </t>
+    </template>
+
+</odoo>

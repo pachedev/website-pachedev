@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Categorías -->
+    <record id="category_odoo" model="pdev.portfolio.category">
+        <field name="name">Odoo</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="category_automation" model="pdev.portfolio.category">
+        <field name="name">Automatización</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="category_web" model="pdev.portfolio.category">
+        <field name="name">Desarrollo Web</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="category_integrations" model="pdev.portfolio.category">
+        <field name="name">Integraciones</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="category_cloud" model="pdev.portfolio.category">
+        <field name="name">Cloud &amp; DevOps</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="category_chatbots" model="pdev.portfolio.category">
+        <field name="name">Chatbots</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- Testimonio de referencia (mockup SEvAC) -->
+    <record id="testimonial_conac" model="pdev.testimonial">
+        <field name="name">Fernando López Hernández</field>
+        <field name="position">Secretario Técnico</field>
+        <field name="company">CONAC</field>
+        <field name="usage">project</field>
+        <field name="text">SEvAC ha sido una herramienta clave para transparentar y estandarizar el proceso de evaluación de la Armonización Contable en México. El equipo de Pachedev demostró profesionalismo, compromiso y un alto nivel técnico.</field>
+    </record>
+
+    <!-- Testimonios generales (opiniones de clientes en el Home) -->
+    <record id="testimonial_home_1" model="pdev.testimonial">
+        <field name="name">Fernando López Hernández</field>
+        <field name="position">Secretario Técnico del CONAC</field>
+        <field name="usage">general</field>
+        <field name="sequence">10</field>
+        <field name="text">Pachedev nos ayudó a implementar Odoo de forma exitosa. Su profesionalismo, comunicación y conocimiento técnico fueron clave para el éxito del proyecto.</field>
+    </record>
+    <record id="testimonial_home_2" model="pdev.testimonial">
+        <field name="name">Director de Operaciones</field>
+        <field name="company">Empresa del sector público</field>
+        <field name="usage">general</field>
+        <field name="sequence">20</field>
+        <field name="text">La automatización de procesos que desarrolló nos permitió ahorrar cientos de horas de trabajo al mes y mejorar la calidad de nuestros reportes.</field>
+    </record>
+
+    <!-- Proyectos -->
+    <record id="project_sevac" model="pdev.portfolio.project">
+        <field name="name">SEvAC — Sistema de Evaluaciones de la Armonización Contable</field>
+        <field name="subtitle">Plataforma web para la evaluación y seguimiento del cumplimiento de la armonización contable en los entes públicos de México.</field>
+        <field name="sequence">10</field>
+        <field name="show_on_home" eval="True"/>
+        <field name="category_id" ref="category_web"/>
+        <field name="is_published" eval="True"/>
+        <field name="client">Consejo Nacional de Armonización Contable (CONAC)</field>
+        <field name="industry">Sector Público</field>
+        <field name="role">Desarrollador Full-Stack</field>
+        <field name="duration">12 meses</field>
+        <field name="year">2022 – 2023</field>
+        <field name="external_url">https://www.sevac.gob.mx</field>
+        <field name="technologies">Python
+Django
+PostgreSQL
+Bootstrap
+JavaScript
+HTML5
+CSS3</field>
+        <field name="problem">El CONAC requería una plataforma que permitiera a los entes públicos realizar evaluaciones periódicas sobre el cumplimiento de la Armonización Contable, centralizando la información y generando reportes ejecutivos confiables para la toma de decisiones.</field>
+        <field name="solution">Desarrollamos SEvAC, una plataforma web integral que automatiza el proceso de evaluación, validación y generación de reportes. La solución permite gestionar cuestionarios, evidencias, hallazgos y planes de acción de manera eficiente y segura.</field>
+        <field name="results">+90%|Entes evaluados a través de la plataforma
+-70%|Reducción en tiempos de generación de reportes
++99.9%|Disponibilidad del sistema en producción
++10K|Usuarios activos entre evaluadores y administradores</field>
+        <field name="learnings">Integración con múltiples fuentes de información gubernamental.
+Gestión de grandes volúmenes de datos y evidencias.
+Mejora continua basada en la retroalimentación de usuarios.
+Aprendizaje profundo en normativas contables del sector público.</field>
+        <field name="testimonial_id" ref="testimonial_conac"/>
+    </record>
+
+    <record id="project_chatbot_locatel" model="pdev.portfolio.project">
+        <field name="name">Chatbot Locatel</field>
+        <field name="subtitle">Chatbot en WhatsApp que redujo en 80% los tiempos de atención ciudadana en CDMX.</field>
+        <field name="sequence">20</field>
+        <field name="show_on_home" eval="True"/>
+        <field name="category_id" ref="category_chatbots"/>
+        <field name="is_published" eval="True"/>
+        <field name="client">Locatel</field>
+        <field name="industry">Sector Público</field>
+        <field name="role">Desarrollador Backend</field>
+        <field name="year">2023</field>
+        <field name="technologies">Python
+Infobip
+WhatsApp API
+PostgreSQL</field>
+        <field name="problem">Los ciudadanos dependían de líneas telefónicas saturadas para trámites, consultas y orientación, con largos tiempos de espera.</field>
+        <field name="solution">Chatbot en WhatsApp con flujos conversacionales para trámites y servicios, preguntas frecuentes, agendado de citas y canalización con asesores humanos cuando se requiere.</field>
+        <field name="results">-80%|Reducción en tiempos de atención
+24/7|Disponibilidad del servicio</field>
+        <field name="learnings">Diseño de flujos conversacionales claros para público general.
+Integración de canales de mensajería con sistemas internos.</field>
+    </record>
+
+    <record id="project_norma" model="pdev.portfolio.project">
+        <field name="name">Norma, tu abogada</field>
+        <field name="subtitle">Asistente digital creado por IMCO que brinda asesoría legal anónima vía SMS.</field>
+        <field name="sequence">30</field>
+        <field name="show_on_home" eval="True"/>
+        <field name="category_id" ref="category_chatbots"/>
+        <field name="is_published" eval="True"/>
+        <field name="client">IMCO</field>
+        <field name="industry">Organizaciones civiles</field>
+        <field name="role">Desarrollador Backend</field>
+        <field name="year">2022</field>
+        <field name="technologies">Python
+SMS
+Chatbot
+Docker</field>
+        <field name="problem">Personas trabajadoras necesitaban orientación legal laboral accesible y anónima, sin requerir smartphone ni internet.</field>
+        <field name="solution">Asistente conversacional vía SMS que orienta sobre derechos laborales con lenguaje simple, disponible desde cualquier teléfono celular.</field>
+        <field name="results">100%|Cobertura desde cualquier celular
+Anónimo|Consultas sin registro de identidad</field>
+        <field name="learnings">Diseño conversacional con restricciones de canal (SMS).
+Privacidad y anonimato como requisito de producto.</field>
+    </record>
+
+    <record id="project_rpa" model="pdev.portfolio.project">
+        <field name="name">Automatización RPA</field>
+        <field name="subtitle">Automatización de procesos con UiPath, ElectroNeek y Robocorp para reducir tiempos y costos operativos.</field>
+        <field name="sequence">40</field>
+        <field name="show_on_home" eval="True"/>
+        <field name="category_id" ref="category_automation"/>
+        <field name="is_published" eval="True"/>
+        <field name="industry">Varios sectores</field>
+        <field name="role">Tech Lead</field>
+        <field name="year">2023 – 2024</field>
+        <field name="technologies">UiPath
+ElectroNeek
+Robocorp
+Python
+RPA</field>
+        <field name="problem">Equipos administrativos invertían cientos de horas al mes en captura de datos, conciliaciones y generación manual de reportes entre múltiples sistemas.</field>
+        <field name="solution">Bots RPA que ejecutan los procesos repetitivos de punta a punta: extracción de datos, validaciones, cargas entre sistemas y generación automática de reportes con evidencia de ejecución.</field>
+        <field name="results">-70%|Reducción de tiempos operativos
++5,900|Reportes generados automáticamente
++5|Empresas transformadas con RPA</field>
+        <field name="learnings">Priorizar procesos por retorno de inversión antes de automatizar.
+Diseño de bots resilientes ante cambios en sistemas de origen.</field>
+    </record>
+
+    <record id="project_odoo_erp" model="pdev.portfolio.project">
+        <field name="name">Implementación Odoo ERP</field>
+        <field name="subtitle">Implementación y personalización de Odoo para gestión de ventas, inventario, compras y contabilidad.</field>
+        <field name="sequence">50</field>
+        <field name="category_id" ref="category_odoo"/>
+        <field name="is_published" eval="True"/>
+        <field name="industry">Comercio</field>
+        <field name="role">Consultor / Desarrollador Odoo</field>
+        <field name="year">2021 – 2023</field>
+        <field name="technologies">Odoo
+Python
+PostgreSQL
+Docker</field>
+        <field name="problem">Operación fragmentada en hojas de cálculo y sistemas aislados: sin visibilidad de inventario, ventas ni finanzas en tiempo real.</field>
+        <field name="solution">Implementación integral de Odoo con módulos personalizados, migración de datos, capacitación y reportes ejecutivos a la medida.</field>
+        <field name="results">1|Plataforma única para toda la operación
++40%|Reducción en tiempos de procesos</field>
+        <field name="learnings">La gestión del cambio pesa tanto como el desarrollo.
+Migraciones de datos limpias ahorran meses de correcciones.</field>
+    </record>
+
+    <record id="project_corporate" model="pdev.portfolio.project">
+        <field name="name">Plataforma Corporativa</field>
+        <field name="subtitle">Desarrollo de sitio web corporativo responsive con enfoque en performance y SEO.</field>
+        <field name="sequence">60</field>
+        <field name="category_id" ref="category_web"/>
+        <field name="is_published" eval="True"/>
+        <field name="industry">Servicios</field>
+        <field name="role">Desarrollador Full-Stack</field>
+        <field name="year">2022</field>
+        <field name="technologies">Django
+React
+PostgreSQL</field>
+        <field name="problem">Presencia digital desactualizada, lenta y sin posicionamiento en buscadores.</field>
+        <field name="solution">Sitio corporativo moderno con CMS a la medida, diseño responsive, optimización de performance y SEO técnico desde la arquitectura.</field>
+        <field name="results">+90|Score Lighthouse en móvil
+x3|Tráfico orgánico en 6 meses</field>
+        <field name="learnings">El SEO técnico se diseña desde el inicio, no se parcha al final.</field>
+    </record>
+
+    <record id="project_integrations" model="pdev.portfolio.project">
+        <field name="name">Integraciones &amp; APIs</field>
+        <field name="subtitle">Conectores y APIs personalizadas para integrar sistemas empresariales de forma segura y eficiente.</field>
+        <field name="sequence">70</field>
+        <field name="category_id" ref="category_integrations"/>
+        <field name="is_published" eval="True"/>
+        <field name="industry">Varios sectores</field>
+        <field name="role">Arquitecto / Desarrollador</field>
+        <field name="year">2021 – 2024</field>
+        <field name="technologies">REST API
+Python
+SAP
+HubSpot
+Salesforce
+PostgreSQL</field>
+        <field name="problem">Información duplicada e inconsistente entre ERP, CRM y plataformas de terceros; captura manual entre sistemas.</field>
+        <field name="solution">APIs REST y conectores con manejo de errores, reintentos y trazabilidad para sincronizar datos entre SAP, HubSpot, Salesforce y sistemas internos.</field>
+        <field name="results">0|Capturas dobles entre sistemas
+Tiempo real|Sincronización de información</field>
+        <field name="learnings">El contrato de datos claro evita retrabajos entre equipos.
+Toda integración necesita monitoreo y alertas desde el día uno.</field>
+    </record>
+
+    <record id="project_cloud" model="pdev.portfolio.project">
+        <field name="name">Infraestructura en la Nube</field>
+        <field name="subtitle">Arquitecturas escalables y seguras en AWS con Docker, Kubernetes y monitoreo avanzado.</field>
+        <field name="sequence">80</field>
+        <field name="category_id" ref="category_cloud"/>
+        <field name="is_published" eval="True"/>
+        <field name="industry">Tecnología</field>
+        <field name="role">Cloud Engineer</field>
+        <field name="year">2022 – 2024</field>
+        <field name="technologies">AWS
+Docker
+Kubernetes
+Linux
+Nginx</field>
+        <field name="problem">Aplicaciones críticas en servidores frágiles, despliegues manuales y sin monitoreo ni respaldos confiables.</field>
+        <field name="solution">Migración a AWS con contenedores, pipelines CI/CD, monitoreo, alertas y estrategia de respaldos; infraestructura documentada y reproducible.</field>
+        <field name="results">99.9%|Disponibilidad de servicios
+-35%|Costos de infraestructura</field>
+        <field name="learnings">La observabilidad reduce el tiempo de resolución de incidentes.
+Automatizar despliegues elimina la mayor fuente de errores humanos.</field>
+    </record>
+
+</odoo>

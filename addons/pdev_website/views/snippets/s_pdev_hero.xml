@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Hero principal — mockup "Inicio - Versión alterna" -->
+    <template id="s_pdev_hero" name="PDEV Hero">
+        <section class="s_pdev_hero o_cc o_cc1 pt56 pb56">
+            <div class="container">
+                <div class="row align-items-center s_nb_column_fixed">
+                    <div class="col-12 col-lg-6">
+                        <span class="pdev-badge mb-3">Desarrollador Full-Stack</span>
+                        <h1 class="display-4 fw-bold mb-3">
+                            Desarrollo soluciones tecnológicas que
+                            <span class="text-o-color-2">impulsan negocios</span>
+                        </h1>
+                        <p class="lead mb-4">
+                            Especialista en Odoo, desarrollo de software y automatización
+                            de procesos. Transformo ideas en productos digitales
+                            escalables, seguros y de alto impacto.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <a href="/portfolio" class="btn btn-primary">Ver proyectos <i class="fa fa-arrow-right ms-1"/></a>
+                            <a href="/contact" class="btn btn-outline-primary">Hablemos</a>
+                        </div>
+                        <div class="d-flex flex-wrap gap-4 pdev-hero-highlights">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fa fa-briefcase text-o-color-1"/>
+                                <small>+8 años de experiencia</small>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fa fa-cubes text-o-color-1"/>
+                                <small>Soluciones a la medida</small>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fa fa-line-chart text-o-color-1"/>
+                                <small>Enfoque en resultados</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 text-center mt-5 mt-lg-0">
+                        <img src="/web/image/website.s_banner_default_image"
+                             class="img-fluid pdev-hero-image pdev-filter-image" alt="Pachedev"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

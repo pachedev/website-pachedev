@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Selector de idioma discreto (ES/EN) en el header, junto a la cuenta.
+         Se hereda website.layout con prioridad alta para que el xpath corra
+         después de que Theme Prime inyecte el header (#o_main_nav). Solo
+         aparece cuando hay más de un idioma publicado. -->
+    <template id="header_language_selector_pdev" inherit_id="website.layout"
+              priority="99" name="Pachedev Header Language Selector">
+        <xpath expr="//div[@id='o_main_nav']" position="inside">
+            <t t-if="len(frontend_languages) &gt; 1" t-call="portal.language_selector">
+                <t t-set="codes" t-value="True"/>
+                <t t-set="no_text" t-value="True"/>
+                <t t-set="_div_classes" t-value="'pdev-lang-selector d-flex align-items-center'"/>
+                <t t-set="_btn_class" t-value="'btn btn-sm border-0 px-2 fw-semibold'"/>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

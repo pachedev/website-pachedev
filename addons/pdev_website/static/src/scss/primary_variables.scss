@@ -1,0 +1,57 @@
+//
+// Pachedev — Paleta oficial y configuración tipográfica
+// Brand Book v1: Primary #172B4D · Secondary #1E49BE · Background #F9FAFE
+//                Surface #FFFFFF · Dark #232F3E
+// El degradado vive únicamente en el logotipo.
+//
+
+$o-color-palettes: map-merge($o-color-palettes,
+        ('pachedev-1': ('o-color-1': #172B4D,
+                'o-color-2': #1E49BE,
+                'o-color-3': #F9FAFE,
+                'o-color-4': #FFFFFF,
+                'o-color-5': #232F3E,
+
+                // Secciones sobre blanco
+                'o-cc1-text': #4D5B7C,
+                'o-cc1-headings': 'o-color-1',
+                'o-cc1-btn-secondary': 'o-color-2',
+
+                // Secciones sobre fondo claro F9FAFE
+                'o-cc2-text': #4D5B7C,
+                'o-cc2-link': 'o-color-1',
+                'o-cc2-headings': 'o-color-1',
+
+                // Banda de métricas / secciones sobre primario
+                'o-cc3-text': #C9D2E3,
+                'o-cc3-link': 'o-color-4',
+                'o-cc3-headings': 'o-color-4',
+
+                // Secciones sobre secundario
+                'o-cc4-text': #C9D2E3,
+                'o-cc4-link': 'o-color-3',
+                'o-cc4-headings': 'o-color-4',
+
+                // Footer / copyright sobre dark
+                'o-cc5-text': #A9B4C7,
+                'o-cc5-link': 'o-color-3',
+                'o-cc5-headings': 'o-color-4',
+
+                'preheader': 5,
+                'tp-header-box-color': 1,
+                'menu': 1,
+                'footer': 5,
+                'copyright': 5,
+            ),
+        ));
+
+$o-selected-color-palettes-names: append($o-selected-color-palettes-names, 'pachedev-1');
+
+// Inter self-hosted: 'url': null evita el import de Google Fonts;
+// los @font-face viven en fonts.scss con archivos locales del módulo.
+$o-theme-font-configs: map-merge($o-theme-font-configs, ('Inter': ('family': ('Inter', 'Segoe UI', system-ui, sans-serif),
+                'url': null,
+            ),
+        ));
+
+$o-theme-headings-font-weight: 600;

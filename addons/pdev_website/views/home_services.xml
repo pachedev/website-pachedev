@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- "Cómo puedo ayudarte" en el Home: dinámico. Solo los servicios
+         marcados con show_on_home, publicados y NO archivados (search excluye
+         active=False), respetando la secuencia. Si no hay, no se muestra. -->
+    <template id="home_services" name="Home Services">
+        <t t-set="services" t-value="request.env['pdev.service'].sudo().search([('is_published', '=', True), ('show_on_home', '=', True)])"/>
+        <section t-if="services" class="o_cc o_cc1 pt56 pb56">
+            <div class="container">
+                <span class="pdev-badge mb-3">Servicios principales</span>
+                <h2 class="mb-4">Cómo puedo ayudarte</h2>
+                <div class="row g-4">
+                    <div t-foreach="services" t-as="service" class="col-12 col-md-6 col-lg-4 d-flex">
+                        <div class="pdev-card pdev-card-hover w-100 p-4">
+                            <span class="pdev-icon-box mb-3">
+                                <i t-att-class="'fa ' + (service.icon or 'fa-cube')"/>
+                            </span>
+                            <h5 class="fw-semibold" t-field="service.name"/>
+                            <p class="mb-3" t-field="service.summary"/>
+                            <a t-att-href="service.website_url" class="pdev-link">Ver más <i class="fa fa-arrow-right ms-1"/></a>
+                        </div>
+                    </div>
+                    <div class="col-12 text-center mt-4">
+                        <a href="/services" class="btn btn-outline-primary">Ver todos los servicios <i class="fa fa-arrow-right ms-1"/></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

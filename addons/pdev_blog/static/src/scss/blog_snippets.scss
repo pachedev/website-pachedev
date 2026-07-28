@@ -1,0 +1,116 @@
+//
+// Pachedev — Snippets de contenido para artículos del blog
+// Los estilos van fuera de #o_wblog_post_content para que los bloques se vean
+// igual si se sueltan en una página normal del sitio.
+//
+
+// ── Tabla de contenidos ───────────────────────────────────────────────────
+.s_pdev_blog_toc {
+    ol {
+        padding-left: 1.25rem;
+        margin-bottom: 0;
+
+        li + li {
+            margin-top: .375rem;
+        }
+
+        a {
+            color: var(--pdev-primary);
+            font-weight: 500;
+
+            &:hover {
+                color: var(--pdev-secondary);
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+// ── Puntos clave ──────────────────────────────────────────────────────────
+.pdev-key-points {
+    li + li {
+        margin-top: .5rem;
+    }
+}
+
+// ── Nota / callout ────────────────────────────────────────────────────────
+.pdev-callout {
+    border: 1px solid var(--pdev-border);
+    border-left: 4px solid var(--pdev-primary);
+    border-radius: 0 var(--pdev-radius-md) var(--pdev-radius-md) 0;
+    background-color: var(--pdev-background);
+    padding: 1rem 1.25rem;
+}
+
+.pdev-callout-icon {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--pdev-primary);
+}
+
+// Variantes: se cambian sustituyendo la clase del bloque
+.pdev-callout-tip {
+    border-left-color: #2E9E6B;
+
+    .pdev-callout-icon {
+        color: #2E9E6B;
+    }
+}
+
+.pdev-callout-warn {
+    border-left-color: #C77700;
+
+    .pdev-callout-icon {
+        color: #C77700;
+    }
+}
+
+// ── Bloque de código ──────────────────────────────────────────────────────
+.pdev-code {
+    background-color: var(--pdev-dark);
+    border-radius: var(--pdev-radius-md);
+    overflow: hidden;
+
+    pre {
+        background-color: transparent;
+        color: #E6EAF4;
+        margin: 0;
+        padding: 1rem 1.25rem;
+        border-radius: 0;
+        overflow-x: auto;
+
+        code {
+            color: inherit;
+            background: none;
+            padding: 0;
+            font-size: .9375rem;
+        }
+    }
+}
+
+.pdev-code-label {
+    padding: .375rem 1.25rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(230, 234, 244, .65);
+    border-bottom: 1px solid rgba(230, 234, 244, .12);
+}
+
+// ── FAQ ───────────────────────────────────────────────────────────────────
+// Las colapsables usan el accordion POR DEFECTO del tema, idéntico al de las
+// "Preguntas frecuentes" del detalle de servicio (mismos colores, pesos y
+// bordes). Solo se anula el anillo de foco que añade `s_accordion`, para
+// igualar el comportamiento del accordion plano del servicio.
+.s_pdev_blog_faq .accordion {
+    --accordion-btn-focus-box-shadow: none;
+}
+
+// ── CTA de artículo ───────────────────────────────────────────────────────
+.pdev-blog-cta {
+    border: 1px solid var(--pdev-border);
+    border-radius: var(--pdev-radius-lg);
+    background-color: var(--pdev-background);
+    padding: 1.5rem;
+}

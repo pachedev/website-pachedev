@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Etiqueta pill + título de sección — patrón repetido en todos los mockups -->
+    <template id="s_pdev_section_heading" name="PDEV Encabezado de sección">
+        <section class="s_pdev_section_heading pt40 pb24">
+            <div class="container">
+                <span class="pdev-badge mb-3">Sección</span>
+                <div class="row">
+                    <div class="col-12 col-lg-7">
+                        <h2 class="mb-0">Título de la sección</h2>
+                    </div>
+                    <div class="col-12 col-lg-5">
+                        <p class="mb-0 mt-2 mt-lg-1">
+                            Descripción corta de la sección. Texto breve que acompaña
+                            al título sin robarle protagonismo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+</odoo>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════════════════ Kanban ══════════════════ -->
+    <record id="pdev_testimonial_view_kanban" model="ir.ui.view">
+        <field name="name">pdev.testimonial.view.kanban</field>
+        <field name="model">pdev.testimonial</field>
+        <field name="arch" type="xml">
+            <kanban sample="1" default_group_by="usage">
+                <field name="company_logo"/>
+                <field name="company"/>
+                <field name="usage"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="p-2">
+                            <i class="fa fa-quote-left text-muted mb-2" title="Quote"/>
+                            <div class="fst-italic small" style="max-height:4.5em;overflow:hidden;">
+                                <field name="text"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mt-2">
+                                <field name="company_logo" widget="image" class="flex-shrink-0"
+                                       options="{'img_class': 'object-fit-contain', 'size': [32, 32]}"
+                                       invisible="not company_logo"/>
+                                <div>
+                                    <strong class="d-block"><field name="name"/></strong>
+                                    <span class="text-muted small"><field name="position"/><t t-if="record.company.raw_value"> · </t><field name="company"/></span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ══════════════════ Lista ══════════════════ -->
+    <record id="pdev_testimonial_view_list" model="ir.ui.view">
+        <field name="name">pdev.testimonial.view.list</field>
+        <field name="model">pdev.testimonial</field>
+        <field name="arch" type="xml">
+            <list string="Testimonials">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="position" optional="show"/>
+                <field name="company"/>
+                <field name="usage" widget="badge"
+                       decoration-info="usage == 'general'"
+                       decoration-primary="usage == 'project'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ══════════════════ Formulario ══════════════════ -->
+    <record id="pdev_testimonial_view_form" model="ir.ui.view">
+        <field name="name">pdev.testimonial.view.form</field>
+        <field name="model">pdev.testimonial</field>
+        <field name="arch" type="xml">
+            <form string="Testimonial">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="company_logo" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Author name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="position" placeholder="E.g. Operations Director"/>
+                            <field name="company"/>
+                        </group>
+                        <group>
+                            <field name="usage" widget="radio"/>
+                            <field name="sequence"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Testimonial">
+                        <field name="text" nolabel="1" placeholder="Testimonial text…"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ══════════════════ Búsqueda ══════════════════ -->
+    <record id="pdev_testimonial_view_search" model="ir.ui.view">
+        <field name="name">pdev.testimonial.view.search</field>
+        <field name="model">pdev.testimonial</field>
+        <field name="arch" type="xml">
+            <search string="Testimonials">
+                <field name="name" string="Author / Company"
+                       filter_domain="['|', ('name', 'ilike', self), ('company', 'ilike', self)]"/>
+                <filter name="general" string="Client opinions (Home)" domain="[('usage', '=', 'general')]"/>
+                <filter name="project" string="For projects" domain="[('usage', '=', 'project')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_usage" string="Usage" context="{'group_by': 'usage'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Card de proyecto (compartida entre listado y relacionados) -->
+    <template id="project_card" name="Card de proyecto">
+        <div class="pdev-card pdev-card-hover w-100 overflow-hidden d-flex flex-column">
+            <img t-if="project.cover_image"
+                 t-attf-src="/web/image/pdev.portfolio.project/#{project.id}/cover_image"
+                 class="pdev-project-cover pdev-filter-image" t-att-alt="project.name"/>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+                <span class="pdev-badge mb-2" t-out="project.category_id.name"/>
+                <h6 class="fw-semibold" t-field="project.name"/>
+                <p class="small mb-3" t-field="project.subtitle"/>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                    <span t-foreach="project._split_lines(project.technologies)[:4]" t-as="tech"
+                          class="pdev-tech-chip pdev-tech-chip-sm" t-out="tech"/>
+                </div>
+                <a t-att-href="project.website_url" class="pdev-link small mt-auto">
+                    Ver caso de éxito <i class="fa fa-arrow-right ms-1"/>
+                </a>
+            </div>
+        </div>
+    </template>
+
+    <!-- ══════════════════ /portfolio — listado ══════════════════ -->
+    <template id="portfolio_index" name="Portfolio">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+
+                <section class="o_cc o_cc2 pt56 pb40">
+                    <div class="container">
+                        <span class="pdev-badge mb-3">Portafolio</span>
+                        <h1 class="display-5 fw-bold mb-3">Proyectos que generan <span class="text-o-color-2">impacto</span></h1>
+                        <p class="lead mb-0">
+                            Soluciones tecnológicas reales que han ayudado a empresas a
+                            optimizar procesos, automatizar tareas y crecer.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="o_cc o_cc1 pt40 pb56">
+                    <div class="container">
+                        <!-- Filtros -->
+                        <div class="pdev-card p-3 mb-4 d-flex flex-wrap gap-2 align-items-center">
+                            <a href="/portfolio"
+                               t-attf-class="btn btn-sm #{'btn-primary' if not current_category else 'btn-outline-primary'}">Todos</a>
+                            <t t-foreach="categories" t-as="cat">
+                                <a t-attf-href="/portfolio/category/#{request.env['ir.http']._slug(cat)}"
+                                   t-attf-class="btn btn-sm #{'btn-primary' if current_category and current_category.id == cat.id else 'btn-outline-primary'}"
+                                   t-out="cat.name"/>
+                            </t>
+                        </div>
+                        <!-- Grid -->
+                        <div class="row g-4">
+                            <div t-foreach="projects" t-as="project" class="col-12 col-md-6 col-lg-3 d-flex">
+                                <t t-call="pdev_website.project_card"/>
+                            </div>
+                            <div t-if="not projects" class="col-12 text-center py-5">
+                                <p class="lead mb-0">Aún no hay proyectos en esta categoría.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <t t-call="pdev_website.s_pdev_cta_banner"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- ══════════════════ /portfolio/slug — detalle ══════════════════ -->
+    <template id="portfolio_detail" name="Detalle de proyecto">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+
+                <!-- Hero + ficha técnica -->
+                <section class="o_cc o_cc1 pt40 pb40">
+                    <div class="container">
+                        <a href="/portfolio" class="pdev-link small">
+                            <i class="fa fa-arrow-left me-1"/> Volver al portafolio
+                        </a>
+                        <div class="row mt-3 g-4">
+                            <div class="col-12 col-lg-7">
+                                <span class="pdev-badge mb-3" t-out="project.category_id.name"/>
+                                <h1 class="fw-bold mb-3" t-field="project.name"/>
+                                <p class="lead" t-field="project.subtitle"/>
+                                <img t-if="project.cover_image"
+                                     t-attf-src="/web/image/pdev.portfolio.project/#{project.id}/cover_image"
+                                     class="img-fluid pdev-hero-image mt-3 pdev-filter-image" t-att-alt="project.name"/>
+                            </div>
+                            <div class="col-12 col-lg-5">
+                                <div class="pdev-card p-4">
+                                    <div t-if="project.client" class="pdev-fact">
+                                        <i class="fa fa-building-o"/>
+                                        <div><small class="fw-bold d-block">Cliente</small><small t-out="project.client"/></div>
+                                    </div>
+                                    <div t-if="project.industry" class="pdev-fact">
+                                        <i class="fa fa-industry"/>
+                                        <div><small class="fw-bold d-block">Industria</small><small t-out="project.industry"/></div>
+                                    </div>
+                                    <div t-if="project.technologies" class="pdev-fact">
+                                        <i class="fa fa-wrench"/>
+                                        <div>
+                                            <small class="fw-bold d-block mb-1">Tecnologías</small>
+                                            <span t-foreach="project._split_lines(project.technologies)" t-as="tech"
+                                                  class="pdev-tech-chip pdev-tech-chip-sm me-1 mb-1"
+                                                  t-out="tech"/>
+                                        </div>
+                                    </div>
+                                    <div t-if="project.role" class="pdev-fact">
+                                        <i class="fa fa-user-o"/>
+                                        <div><small class="fw-bold d-block">Rol</small><small t-out="project.role"/></div>
+                                    </div>
+                                    <div t-if="project.duration" class="pdev-fact">
+                                        <i class="fa fa-clock-o"/>
+                                        <div><small class="fw-bold d-block">Duración</small><small t-out="project.duration"/></div>
+                                    </div>
+                                    <div t-if="project.year" class="pdev-fact">
+                                        <i class="fa fa-calendar-o"/>
+                                        <div><small class="fw-bold d-block">Año</small><small t-out="project.year"/></div>
+                                    </div>
+                                    <div t-if="project.external_url" class="pdev-fact mb-0">
+                                        <i class="fa fa-globe"/>
+                                        <div>
+                                            <small class="fw-bold d-block">Sitio web</small>
+                                            <a t-att-href="project.external_url" target="_blank" rel="noopener"
+                                               class="pdev-link small" t-out="project.external_url"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Problema / Solución -->
+                <section class="o_cc o_cc1 pt24 pb40" t-if="project.problem or project.solution">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-12 col-lg-6 d-flex" t-if="project.problem">
+                                <div class="pdev-card w-100 p-4">
+                                    <span class="pdev-icon-box mb-3"><i class="fa fa-bullseye"/></span>
+                                    <h5 class="fw-semibold mb-2">Problema / Objetivo</h5>
+                                    <p class="mb-0" t-field="project.problem"/>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 d-flex" t-if="project.solution">
+                                <div class="pdev-card w-100 p-4">
+                                    <span class="pdev-icon-box mb-3"><i class="fa fa-check-circle-o"/></span>
+                                    <h5 class="fw-semibold mb-2">Solución implementada</h5>
+                                    <p class="mb-0" t-field="project.solution"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Galería -->
+                <section class="o_cc o_cc2 pt56 pb56" t-if="project.image_ids">
+                    <div class="container">
+                        <h4 class="mb-4">Galería del proyecto</h4>
+                        <div class="row g-3">
+                            <div t-foreach="project.image_ids" t-as="gallery_image" class="col-6 col-lg-3">
+                                <img t-attf-src="/web/image/pdev.portfolio.image/#{gallery_image.id}/image"
+                                     class="img-fluid rounded-3 border w-100 pdev-filter-image"
+                                     t-att-alt="gallery_image.name or project.name"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Resultados + Retos -->
+                <section class="o_cc o_cc1 pt56 pb40" t-if="project.results or project.learnings">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-12 col-lg-6 d-flex" t-if="project.results">
+                                <div class="pdev-card w-100 p-4">
+                                    <h5 class="fw-semibold mb-3">Resultados e impacto</h5>
+                                    <div class="row g-3">
+                                        <div t-foreach="project._get_result_items()" t-as="result" class="col-6">
+                                            <h4 class="mb-1 text-o-color-1" t-out="result[0]"/>
+                                            <small t-out="result[1]"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 d-flex" t-if="project.learnings">
+                                <div class="pdev-card w-100 p-4">
+                                    <h5 class="fw-semibold mb-3">Retos y aprendizajes</h5>
+                                    <ul class="list-unstyled mb-0">
+                                        <li t-foreach="project._split_lines(project.learnings)" t-as="learning"
+                                            class="mb-2">
+                                            <i class="fa fa-check-circle text-o-color-1 me-2"/>
+                                            <t t-out="learning"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Testimonio -->
+                <section class="o_cc o_cc1 pt24 pb40" t-if="project.testimonial_id">
+                    <div class="container">
+                        <div class="pdev-card p-4 p-lg-5">
+                            <div class="row align-items-center g-4">
+                                <div class="col-12 col-lg-8">
+                                    <i class="fa fa-quote-left fa-lg text-o-color-2 mb-3 d-block"/>
+                                    <p class="fst-italic mb-0" t-field="project.testimonial_id.text"/>
+                                </div>
+                                <div class="col-12 col-lg-4 d-flex align-items-center gap-3">
+                                    <img t-if="project.testimonial_id.company_logo"
+                                         t-attf-src="/web/image/pdev.testimonial/#{project.testimonial_id.id}/company_logo"
+                                         class="pdev-testimonial-logo" t-att-alt="project.testimonial_id.company"/>
+                                    <div>
+                                        <div class="fw-semibold" t-field="project.testimonial_id.name"/>
+                                        <small>
+                                            <t t-out="project.testimonial_id.position"/><t t-if="project.testimonial_id.position and project.testimonial_id.company">, </t><t t-out="project.testimonial_id.company"/>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Relacionados -->
+                <section class="o_cc o_cc2 pt56 pb56" t-if="related_projects">
+                    <div class="container">
+                        <h4 class="mb-4">Proyectos relacionados</h4>
+                        <div class="row g-4">
+                            <div t-foreach="related_projects" t-as="project" class="col-12 col-md-6 col-lg-3 d-flex">
+                                <t t-call="pdev_website.project_card"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <t t-call="pdev_website.s_pdev_cta_banner"/>
+            </div>
+        </t>
+    </template>
+
+</odoo>
