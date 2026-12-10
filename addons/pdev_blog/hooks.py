@@ -21,6 +21,10 @@ WELCOME_POST = {
         "inteligencia artificial."
     ),
     "meta_keywords": "Pachedev, Gerardo Pacheco, Software Engineer México",
+    # Excepción explícita a la migración sin datos: se preservan del artículo
+    # público v19 su fecha de publicación y sus visualizaciones acumuladas.
+    "published_date": "2026-07-24 20:15:39",
+    "visits": 339,
     # Autor visible del artículo (no OdooBot). Se resuelve por login.
     "author_login": "admin@pachedev.com",
     # cover_properties = default de Odoo (website.cover_properties.mixin). NO usar
@@ -57,6 +61,38 @@ WELCOME_POST = {
     ),
 }
 
+# El registro inicial de `website_blog` se crea con contenido editorial de
+# ejemplo ("Viaje", portada de playa y copy en inglés), aun sin datos demo.
+# Se convierte en la categoría editorial real de Pachedev durante la
+# inicialización, igual que el único artículo versionado de este módulo.
+BLOG_VALUES = {
+    "name": "Blog",
+    "subtitle": (
+        "Ideas, experiencias y conocimiento sobre Odoo, desarrollo de software, "
+        "automatización, cloud y buenas prácticas."
+    ),
+    "website_meta_title": "Blog | Pachedev",
+    "website_meta_description": (
+        "Artículos de Gerardo Pacheco sobre Odoo, desarrollo de software, "
+        "automatización, cloud y arquitectura."
+    ),
+    "website_meta_keywords": "Pachedev, Odoo, desarrollo de software, cloud, automatización",
+    "cover_properties": '{"background-image": "none", "background_color_class": "o_cc2"}',
+}
+
+BLOG_VALUES_EN = {
+    "name": "Blog",
+    "subtitle": (
+        "Ideas, experiences and knowledge about Odoo, software development, "
+        "automation, cloud and best practices."
+    ),
+    "website_meta_title": "Blog | Pachedev",
+    "website_meta_description": (
+        "Articles by Gerardo Pacheco about Odoo, software development, "
+        "automation, cloud and architecture."
+    ),
+}
+
 
 def load_blog_posts(env):
     """Post init hook — escribe el contenido de los artículos de Pachedev.
@@ -72,6 +108,7 @@ def load_blog_posts(env):
     módulo es la fuente de verdad.
     """
     setup_blog_options(env)
+    setup_blog(env)
     load_welcome_post(env)
     translate_welcome_post(env)
     translate_blog_view_terms(env)
@@ -85,6 +122,13 @@ BLOG_POST_OPTIONS = {
     # suprime el breadcrumb del área de contenido (el header pdev lo renderiza
     # arriba). El breadcrumb sí lo controla el usuario con "Ruta de navegación".
     "website_blog.opt_blog_post_regular_cover": True,
+    # El banner y la miniatura de Odoo usan una portada de muestra cuando el
+    # artículo no tiene imagen. El diseño Pachedev ya aporta su propia
+    # cabecera; evitamos bloques azules vacíos y contenido duplicado.
+    "website_blog.opt_blog_cover_post": False,
+    "website_blog.opt_blog_cover_post_fullwidth_design": False,
+    "website_blog.opt_blog_promoted_post": False,
+    "website_blog.opt_posts_loop_show_cover": False,
 }
 
 
@@ -100,6 +144,20 @@ def setup_blog_options(env):
         if views:
             views.filtered(lambda v: v.active != active).write({"active": active})
     _logger.info("Pachedev blog: opciones del detalle fijadas %s.", BLOG_POST_OPTIONS)
+
+
+def setup_blog(env):
+    """Normaliza el blog inicial de Odoo con identidad y SEO de Pachedev."""
+    blog = env["blog.blog"].search([], order="id", limit=1)
+    if not blog:
+        _logger.warning("Pachedev blog: no existe ningún blog.blog; no se configuró.")
+        return
+    blog.write(BLOG_VALUES)
+    for field, en_value in BLOG_VALUES_EN.items():
+        blog.update_field_translations(
+            field, {"es_MX": BLOG_VALUES[field], "en_US": en_value}
+        )
+    _logger.info("Pachedev blog: categoría editorial configurada (id=%s).", blog.id)
 
 
 def _read_post_html(filename):
@@ -158,6 +216,8 @@ def load_welcome_post(env):
         "website_meta_keywords": WELCOME_POST["meta_keywords"],
         "cover_properties": WELCOME_POST["cover_properties"],
         "tag_ids": [(6, 0, _get_tags(env, WELCOME_POST["tags"]).ids)],
+        "published_date": WELCOME_POST["published_date"],
+        "visits": WELCOME_POST["visits"],
         "is_published": True,
     }
 
@@ -239,8 +299,12 @@ def translate_welcome_post(env):
 # el arch_db de las vistas para que el cambio de idioma los resuelva SOLO, sin
 # depender del hook de pdev_website. Self-contained en pdev_blog.
 BLOG_VIEW_TERMS = {
-    "pdev_blog.pdev_blog_header": {"Volver al blog": "Back to blog"},
+    "pdev_blog.pdev_blog_header": {
+        "Volver al blog": "Back to blog",
+        "min de lectura": "min read",
+    },
     "pdev_blog.pdev_blog_post_info": {"min de lectura": "min read"},
+    "pdev_blog.pdev_blog_toc": {"En esta página": "On this page"},
 }
 
 

@@ -147,6 +147,32 @@ header .o_header_mobile {
 
 // El header que aparece al hacer scroll (o_header_affixed) usa otro logo
 // (img.logo) de mayor tamaño; se fuerza a la misma altura que el principal.
+.pdev-header-brand {
+    align-items: center;
+    color: var(--pdev-primary);
+    display: inline-flex;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -.08em;
+    line-height: 1;
+    white-space: nowrap;
+
+    .pdev-header-brand-p {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 1.45em;
+        font-weight: 900;
+        letter-spacing: -.2em;
+        margin-right: .12em;
+    }
+
+    .pdev-header-brand-dev {
+        background: linear-gradient(100deg, #4E8AF7, #C16CF5);
+        background-clip: text;
+        color: transparent;
+        margin-left: .02em;
+    }
+}
+
 header.o_header_affixed {
 
     .navbar-brand img,
@@ -158,7 +184,7 @@ header.o_header_affixed {
 }
 
 // ── CTA "Hablemos" del header (mockup: botón oscuro con flecha) ───────────
-header .navbar #top_menu .nav-link[href="/contacto"] {
+header .navbar #top_menu .nav-link[href="/contact"] {
     background-color: var(--pdev-primary);
     color: #FFFFFF !important;
     border-radius: .625rem;

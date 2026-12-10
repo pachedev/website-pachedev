@@ -140,6 +140,13 @@
     }
 }
 
+// `opt_blog_post_regular_cover` de Odoo añade una segunda portada después de
+// #title. El header Pachedev ya muestra la portada junto al título cuando hay
+// imagen; la segunda queda vacía y se renderiza como un bloque azul gigante.
+#o_wblog_post_top > .pdev-blog-header + .container {
+    display: none;
+}
+
 // Fallback: si el usuario cambia a "Title on Cover" (portada de fondo), se
 // limita la altura gigante del banner nativo (y sin bordes redondeados).
 #o_wblog_post_top {

@@ -68,6 +68,7 @@
             "pdev_website/static/src/scss/primary_variables.scss",
         ],
         "web.assets_frontend": [
+            "pdev_website/static/src/scss/fontawesome_compat.scss",
             "pdev_website/static/src/scss/fonts.scss",
             "pdev_website/static/src/scss/theme.scss",
             "pdev_website/static/src/scss/snippets.scss",

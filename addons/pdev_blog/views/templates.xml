@@ -33,7 +33,7 @@
             <t t-set="pdev_header_wrap"
                t-value="'o_wblog_read_with_sidebar mx-auto' if (opt_blog_post_readable and opt_blog_post_sidebar) else ''"/>
             <div id="title" t-if="opt_blog_post_regular_cover"
-                 t-attf-class="blog_header o_wblog_regular_cover_container pdev-blog-header #{pdev_header_wrap}" t-ignore="True">
+                 t-attf-class="blog_header o_wblog_regular_cover_container pdev-blog-header container #{pdev_header_wrap}" t-ignore="True">
                 <!-- Ruta de navegación (opcional) arriba del todo, como en la base -->
                 <t t-if="opt_blog_post_breadcrumb" t-call="website_blog.post_breadcrumbs">
                     <t t-set="additionnal_classes" t-value="'mb-3 bg-transparent'"/>
@@ -58,6 +58,7 @@
                            _additionnal_classes.f="o_wblog_post_info d-inline-flex me-2"
                            opt_posts_loop_show_author.f="True"
                            opt_posts_loop_show_date.f="True"/>
+                        <span class="ms-2 text-nowrap"><i class="fa fa-clock-o fa-fw"/><t t-out="blog_post.reading_time"/> min de lectura</span>
                     </div>
                     <div class="col-12 col-lg-6 mt-4 mt-lg-0"
                          t-if="editable or blog_post._get_background() != 'none'">
@@ -107,9 +108,20 @@
         </xpath>
     </template>
 
+    <!-- Odoo 20 no trae la traducción es_MX de este bloque nativo. Se deja la
+         etiqueta en español y el hook registra su equivalente inglés. -->
+    <template id="pdev_blog_toc" inherit_id="website_blog.opt_blog_post_toc_display"
+              priority="100" name="PDEV Índice del artículo">
+        <xpath expr="//div[hasclass('o_wblog_toc')]/h2" position="replace">
+            <h2 class="small mb-3">En esta página</h2>
+        </xpath>
+    </template>
+
     <!-- Hero del blog (estilo Pachedev) al inicio del listado -->
-    <template id="blog_index_hero" inherit_id="website_blog.blog_post_short" name="PDEV Blog Hero">
-        <xpath expr="//div[@id='o_wblog_blog_top']" position="before">
+    <template id="blog_index_hero" inherit_id="website_blog.blog_post_short" priority="100" name="PDEV Blog Hero">
+        <!-- Reemplaza la cabecera de ejemplo de website_blog (portada y título
+             de la categoría) para que no compita con el hero de Pachedev. -->
+        <xpath expr="//div[@id='o_wblog_blog_top']" position="replace">
             <section class="o_cc o_cc2 pt56 pb40 pdev-blog-hero">
                 <div class="container">
                     <span class="pdev-badge mb-3">Blog</span>

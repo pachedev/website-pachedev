@@ -449,12 +449,15 @@ def setup_website_menu(env):
     wanted_urls = {url for _, url, _ in SITE_MENU}
     # Elimina entradas default (Home, Contact us, Shop…) que no están en el plan
     top_menu.child_id.filtered(lambda m: m.url not in wanted_urls).unlink()
-    existing = {m.url: m for m in top_menu.child_id}
     for name, url, sequence in SITE_MENU:
-        menu = existing.get(url)
         values = {"name": name, "url": url, "sequence": sequence}
-        if menu:
-            menu.write(values)
+        # `website_blog` puede crear su propia entrada /blog después de que el
+        # hook inicial haya corrido. Conservamos una sola entrada por URL: de
+        # otro modo aparecen dos enlaces Blog en el encabezado.
+        matches = top_menu.child_id.filtered(lambda m: m.url == url)
+        if matches:
+            matches[:1].write(values)
+            (matches - matches[:1]).unlink()
         else:
             env["website.menu"].create(
                 {**values, "parent_id": top_menu.id, "website_id": website.id}

@@ -21,6 +21,19 @@
         </xpath>
     </template>
 
+    <!-- El logo por defecto de Odoo es un placeholder de configuración. La
+         marca del sitio se mantiene como HTML/CSS para que sea nítida, no
+         dependa de una imagen binaria de la BD y se conserve en el header
+         fijo y en sus variantes responsive. -->
+    <template id="header_brand_pachedev" inherit_id="website.option_header_brand_logo"
+              priority="100" name="Pachedev Header Brand">
+        <xpath expr="//span[@t-field='website.logo']" position="replace">
+            <span class="pdev-header-brand" role="img" aria-label="Pachedev">
+                <span class="pdev-header-brand-p">P</span><span>ACHE</span><span class="pdev-header-brand-dev">DEV</span>
+            </span>
+        </xpath>
+    </template>
+
     <!-- Pie del sitio: 5 columnas sobre fondo oscuro y barra de copyright. -->
     <template id="template_footer_pachedev" inherit_id="website.layout"
               priority="90" name="Pachedev Footer">
