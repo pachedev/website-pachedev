@@ -44,7 +44,7 @@
         ],
     },
     "images": ["static/description/icon.png"],
-    "license": "LGPL-3",
+    "license": "Other proprietary",
     "installable": True,
     "auto_install": False,
     "application": False,
