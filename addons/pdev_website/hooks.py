@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 import os
+import re
 
 _logger = logging.getLogger(__name__)
 
@@ -91,6 +92,19 @@ WEBSITE_BUILDER_SCSS_URLS = (
     "/website/static/src/scss/options/user_values.scss",
 )
 
+# Portada de la página nativa de preferencias de cookies. Se conserva como
+# asset del módulo para que la página no vuelva a usar el mockup genérico de
+# Odoo después de una migración o reconstrucción local.
+COOKIE_POLICY_DEFAULT_IMAGE = (
+    "/html_editor/image_shape/website.s_cta_mockups_default_image/"
+    "html_builder/devices/macbook_front.svg"
+)
+COOKIE_POLICY_HERO_IMAGE = "/pdev_website/static/src/img/cookie_policy_hero.png"
+COOKIE_POLICY_DEFAULT_MOBILE_IMAGE = (
+    "/html_editor/image_shape/website.s_cta_mockups_default_image_1/"
+    "html_builder/devices/iphone_front_portrait.svg"
+)
+
 
 def repair_website_builder_assets(env):
     """Elimina overrides duplicados y normaliza sus targets para Odoo 20.
@@ -154,6 +168,7 @@ def apply_pachedev_theme_values(env):
     fix_static_page_urls(env)
     setup_legacy_redirects(env)
     configure_cookie_footer_links(env)
+    customize_cookie_policy_hero(env)
     load_homepage_content(env)
     setup_website_menu(env)
     load_content_translations(env)
@@ -313,6 +328,35 @@ def configure_cookie_footer_links(env):
                 {"arch": view.arch.replace('href="/cookies"', 'href="/website/cookie-policy"')}
             )
     _logger.info("Pachedev: enlaces de cookies integrados al footer Legal.")
+
+
+def customize_cookie_policy_hero(env):
+    """Sustituye solo el mockup inicial de Odoo por la ilustración Pachedev.
+
+    La página es nativa de Website y su vista puede tener una copia por sitio.
+    La sustitución es conservadora: si la imagen ya fue cambiada en el editor,
+    no se sobrescribe la elección de la persona administradora.
+    """
+    View = env["ir.ui.view"].with_context(active_test=False)
+    for view in View.search([("key", "=", "website.cookie_policy")]):
+        arch = view.arch_db
+        if not arch or (
+            COOKIE_POLICY_DEFAULT_IMAGE not in arch
+            and COOKIE_POLICY_DEFAULT_MOBILE_IMAGE not in arch
+        ):
+            continue
+        arch = arch.replace(COOKIE_POLICY_DEFAULT_IMAGE, COOKIE_POLICY_HERO_IMAGE)
+        # El teléfono es un segundo bloque del snippet `s_cta_mockups`; solo
+        # se elimina mientras conserve la imagen de muestra de Odoo.
+        if COOKIE_POLICY_DEFAULT_MOBILE_IMAGE in arch:
+            arch = re.sub(
+                r"\s*<div\b(?=[^>]*\bo_snippet_mobile_invisible\b)[\s\S]*?</div>\s*",
+                "\n",
+                arch,
+                count=1,
+            )
+        view.write({"arch_db": arch})
+    _logger.info("Pachedev: portada de Política de cookies normalizada.")
 
 
 def load_content_translations(env):
