@@ -4,6 +4,7 @@
     <!-- ══════════════════ /contact ══════════════════ -->
     <template id="contact_page" name="Contacto">
         <t t-call="website.layout">
+            <t t-set="additional_title">Contacto</t>
             <div id="wrap" class="oe_structure">
 
                 <section class="o_cc o_cc2 pt56 pb40">
@@ -59,7 +60,7 @@
                                             <div class="col-12">
                                                 <label class="form-label fw-medium" for="pdevMessage">Mensaje *</label>
                                                 <textarea class="form-control" id="pdevMessage" name="message" rows="5"
-                                                          required="required"><t t-esc="values.get('message') if values else ''"/></textarea>
+                                                          required="required"><t t-out="values.get('message') if values else ''"/></textarea>
                                                 <small t-if="errors and errors.get('message')" class="text-danger"
                                                        t-out="errors['message']"/>
                                             </div>
@@ -135,6 +136,7 @@
     <!-- ══════════════════ /contact/thanks ══════════════════ -->
     <template id="contact_thanks" name="Gracias por tu mensaje">
         <t t-call="website.layout">
+            <t t-set="additional_title">Gracias por tu mensaje</t>
             <div id="wrap" class="oe_structure">
                 <section class="o_cc o_cc1 pt56 pb56">
                     <div class="container text-center" style="max-width:640px;">

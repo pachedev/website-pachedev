@@ -97,6 +97,7 @@ def setup_header_options(env):
 
 def apply_pachedev_theme_values(env):
     """Post init hook: valores de estilo, idiomas, páginas, menú y traducciones."""
+    setup_site_identity(env)
     apply_style_values(env)
     setup_header_options(env)
     setup_languages(env)
@@ -107,6 +108,79 @@ def apply_pachedev_theme_values(env):
     setup_website_menu(env)
     load_content_translations(env)
     load_record_translations(env)
+    setup_seo_metadata(env)
+
+
+def setup_site_identity(env):
+    """Fija la identidad base creada por el proyecto, no la de datos demo."""
+    for website in env["website"].search([]):
+        website.write({"name": "Pachedev"})
+        company = website.company_id
+        company.write({"name": "Pachedev"})
+        company.partner_id.write({"name": "Pachedev", "lang": "es_MX"})
+    _logger.info("Pachedev: identidad de sitio y compañía configurada.")
+
+
+def setup_seo_metadata(env):
+    """Completa títulos y descripciones indexables del contenido seed."""
+    static_pages = {
+        "website.homepage": (
+            "Pachedev | Desarrollo de software, Odoo y automatización",
+            "Pachedev | Software development, Odoo and automation",
+            "Desarrollo de software, Odoo y automatización para transformar procesos en soluciones digitales escalables.",
+            "Software development, Odoo and automation to turn processes into scalable digital solutions.",
+        ),
+        "pdev_website.page_sobre_mi": (
+            "Sobre mí | Pachedev",
+            "About | Pachedev",
+            "Conoce a Gerardo Pacheco, especialista en Odoo, desarrollo de software, automatización y arquitectura cloud.",
+            "Meet Gerardo Pacheco, specialist in Odoo, software development, automation and cloud architecture.",
+        ),
+        "pdev_website.page_aviso_privacidad": (
+            "Aviso de privacidad | Pachedev",
+            "Privacy Policy | Pachedev",
+            "Aviso de privacidad de Pachedev sobre el tratamiento de los datos enviados mediante este sitio web.",
+            "Pachedev privacy policy for personal data submitted through this website.",
+        ),
+        "pdev_website.page_terminos": (
+            "Términos y condiciones | Pachedev",
+            "Terms & Conditions | Pachedev",
+            "Términos y condiciones para el uso del sitio web y los contenidos de Pachedev.",
+            "Terms and conditions for using the Pachedev website and its content.",
+        ),
+        "pdev_website.page_cookies": (
+            "Política de cookies | Pachedev",
+            "Cookie Policy | Pachedev",
+            "Información sobre las cookies esenciales y analíticas utilizadas por el sitio web de Pachedev.",
+            "Information about the essential and analytics cookies used by the Pachedev website.",
+        ),
+    }
+    for xmlid, (title_es, title_en, desc_es, desc_en) in static_pages.items():
+        record = env.ref(xmlid, raise_if_not_found=False)
+        if not record:
+            continue
+        record.update_field_translations(
+            "website_meta_title", {"es_MX": title_es, "en_US": title_en}
+        )
+        record.update_field_translations(
+            "website_meta_description", {"es_MX": desc_es, "en_US": desc_en}
+        )
+
+    for model in ("pdev.service", "pdev.portfolio.project"):
+        for record in env[model].search([]):
+            name_es = record.with_context(lang="es_MX").name
+            name_en = record.with_context(lang="en_US").name
+            summary_es = record.with_context(lang="es_MX").summary if model == "pdev.service" else record.with_context(lang="es_MX").subtitle
+            summary_en = record.with_context(lang="en_US").summary if model == "pdev.service" else record.with_context(lang="en_US").subtitle
+            record.update_field_translations(
+                "website_meta_title",
+                {"es_MX": f"{name_es} | Pachedev", "en_US": f"{name_en} | Pachedev"},
+            )
+            record.update_field_translations(
+                "website_meta_description",
+                {"es_MX": summary_es or name_es, "en_US": summary_en or name_en},
+            )
+    _logger.info("Pachedev: metadatos SEO del contenido inicial configurados.")
 
 
 def load_record_translations(env):
@@ -194,8 +268,6 @@ def load_content_translations(env):
     coloca en en_US (inglés) en la misma operación. Idempotente: re-ejecutable.
     Ver términos en i18n_content.py.
     """
-    from odoo.tools.translate import xml_translate
-
     from .i18n_content import MENU, PAGES
 
     # Reemplazo del más largo al más corto para evitar colisiones por subcadena
@@ -214,11 +286,13 @@ def load_content_translations(env):
         2) sustitución por subcadena preservando el markup — cubre elementos
            inline como `<span class="pdev-badge">Texto</span>`.
         """
-        source = record.with_context(lang="es_MX")[field] or ""
-        terms = []
-        xml_translate(lambda t: terms.append(t) or t, source)
+        # Odoo 20 almacena los términos traducibles de los campos HTML con
+        # `en_US` como fuente técnica, aunque el contenido inicial sea español.
+        # Leerlos mediante la API ORM evita que los cambios de xml_translate()
+        # dejen la rutina sin términos que actualizar.
+        terms, _context = record.get_field_translations(field, langs=["en_US", "es_MX"])
         es_map, en_map = {}, {}
-        for term in set(terms):
+        for term in {item["source"] for item in terms}:
             norm = " ".join(term.split())
             if norm in norm_map:
                 es_map[term] = term
@@ -232,7 +306,11 @@ def load_content_translations(env):
                 es_map[term] = term
                 en_map[term] = en_term
         if en_map:
-            record.update_field_translations(field, {"es_MX": es_map, "en_US": en_map})
+            record.update_field_translations(
+                field,
+                {"es_MX": es_map, "en_US": en_map},
+                source_lang="en_US",
+            )
 
     # Menú del sitio — name es campo model-translated (acepta str por idioma)
     website = env["website"].search([], limit=1)
@@ -240,6 +318,23 @@ def load_content_translations(env):
         if menu.name in MENU:
             menu.update_field_translations(
                 "name", {"es_MX": menu.name, "en_US": MENU[menu.name]}
+            )
+
+    # Los títulos de website.page son campos model-translated (a diferencia
+    # del `name` técnico de una plantilla QWeb) y alimentan el <title> de las
+    # páginas estáticas.
+    page_titles = {
+        "pdev_website.page_sobre_mi": "About",
+        "pdev_website.page_aviso_privacidad": "Privacy Policy",
+        "pdev_website.page_terminos": "Terms & Conditions",
+        "pdev_website.page_cookies": "Cookie Policy",
+    }
+    for xmlid, title_en in page_titles.items():
+        page = env.ref(xmlid, raise_if_not_found=False)
+        if page:
+            title_es = page.with_context(lang="es_MX").name
+            page.update_field_translations(
+                "name", {"es_MX": title_es, "en_US": title_en}
             )
 
     # Vistas de contenido: home, footer, Sobre mí, legales y las plantillas
@@ -299,10 +394,22 @@ def setup_languages(env):
     """
     env["res.lang"]._activate_lang("en_US")
     website = env["website"].search([], limit=1)
+    es_lang = env["res.lang"]._lang_get("es_MX")
     en_lang = env["res.lang"]._lang_get("en_US")
+    if es_lang and es_lang not in website.language_ids:
+        website.write({"language_ids": [(4, es_lang.id)]})
     if en_lang and en_lang not in website.language_ids:
         website.write({"language_ids": [(4, en_lang.id)]})
-    _logger.info("Pachedev: inglés (en_US) activado y habilitado en el sitio.")
+    # Es-MX es el idioma principal del sitio. Sin esta bandera, Odoo puede
+    # cambiar /es a /en conforme al idioma del navegador, incluso cuando el
+    # visitante eligió la URL en español explícitamente.
+    if es_lang:
+        website.write({"default_lang_id": es_lang.id, "auto_redirect_lang": False})
+        # En Odoo 20 el contexto inicial de una petición pública toma el idioma
+        # del usuario público antes que el default_lang_id del sitio. Alinear
+        # ambos evita que /es se canonicé a /en en una instalación nueva.
+        website.user_id.with_context(lang=False).write({"lang": "es_MX"})
+    _logger.info("Pachedev: español (es_MX) predeterminado e inglés (en_US) habilitado.")
 
 
 

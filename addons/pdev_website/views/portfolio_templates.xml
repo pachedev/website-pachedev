@@ -25,6 +25,7 @@
     <!-- ══════════════════ /portfolio — listado ══════════════════ -->
     <template id="portfolio_index" name="Portfolio">
         <t t-call="website.layout">
+            <t t-set="additional_title">Portafolio</t>
             <div id="wrap" class="oe_structure">
 
                 <section class="o_cc o_cc2 pt56 pb40">

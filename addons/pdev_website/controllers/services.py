@@ -12,7 +12,15 @@ class PdevServicesController(http.Controller):
     def services_index(self, **kwargs):
         return request.render(
             "pdev_website.services_index",
-            {"services": self._get_published_services()},
+            {
+                "services": self._get_published_services(),
+                "additional_title": "Services" if request.env.lang == "en_US" else "Servicios",
+                "pdev_meta_description": (
+                    "Custom Odoo, software development, automation, integrations and cloud services for your business."
+                    if request.env.lang == "en_US"
+                    else "Servicios de Odoo, desarrollo de software, automatización, integraciones y cloud para tu negocio."
+                ),
+            },
         )
 
     @http.route(

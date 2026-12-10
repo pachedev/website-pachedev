@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Las rutas de controladores (/contact, /services, /portfolio) no tienen
+         un website.page como seo_object. Este contexto permite darles una
+         descripción indexable sin duplicar las etiquetas de páginas/modelos
+         que ya administra Website. -->
+    <template id="layout_controller_seo" inherit_id="website.layout" name="Pachedev controller SEO">
+        <xpath expr="//head/meta[last()]" position="after">
+            <t t-if="pdev_meta_description">
+                <meta name="description" t-att-content="pdev_meta_description"/>
+                <meta property="og:description" t-att-content="pdev_meta_description"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

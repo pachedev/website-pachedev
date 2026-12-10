@@ -53,7 +53,11 @@
                             data-oe-expression="blog_post.name" t-att-data-blog-id="blog_post.id" placeholder="Título"/>
                         <div t-field="blog_post.subtitle" class="o_wblog_post_subtitle lead mb-3"
                              placeholder="Subtítulo"/>
-                        <t t-call="website_blog.blog_post_info"/>
+                        <t t-call="website_blog.post_published_info"
+                           is_post_page.f="True"
+                           _additionnal_classes.f="o_wblog_post_info d-inline-flex me-2"
+                           opt_posts_loop_show_author.f="True"
+                           opt_posts_loop_show_date.f="True"/>
                     </div>
                     <div class="col-12 col-lg-6 mt-4 mt-lg-0"
                          t-if="editable or blog_post._get_background() != 'none'">
@@ -94,9 +98,11 @@
         </xpath>
     </template>
 
-    <!-- Tiempo de lectura junto a la fecha/autor en el info del post -->
-    <template id="pdev_blog_post_info" inherit_id="website_blog.blog_post_info" name="PDEV Tiempo de lectura">
-        <xpath expr="//div[@id='o_wblog_post_info']" position="inside">
+    <!-- Odoo 20 convirtió blog_post_info en un hook vacío. El metadato real se
+         renderiza mediante post_published_info; se inserta el tiempo de lectura
+         inmediatamente después de cada llamada para cubrir ambos layouts nativos. -->
+    <template id="pdev_blog_post_info" inherit_id="website_blog.blog_post_complete" name="PDEV Tiempo de lectura">
+        <xpath expr="//t[@t-call='website_blog.post_published_info']" position="after">
             <span class="ms-2 text-nowrap"><i class="fa fa-clock-o fa-fw"/><t t-out="blog_post.reading_time"/> min de lectura</span>
         </xpath>
     </template>

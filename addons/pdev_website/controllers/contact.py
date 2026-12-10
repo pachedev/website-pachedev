@@ -9,6 +9,10 @@ _logger = logging.getLogger(__name__)
 
 class PdevContactController(http.Controller):
 
+    @staticmethod
+    def _localized_title(title_es, title_en):
+        return title_en if request.env.lang == "en_US" else title_es
+
     def _verify_turnstile(self, token):
         """Verificación server-side con el Turnstile de Odoo (website_cf_turnstile).
 
@@ -23,18 +27,39 @@ class PdevContactController(http.Controller):
         return result in ("is_human", "no_secret")
 
     def _render_form(self, values=None):
-        site_key = (
-            request.env["ir.config_parameter"].sudo().get_param("cf.turnstile_site_key")
+        # Odoo 20 reemplazó get_param() por getters tipados.
+        site_key = request.env["ir.config_parameter"].sudo().get_str(
+            "cf.turnstile_site_key"
         )
         services = request.env["pdev.service"].search([("is_published", "=", True)])
         return request.render(
             "pdev_website.contact_page",
-            {"turnstile_site_key": site_key, "services": services, **(values or {})},
+            {
+                "turnstile_site_key": site_key,
+                "services": services,
+                "additional_title": self._localized_title("Contacto", "Contact"),
+                "pdev_meta_description": self._localized_title(
+                    "Cuéntame sobre tu proyecto y conversemos sobre la solución tecnológica que necesita tu negocio.",
+                    "Tell me about your project and let’s discuss the technology solution your business needs.",
+                ),
+                **(values or {}),
+            },
         )
 
     @http.route("/contact", type="http", auth="public", website=True, sitemap=True)
     def contact_form(self, **kwargs):
         return self._render_form()
+
+    @http.route(
+        ["/contactus", "/contacto"],
+        type="http",
+        auth="public",
+        website=True,
+        sitemap=False,
+    )
+    def legacy_contact(self, **kwargs):
+        """Evita que la página de contacto genérica de Odoo duplique /contact."""
+        return request.redirect("/contact", code=301)
 
     @http.route(
         "/contact/send", type="http", auth="public", website=True, methods=["POST"], csrf=True
@@ -51,17 +76,27 @@ class PdevContactController(http.Controller):
 
         errors = {}
         if not name:
-            errors["name"] = "Indica tu nombre."
+            errors["name"] = self._localized_title("Indica tu nombre.", "Enter your name.")
         if not email or "@" not in email:
-            errors["email"] = "Indica un correo válido."
+            errors["email"] = self._localized_title(
+                "Indica un correo válido.", "Enter a valid email address."
+            )
         if not message:
-            errors["message"] = "Cuéntame sobre tu proyecto."
+            errors["message"] = self._localized_title(
+                "Cuéntame sobre tu proyecto.", "Tell me about your project."
+            )
         if not consent:
-            errors["consent"] = "Es necesario aceptar el aviso de privacidad."
+            errors["consent"] = self._localized_title(
+                "Es necesario aceptar el aviso de privacidad.",
+                "You must accept the privacy notice.",
+            )
 
         turnstile_ok = self._verify_turnstile(post.get("cf-turnstile-response"))
         if not turnstile_ok:
-            errors["turnstile"] = "No pudimos validar que eres humano. Intenta de nuevo."
+            errors["turnstile"] = self._localized_title(
+                "No pudimos validar que eres humano. Intenta de nuevo.",
+                "We could not verify that you are human. Please try again.",
+            )
 
         if errors:
             return self._render_form({"errors": errors, "values": post})
@@ -88,4 +123,7 @@ class PdevContactController(http.Controller):
 
     @http.route("/contact/thanks", type="http", auth="public", website=True, sitemap=False)
     def contact_thanks(self, **kwargs):
-        return request.render("pdev_website.contact_thanks")
+        return request.render(
+            "pdev_website.contact_thanks",
+            {"additional_title": self._localized_title("Gracias por tu mensaje", "Thank you")},
+        )

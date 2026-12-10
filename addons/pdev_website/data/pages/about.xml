@@ -8,6 +8,7 @@
         <field name="arch" type="xml">
 <t t-name="pdev_website.page_sobre_mi">
     <t t-call="website.layout">
+        <t t-set="additional_title">Sobre mí</t>
         <div id="wrap" class="oe_structure">
 
             <!-- Hero con foto -->

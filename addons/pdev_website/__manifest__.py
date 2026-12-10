@@ -2,7 +2,7 @@
 {
     "name": "Pachedev - Website",
     "category": "Website/Website",
-    "version": "19.0.1.1.1",
+    "version": "20.0.1.0.0",
     "author": "Pachedev",
     "maintainer": "Pachedev",
     "company": "Pachedev",
@@ -11,15 +11,15 @@
         Sitio web Pachedev: identidad visual, servicios, portfolio, contacto y SEO.
     """,
     "description": """
-        Módulo único del sitio pachedev.com sobre Odoo 19 + Theme Prime:
+        Módulo único del sitio pachedev.com sobre Odoo 20:
 
         * Identidad visual: paleta 'pachedev-1', Inter self-hosted, design tokens
           y snippets propios integrados al editor de Website.
-        * Servicios: catálogo con landing por servicio (/servicios) con FAQ,
+        * Servicios: catálogo con landing por servicio (/services) con FAQ,
           casos de éxito y testimonios.
         * Portfolio: proyectos como casos de éxito (/portfolio) con ficha técnica,
           métricas de impacto y aprendizajes.
-        * Contacto: formulario propio (/contacto) con Cloudflare Turnstile,
+        * Contacto: formulario propio (/contact) con Cloudflare Turnstile,
           consentimiento de privacidad y pipeline interno de leads con
           conversión manual a CRM (si crm está instalado).
         * Páginas: Inicio, Sobre mí y legales; footer y menú del sitio.
@@ -29,10 +29,10 @@
 
         Todo el backend se administra desde la app Pachedev.
     """,
-    "depends": ["website", "mail"],
+    "depends": ["website", "mail", "website_cf_turnstile"],
     "data": [
         # Security
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         # Views
         "views/pdev_testimonial_views.xml",
         "views/pdev_service_views.xml",
@@ -46,6 +46,7 @@
         "views/home_projects.xml",
         "views/home_services.xml",
         "views/header_footer.xml",
+        "views/seo_templates.xml",
         # Snippets
         "views/snippets/s_pdev_hero.xml",
         "views/snippets/s_pdev_section_heading.xml",

@@ -13,12 +13,11 @@
         </xpath>
         <!-- Selector de idioma discreto (ES/EN); solo con más de un idioma publicado. -->
         <xpath expr="//t[@t-call='website.placeholder_header_language_selector']" position="replace">
-            <t t-if="len(frontend_languages) &gt; 1" t-call="portal.language_selector">
-                <t t-set="codes" t-value="True"/>
-                <t t-set="no_text" t-value="True"/>
-                <t t-set="_div_classes" t-value="'pdev-lang-selector d-flex align-items-center'"/>
-                <t t-set="_btn_class" t-value="'btn btn-sm border-0 px-2 fw-semibold'"/>
-            </t>
+            <t t-if="len(frontend_languages) &gt; 1" t-call="portal.language_selector"
+                codes="True"
+                no_text="True"
+                _div_classes.f="pdev-lang-selector d-flex align-items-center"
+                _btn_class.f="btn btn-sm border-0 px-2 fw-semibold"/>
         </xpath>
     </template>
 
@@ -93,12 +92,11 @@
                         <small>© <t t-out="datetime.date.today().year"/> Pachedev. Todos los derechos reservados.</small>
                     </div>
                     <div class="col-12 col-md-auto text-center d-flex align-items-center justify-content-center gap-3">
-                        <t t-if="len(frontend_languages) &gt; 1" t-call="portal.language_selector">
-                            <t t-set="codes" t-value="True"/>
-                            <t t-set="no_text" t-value="True"/>
-                            <t t-set="_div_classes" t-value="'pdev-lang-selector'"/>
-                            <t t-set="_btn_class" t-value="'btn btn-sm border-0 px-2 fw-semibold'"/>
-                        </t>
+                        <t t-if="len(frontend_languages) &gt; 1" t-call="portal.language_selector"
+                            codes="True"
+                            no_text="True"
+                            _div_classes.f="pdev-lang-selector"
+                            _btn_class.f="btn btn-sm border-0 px-2 fw-semibold"/>
                         <small>Hecho con <i class="fa fa-heart text-danger"/> y código</small>
                     </div>
                 </div>

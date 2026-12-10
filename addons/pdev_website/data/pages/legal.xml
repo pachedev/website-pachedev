@@ -9,6 +9,7 @@
         <field name="arch" type="xml">
 <t t-name="pdev_website.page_aviso_privacidad">
     <t t-call="website.layout">
+        <t t-set="additional_title">Aviso de privacidad</t>
         <div id="wrap" class="oe_structure">
             <section class="o_cc o_cc1 pt56 pb56">
                 <div class="container" style="max-width:860px;">
@@ -53,6 +54,7 @@
         <field name="arch" type="xml">
 <t t-name="pdev_website.page_terminos">
     <t t-call="website.layout">
+        <t t-set="additional_title">Términos y condiciones</t>
         <div id="wrap" class="oe_structure">
             <section class="o_cc o_cc1 pt56 pb56">
                 <div class="container" style="max-width:860px;">
@@ -91,6 +93,7 @@
         <field name="arch" type="xml">
 <t t-name="pdev_website.page_cookies">
     <t t-call="website.layout">
+        <t t-set="additional_title">Política de cookies</t>
         <div id="wrap" class="oe_structure">
             <section class="o_cc o_cc1 pt56 pb56">
                 <div class="container" style="max-width:860px;">

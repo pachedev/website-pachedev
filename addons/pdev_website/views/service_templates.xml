@@ -4,6 +4,7 @@
     <!-- ══════════════════════ /services — listado ══════════════════════ -->
     <template id="services_index" name="Servicios">
         <t t-call="website.layout">
+            <t t-set="additional_title">Servicios</t>
             <div id="wrap" class="oe_structure">
 
                 <!-- Hero -->

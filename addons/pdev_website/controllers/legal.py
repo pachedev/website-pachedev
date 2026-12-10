@@ -26,3 +26,11 @@ if TermsController is not None:
         @http.route()
         def terms_conditions(self, **kwargs):
             return request.render("pdev_website.page_terminos", {})
+
+
+class PdevLegacyLegalController(http.Controller):
+    """Canonicaliza las páginas legales genéricas que crea Odoo al iniciar."""
+
+    @http.route("/privacy", type="http", auth="public", website=True, sitemap=False)
+    def legacy_privacy(self, **kwargs):
+        return request.redirect("/privacy-policy", code=301)
