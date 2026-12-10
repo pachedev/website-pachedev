@@ -125,6 +125,7 @@ PAGES = {
     "Contacto": "Contact",
     "Desarrollo con Odoo": "Odoo Development",
     "Desarrollo de Software": "Software Development",
+    "Consultoría IT": "IT Consulting",
     "Recursos": "Resources",
     "Proyectos": "Projects",
     "Aviso de privacidad": "Privacy Policy",
