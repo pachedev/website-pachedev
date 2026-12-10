@@ -128,6 +128,8 @@ PAGES = {
     "Recursos": "Resources",
     "Proyectos": "Projects",
     "Aviso de privacidad": "Privacy Policy",
+    "Política de privacidad": "Privacy Policy",
+    "Pachedev. Todos los derechos reservados.": "Pachedev. All rights reserved.",
     "Términos y condiciones": "Terms & Conditions",
     "Política de cookies": "Cookie Policy",
     "© 2026 Pachedev. Todos los derechos reservados.":

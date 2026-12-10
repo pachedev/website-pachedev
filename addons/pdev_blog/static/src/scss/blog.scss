@@ -201,3 +201,8 @@
         border-radius: 0 var(--pdev-radius-md) var(--pdev-radius-md) 0;
     }
 }
+
+// ── Etiquetas (tarjetas y barra lateral): pill con más aire ───────────────
+.website_blog .badge.o_tag {
+    padding: .6em .8em;
+}

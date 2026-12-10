@@ -3,12 +3,6 @@
 // Todos los estilos de marca viven en selectores .pdev-* para no colisionar
 //
 
-// Bloque de cuenta/e-commerce de Theme Prime en el sidebar móvil (menú
-// hamburguesa). Aún no hay tienda: se oculta hasta habilitar el ecommerce.
-.tp-hook-account-info {
-    display: none !important;
-}
-
 :root {
     // Paleta (espejo de la paleta 'pachedev-1' para uso en CSS plano)
     --pdev-primary: #172B4D;
@@ -38,11 +32,7 @@
     --pdev-transition: .2s ease;
 }
 
-// Ancho de contenido: se usa el default de Bootstrap/Theme Prime (1302px en
-// ≥1400px). El "contenido pegado a los laterales" original era un bug de
-// pdev_general_utilities (.container{max-width:100%} global, ya corregido);
-// si se requiere un cap distinto, agregarlo aquí sin min()/var() (Sass
-// intercepta min() y no evalúa var() en compile).
+// Ancho de contenido: 1200px en escritorio, definido en primary_variables.scss.
 
 // ── Jerarquía tipográfica (Reeni: H1 muy grande, tracking apretado) ───────
 #wrap {
@@ -125,6 +115,34 @@
 // ── Header: aire lateral extra dentro del nav ─────────────────────────────
 header .navbar #o_main_nav {
     padding-inline: 1.5rem;
+}
+
+// ── Menú de escritorio: color primario, peso medio y más aire entre links ──
+header .navbar:not(.o_header_mobile) #top_menu > .nav-item > .nav-link {
+    color: var(--pdev-primary);
+    font-weight: 500;
+    padding-inline: .8125rem;
+    transition: color var(--pdev-transition);
+
+    &:hover,
+    &:focus {
+        color: var(--pdev-secondary);
+    }
+}
+
+// Botón de búsqueda: solo el icono, sin círculo de fondo.
+header .navbar a[data-bs-target="#o_search_modal"].o_navlink_background {
+    background-color: transparent !important;
+    color: var(--pdev-primary) !important;
+}
+
+// ── Header móvil: mismo alto que el diseño y hamburguesa en color primario ──
+header .o_header_mobile {
+    padding-block: 0.875rem;
+
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23172B4D' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
 }
 
 // El header que aparece al hacer scroll (o_header_affixed) usa otro logo

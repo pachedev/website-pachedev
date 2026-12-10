@@ -2,7 +2,7 @@
 {
     "name": "Pachedev - Website",
     "category": "Website/Website",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "author": "Pachedev",
     "maintainer": "Pachedev",
     "company": "Pachedev",
@@ -29,7 +29,7 @@
 
         Todo el backend se administra desde la app Pachedev.
     """,
-    "depends": ["website", "theme_prime", "mail"],
+    "depends": ["website", "mail"],
     "data": [
         # Security
         "security/ir.model.access.csv",
@@ -45,7 +45,7 @@
         "views/home_testimonials.xml",
         "views/home_projects.xml",
         "views/home_services.xml",
-        "views/language_selector.xml",
+        "views/header_footer.xml",
         # Snippets
         "views/snippets/s_pdev_hero.xml",
         "views/snippets/s_pdev_section_heading.xml",

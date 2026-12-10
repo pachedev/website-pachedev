@@ -38,7 +38,6 @@ $o-color-palettes: map-merge($o-color-palettes,
                 'o-cc5-headings': 'o-color-4',
 
                 'preheader': 5,
-                'tp-header-box-color': 1,
                 'menu': 1,
                 'footer': 5,
                 'copyright': 5,
@@ -55,3 +54,11 @@ $o-theme-font-configs: map-merge($o-theme-font-configs, ('Inter': ('family': ('I
         ));
 
 $o-theme-headings-font-weight: 600;
+// Ancho de contenido: máximo 1200px en escritorio (antes lo fijaba el tema).
+$container-max-widths: (
+    sm: 540px,
+    md: 720px,
+    lg: 960px,
+    xl: 1200px,
+    xxl: 1200px,
+);

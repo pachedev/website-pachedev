@@ -45,13 +45,12 @@ LEGACY_REDIRECTS = {
 }
 
 
-def apply_pachedev_theme_values(env):
-    """Post init hook — activa la paleta 'pachedev-1' y la tipografía Inter.
+def apply_style_values(env):
+    """Paleta 'pachedev-1', tipografía Inter y plantillas nativas de encabezado y pie.
 
-    Usa el mismo mecanismo que el panel de personalización del editor de
-    Website (customización SCSS persistida en ir.attachment), por lo que el
-    resultado es idéntico a configurarlo manualmente y sobrevive
-    actualizaciones de Theme Prime.
+    Usa el mismo mecanismo que el panel de personalización del editor de Website
+    (customización SCSS en ir.attachment). Se vuelve a aplicar después de quitar un
+    tema, porque Odoo reinicia esa configuración.
     """
     env["website.assets"].make_scss_customization(
         "/website/static/src/scss/options/user_values.scss",
@@ -64,18 +63,47 @@ def apply_pachedev_theme_values(env):
             "font-size-base": "1rem",
             "link-underline": "'never'",
             "logo-height": "2.25rem",
-            # Odoo ya provee su back-to-top (footer-scrolltop); sin duplicado
-            "tp-back-to-top": "false",
+            "header-template": "'default'",
+            "footer-template": "'default'",
+            "footer-scrolltop": "true",
         },
     )
-    _logger.info("Pachedev theme values applied (palette pachedev-1, font Inter).")
+    _logger.info("Pachedev style values applied (palette pachedev-1, font Inter).")
+
+
+HEADER_OPTIONS_OFF = (
+    "website.header_text_element",  # teléfono de ejemplo
+    "website.header_call_to_action",  # botón "Contáctanos"
+    "website.header_social_links",
+)
+LAYOUT_OPTIONS_ON = (
+    "website.option_footer_scrolltop",  # flecha "subir" sobre la barra de copyright
+)
+
+
+def setup_header_options(env):
+    """Apaga en el sitio las opciones del encabezado nativo que el diseño no usa."""
+    for website in env["website"].search([]):
+        for key in HEADER_OPTIONS_OFF:
+            view = website.with_context(website_id=website.id).viewref(key, raise_if_not_found=False)
+            if view and view.active:
+                view.with_context(website_id=website.id).write({"active": False})
+        for key in LAYOUT_OPTIONS_ON:
+            view = website.with_context(website_id=website.id).viewref(key, raise_if_not_found=False)
+            if view and not view.active:
+                view.with_context(website_id=website.id).write({"active": True})
+    _logger.info("Pachedev: opciones del encabezado nativo ajustadas.")
+
+
+def apply_pachedev_theme_values(env):
+    """Post init hook: valores de estilo, idiomas, páginas, menú y traducciones."""
+    apply_style_values(env)
+    setup_header_options(env)
     setup_languages(env)
-    disable_theme_prime_extras(env)
     fix_static_page_urls(env)
     setup_legacy_redirects(env)
     fix_cookie_policy_link(env)
     load_homepage_content(env)
-    load_footer_content(env)
     setup_website_menu(env)
     load_content_translations(env)
     load_record_translations(env)
@@ -218,7 +246,7 @@ def load_content_translations(env):
     # estáticas de servicios / portfolio / contacto.
     view_keys = [
         "website.homepage",
-        "theme_prime.template_footer_style_8",
+        "pdev_website.template_footer_pachedev",
         "pdev_website.page_sobre_mi",
         "pdev_website.page_aviso_privacidad",
         "pdev_website.page_terminos",
@@ -249,7 +277,8 @@ def load_content_translations(env):
         _apply_terms(view, "arch_db")
 
     # Blog: el subtítulo es un campo model-translated de blog.blog
-    blog = env["blog.blog"].search([], limit=1)
+    # website_blog puede no estar cargado aún (lo trae pdev_blog).
+    blog = env["blog.blog"].search([], limit=1) if "blog.blog" in env else None
     if blog and blog.subtitle:
         norm = " ".join(blog.subtitle.split())
         if norm in norm_map:
@@ -276,96 +305,32 @@ def setup_languages(env):
     _logger.info("Pachedev: inglés (en_US) activado y habilitado en el sitio.")
 
 
-def disable_theme_prime_extras(env):
-    """Desactiva extras de Theme Prime que no aplican al sitio (config nativa).
-
-    Bottombar móvil (tp-bottombar-component): pensada para ecommerce
-    (wishlist, ofertas, categorías); no aporta mientras la tienda esté oculta.
-    """
-    website = env["website"].search([], limit=1)
-    env["dr.theme.config"].save_config(
-        website.id, {"json_bottom_bar": {"show_bottom_bar": False}}
-    )
-    _logger.info("Pachedev: bottombar móvil de Theme Prime desactivada.")
-
 
 def load_homepage_content(env):
     """Escribe el contenido de data/pages/homepage.html en la página '/'.
 
     Idempotente: puede re-ejecutarse desde odoo shell tras editar el HTML.
-    Sobrescribe el contenido actual de la homepage (COW incluida).
+    Sobrescribe el contenido de la homepage del sitio.
     """
     html_path = os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "data", "pages", "homepage.html"
     )
     with open(html_path, encoding="utf-8") as f:
         content = f.read()
-    pages = env["website.page"].with_context(active_test=False).search([("url", "=", "/")])
-    for view in pages.view_id:
-        view.write({"arch_db": HOMEPAGE_ARCH % content})
-    _logger.info("Pachedev homepage content loaded into %s view(s).", len(pages.view_id))
-
-
-# Contenido de la barra de copyright nativa (el back-to-top nativo se centra
-# sobre ella; no debe ocultarse ni sustituirse por una barra propia)
-COPYRIGHT_HTML = """
-<div class="container py-3">
-    <div class="row row-gap-2 justify-content-between align-items-center">
-        <div class="col-12 col-md-auto text-center text-md-start">
-            <small>© 2026 Pachedev. Todos los derechos reservados.</small>
-        </div>
-        <div class="col-12 col-md-auto text-center d-flex align-items-center justify-content-center gap-3">
-            <t t-if="len(frontend_languages) &gt; 1" t-call="portal.language_selector">
-                <t t-set="codes" t-value="True"/>
-                <t t-set="no_text" t-value="True"/>
-                <t t-set="_div_classes" t-value="'pdev-lang-selector'"/>
-                <t t-set="_btn_class" t-value="'btn btn-sm border-0 px-2 fw-semibold'"/>
-            </t>
-            <small>Hecho con <i class="fa fa-heart text-danger"></i> y código</small>
-        </div>
-    </div>
-</div>
-"""
-
-
-def load_footer_content(env):
-    """Escribe data/pages/footer.html dentro del div#footer del footer activo.
-
-    Idempotente: re-ejecutable desde odoo shell tras editar el HTML. Mantiene
-    el wrapper del footer de Theme Prime (guidelines: no rehacerlo desde cero)
-    y solo reemplaza el contenido editable.
-    """
-    from lxml import etree, html as lxml_html
-
-    html_path = os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "data", "pages", "footer.html"
+    # Solo la copia del sitio (COW), marcada como personalizada: si se escribe
+    # también en la vista genérica website.homepage, una actualización de
+    # website la recarga vacía y la replica a la copia por ser idénticas.
+    website = env["website"].search([], limit=1)
+    View = env["ir.ui.view"].with_context(website_id=website.id)
+    View.search([("key", "=", "website.homepage")], limit=1).write(
+        {"arch_db": HOMEPAGE_ARCH % content}
     )
-    with open(html_path, encoding="utf-8") as f:
-        content = f.read()
-    views = env["ir.ui.view"].with_context(active_test=False).search(
-        [("key", "=", "theme_prime.template_footer_style_8")]
+    specific = env["ir.ui.view"].search(
+        [("key", "=", "website.homepage"), ("website_id", "=", website.id)], limit=1
     )
-    def _replace_children(element, html_fragment):
-        for child in list(element):
-            element.remove(child)
-        for node in lxml_html.fragments_fromstring(html_fragment):
-            if not isinstance(node, str):
-                element.append(node)
+    specific.with_context(no_cow=True).write({"arch_updated": True})
+    _logger.info("Pachedev homepage content loaded into view %s.", specific.id)
 
-    for view in views:
-        arch = etree.fromstring(view.arch_db)
-        containers = arch.xpath("//div[@id='footer']")
-        if not containers:
-            continue
-        _replace_children(containers[0], content)
-        # El arch es un diff de herencia: Theme Prime desactiva el container
-        # nativo del copyright (t-if=False) e inserta el suyo con "MyCompany"
-        # hardcodeado vía <xpath position="after">. Se reemplaza esa inserción.
-        for xpath_node in arch.xpath("//xpath[@position='after']"):
-            if "o_footer_copyright" in (xpath_node.get("expr") or ""):
-                _replace_children(xpath_node, COPYRIGHT_HTML)
-        view.write({"arch_db": etree.tostring(arch, encoding="unicode")})
-    _logger.info("Pachedev footer content loaded into %s view(s).", len(views))
 
 
 def setup_website_menu(env):
