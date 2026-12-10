@@ -93,7 +93,10 @@
                                 <ul class="list-unstyled">
                                     <li class="mb-2"><a href="/privacy-policy">Política de privacidad</a></li>
                                     <li class="mb-2"><a href="/terms">Términos y condiciones</a></li>
-                                    <li class="mb-2"><a href="/cookies">Política de cookies</a></li>
+                                    <!-- Mismas dos acciones nativas de Odoo, dentro de Legal
+                                         y sin el bloque suelto que añade al final del footer. -->
+                                    <li t-if="website.cookies_bar" class="mb-2"><a href="/website/cookie-policy">Preferencias de cookies</a></li>
+                                    <li t-if="website.cookies_bar" class="mb-2"><a href="#" class="o_cookies_bar_toggle">Actualizar preferencias de cookies</a></li>
                                 </ul>
                             </div>
                         </div>

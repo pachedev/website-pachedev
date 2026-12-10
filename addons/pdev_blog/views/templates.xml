@@ -62,26 +62,25 @@
                     </div>
                     <div class="col-12 col-lg-6 mt-4 mt-lg-0"
                          t-if="editable or blog_post._get_background() != 'none'">
-                        <t t-call="website.record_cover">
-                            <t t-set="_record" t-value="blog_post"/>
-                            <t t-set="use_size" t-value="True"/>
-                            <t t-set="use_filters" t-value="True"/>
-                            <t t-set="display_opt_name">Blog Post Cover</t>
-                            <t t-set="additionnal_classes" t-value="'pdev-blog-cover-img'"/>
-                        </t>
+                        <t t-call="website.record_cover"
+                           _record="blog_post"
+                           use_size="True"
+                           use_filters="True"
+                           display_opt_name.translate="Blog Post Cover"
+                           additionnal_classes.f="pdev-blog-cover-img"/>
                     </div>
                 </div>
             </div>
             <!-- Modo "Title on Cover" (portada de fondo, título encima): se
                  conserva el header nativo de Odoo (no romperlo). -->
             <div id="title" t-else="" class="blog_header" t-ignore="True">
-                <t t-call="website.record_cover">
-                    <t t-set="_record" t-value="blog_post"/>
-                    <t t-set="snippet_autofocus" t-value="True"/>
-                    <t t-set="use_filters" t-value="True"/>
-                    <t t-set="use_size" t-value="True"/>
-                    <t t-set="display_opt_name">Blog Post Cover</t>
-                    <t t-set="additionnal_classes" t-value="'o_wblog_post_page_cover'"/>
+                <t t-call="website.record_cover"
+                    _record="blog_post"
+                    snippet_autofocus="True"
+                    use_filters="True"
+                    use_size="True"
+                    display_opt_name.translate="Blog Post Cover"
+                    additionnal_classes.f="o_wblog_post_page_cover">
                     <div class="container text-center position-relative h-100 d-flex flex-column flex-grow-1 justify-content-around">
                         <div t-attf-class="o_wblog_post_title">
                             <h1 t-field="blog_post.name" class="o_wblog_post_name o_editable_no_shadow" data-oe-expression="blog_post.name" t-att-data-blog-id="blog_post.id" placeholder="Blog Post Title"/>

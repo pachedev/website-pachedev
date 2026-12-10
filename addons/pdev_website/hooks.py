@@ -148,7 +148,7 @@ def apply_pachedev_theme_values(env):
     setup_languages(env)
     fix_static_page_urls(env)
     setup_legacy_redirects(env)
-    fix_cookie_policy_link(env)
+    configure_cookie_footer_links(env)
     load_homepage_content(env)
     setup_website_menu(env)
     load_content_translations(env)
@@ -289,20 +289,25 @@ def setup_legacy_redirects(env):
     _logger.info("Pachedev: redirecciones 301 de rutas legacy creadas.")
 
 
-def fix_cookie_policy_link(env):
-    """Repunta el enlace de la barra de cookies de Odoo a nuestra /cookies.
+def configure_cookie_footer_links(env):
+    """Mueve los enlaces nativos de cookies a Legal sin alterar su operación.
 
-    La vista nativa `website.cookies_bar` enlaza a `/cookie-policy` (página
-    nativa que no usamos). Reemplazamos la URL en todas las copias y slots de
-    idioma para evitar el enlace roto (404) que además rompe el panel de SEO.
+    La configuración de consentimientos, Turnstile, GTM y la página elegida en
+    Website permanecen bajo control de Odoo. Solo se desactiva la vista que
+    inyecta los dos enlaces fuera del footer y se restauran sus URLs nativas.
     """
-    views = env["ir.ui.view"].with_context(active_test=False).search(
-        [("key", "=", "website.cookies_bar")]
+    View = env["ir.ui.view"].with_context(active_test=False)
+    View.search([("key", "=", "website.footer_cookie_policy_link")]).write(
+        {"active": False}
     )
-    for view in views:
-        if view.arch and "/cookie-policy" in view.arch:
-            view.write({"arch": view.arch.replace("/cookie-policy", "/cookies")})
-    _logger.info("Pachedev: enlace de barra de cookies repuntado a /cookies.")
+    # Revertimos exclusivamente la redirección antigua del módulo para que la
+    # barra y Legal usen de nuevo el endpoint nativo configurado por Odoo.
+    for view in View.search([("key", "=", "website.cookies_bar")]):
+        if view.arch and 'href="/cookies"' in view.arch:
+            view.write(
+                {"arch": view.arch.replace('href="/cookies"', 'href="/website/cookie-policy"')}
+            )
+    _logger.info("Pachedev: enlaces de cookies integrados al footer Legal.")
 
 
 def load_content_translations(env):

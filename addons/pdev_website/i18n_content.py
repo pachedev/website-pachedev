@@ -133,6 +133,8 @@ PAGES = {
     "Pachedev. Todos los derechos reservados.": "Pachedev. All rights reserved.",
     "Términos y condiciones": "Terms & Conditions",
     "Política de cookies": "Cookie Policy",
+    "Preferencias de cookies": "Cookie preferences",
+    "Actualizar preferencias de cookies": "Update cookie preferences",
     "© 2026 Pachedev. Todos los derechos reservados.":
         "© 2026 Pachedev. All rights reserved.",
     "Hecho con": "Made with",
