@@ -127,6 +127,11 @@ def repair_website_builder_assets(env):
 
 def setup_header_options(env):
     """Apaga en el sitio las opciones del encabezado nativo que el diseño no usa."""
+    # La imagen de logo ya configurada en Website es la marca canónica. El
+    # wordmark HTML fue un fallback de migración y deforma sus proporciones.
+    brand_view = env.ref("pdev_website.header_brand_pachedev", raise_if_not_found=False)
+    if brand_view and brand_view.active:
+        brand_view.write({"active": False})
     for website in env["website"].search([]):
         for key in HEADER_OPTIONS_OFF:
             view = website.with_context(website_id=website.id).viewref(key, raise_if_not_found=False)

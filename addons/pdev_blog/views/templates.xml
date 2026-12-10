@@ -34,10 +34,11 @@
                t-value="'o_wblog_read_with_sidebar mx-auto' if (opt_blog_post_readable and opt_blog_post_sidebar) else ''"/>
             <div id="title" t-if="opt_blog_post_regular_cover"
                  t-attf-class="blog_header o_wblog_regular_cover_container pdev-blog-header container #{pdev_header_wrap}" t-ignore="True">
-                <!-- Ruta de navegación (opcional) arriba del todo, como en la base -->
-                <t t-if="opt_blog_post_breadcrumb" t-call="website_blog.post_breadcrumbs">
-                    <t t-set="additionnal_classes" t-value="'mb-3 bg-transparent'"/>
-                </t>
+                <!-- Se declara aquí (en vez de depender del toggle COW de
+                     Odoo) para conservar la ruta visual del detalle v19. -->
+                <nav class="pdev-blog-breadcrumb mb-3" aria-label="Ruta de navegación">
+                    <a href="/blog">Blog</a><span class="mx-2">/</span><span t-out="blog_post.name"/>
+                </nav>
                 <a href="/blog" class="pdev-link small d-inline-flex align-items-center mb-3">
                     <i class="fa fa-arrow-left me-1"/>Volver al blog
                 </a>
@@ -53,12 +54,15 @@
                             data-oe-expression="blog_post.name" t-att-data-blog-id="blog_post.id" placeholder="Título"/>
                         <div t-field="blog_post.subtitle" class="o_wblog_post_subtitle lead mb-3"
                              placeholder="Subtítulo"/>
-                        <t t-call="website_blog.post_published_info"
-                           is_post_page.f="True"
-                           _additionnal_classes.f="o_wblog_post_info d-inline-flex me-2"
-                           opt_posts_loop_show_author.f="True"
-                           opt_posts_loop_show_date.f="True"/>
-                        <span class="ms-2 text-nowrap"><i class="fa fa-clock-o fa-fw"/><t t-out="blog_post.reading_time"/> min de lectura</span>
+                        <!-- El helper v20 muestra una segunda línea de
+                             "Actualizado". Se conserva el metadato compacto
+                             del diseño v19: fecha · autor · tiempo de lectura. -->
+                        <div class="pdev-blog-meta d-flex flex-wrap align-items-center gap-2 small">
+                            <span class="text-nowrap"><i class="fa fa-calendar-o me-1"/><span t-field="blog_post.published_date" t-options="{'widget': 'date', 'format': 'long', 'date_only': True}"/></span>
+                            <span>por</span>
+                            <span class="text-nowrap" t-out="blog_post.author_name"/>
+                            <span class="text-nowrap"><i class="fa fa-clock-o me-1"/><t t-out="blog_post.reading_time"/> min de lectura</span>
+                        </div>
                     </div>
                     <div class="col-12 col-lg-6 mt-4 mt-lg-0"
                          t-if="editable or blog_post._get_background() != 'none'">
@@ -104,6 +108,52 @@
     <template id="pdev_blog_post_info" inherit_id="website_blog.blog_post_complete" name="PDEV Tiempo de lectura">
         <xpath expr="//t[@t-call='website_blog.post_published_info']" position="after">
             <span class="ms-2 text-nowrap"><i class="fa fa-clock-o fa-fw"/><t t-out="blog_post.reading_time"/> min de lectura</span>
+        </xpath>
+    </template>
+
+    <!-- En Odoo 20 la columna lateral solo se construye cuando una de sus
+         opciones nativas está activa. Pachedev reemplaza esos bloques con su
+         propio lateral, por lo que la habilita explícitamente sin reactivar
+         los componentes adicionales de Odoo. -->
+    <template id="pdev_blog_post_sidebar_layout" inherit_id="website_blog.blog_post_complete"
+              priority="100" name="PDEV Activar lateral editorial">
+        <xpath expr="//t[@t-set='opt_blog_post_sidebar']" position="attributes">
+            <attribute name="t-value">True</attribute>
+        </xpath>
+    </template>
+
+    <!-- Lateral editorial del detalle. Odoo 20 separa autor, compartir y
+         etiquetas en tres opciones que agregan elementos no presentes en v19
+         (incluida la fecha de actualización y redes adicionales). Se deja el
+         contenido nativo del artículo intacto y se replica solo esa estructura
+         compacta de marca. -->
+    <template id="pdev_blog_post_sidebar" inherit_id="website_blog.blog_post_sidebar"
+              priority="101" name="PDEV Lateral editorial">
+        <xpath expr="//div[@id='o_wblog_post_sidebar']" position="inside">
+            <div class="pdev-blog-sidebar">
+                <p class="pdev-blog-author mb-0">
+                    <span t-out="blog_post.author_name"/>
+                    <span class="ms-1" t-field="blog_post.published_date"
+                          t-options="{'widget': 'date', 'format': 'long', 'date_only': True}"/>
+                </p>
+                <div class="pdev-blog-sidebar-section">
+                    <h2>Compartir</h2>
+                    <t t-snippet-call="website.s_share" string="Compartir"
+                       _classes.f="no_icon_color oe_unremovable oe_unmovable"
+                       _icon_classes.f="rounded-circle o_sm_custom_size shadow-sm"
+                       _style.f="--fa-icon-size: 40px;"
+                       _link_classes.f="o_wblog_share_links"/>
+                </div>
+                <div t-if="blog_post.tag_ids" class="pdev-blog-sidebar-section">
+                    <h2>Etiquetas</h2>
+                    <div class="d-flex flex-wrap gap-1 small">
+                        <t t-foreach="blog_post.tag_ids" t-as="one_tag">
+                            <a t-attf-class="badge post_link text-decoration-none o_tag o_color_#{one_tag.color}"
+                               t-attf-href="#{blog_url(tag=slug(one_tag))}" t-out="one_tag.name"/>
+                        </t>
+                    </div>
+                </div>
+            </div>
         </xpath>
     </template>
 

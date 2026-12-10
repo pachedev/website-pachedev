@@ -122,6 +122,19 @@ BLOG_POST_OPTIONS = {
     # suprime el breadcrumb del área de contenido (el header pdev lo renderiza
     # arriba). El breadcrumb sí lo controla el usuario con "Ruta de navegación".
     "website_blog.opt_blog_post_regular_cover": True,
+    # Estructura y lateral equivalentes al detalle v19: breadcrumb, autor,
+    # compartir y etiquetas. Se quita el índice automático, que no existía en
+    # ese diseño y ocupaba el espacio lateral sin aportar metadatos del post.
+    "website_blog.opt_blog_post_breadcrumb": True,
+    "website_blog.opt_blog_post_toc_display": False,
+    "website_blog.opt_blog_post_sidebar": True,
+    # Los bloques laterales introducidos por Odoo 20 añaden una fecha de
+    # actualización, títulos sin traducir y seis redes. El detalle editorial
+    # de Pachedev mantiene su lateral propio, equivalente al de v19.
+    "website_blog.opt_blog_post_author_avatar_display": False,
+    "website_blog.opt_blog_post_share_links_display": False,
+    "website_blog.opt_blog_post_tags_display": False,
+    "website_blog.opt_blog_post_large_container": True,
     # El banner y la miniatura de Odoo usan una portada de muestra cuando el
     # artículo no tiene imagen. El diseño Pachedev ya aporta su propia
     # cabecera; evitamos bloques azules vacíos y contenido duplicado.
@@ -183,8 +196,8 @@ def _get_tags(env, names):
 def load_welcome_post(env):
     """Reescribe el único artículo existente del blog con el de bienvenida.
 
-    Reemplaza todos los campos de contenido, incluida la portada (se deja sin
-    imagen). El slug de la URL se deriva del título, así que la URL anterior
+    Reemplaza los campos editoriales, pero conserva una portada configurada
+    desde el editor. El slug de la URL se deriva del título, así que la URL anterior
     deja de existir: es intencional, no se crea redirección 301.
 
     Si el blog está vacío crea el artículo; si hay más de uno, solo actualiza
@@ -214,7 +227,6 @@ def load_welcome_post(env):
         "website_meta_title": WELCOME_POST["meta_title"],
         "website_meta_description": WELCOME_POST["meta_description"],
         "website_meta_keywords": WELCOME_POST["meta_keywords"],
-        "cover_properties": WELCOME_POST["cover_properties"],
         "tag_ids": [(6, 0, _get_tags(env, WELCOME_POST["tags"]).ids)],
         "published_date": WELCOME_POST["published_date"],
         "visits": WELCOME_POST["visits"],
@@ -237,7 +249,12 @@ def load_welcome_post(env):
     if not blog:
         _logger.warning("Pachedev blog: no existe ningún blog.blog; artículo no creado.")
         return
-    post = Post.create({**values, "blog_id": blog.id})
+    # La portada nace vacía en una instalación limpia, pero una portada elegida
+    # desde el editor (o recuperada de v19) no se vuelve a borrar al reejecutar
+    # el seed de contenido.
+    post = Post.create(
+        {**values, "cover_properties": WELCOME_POST["cover_properties"], "blog_id": blog.id}
+    )
     _logger.info("Pachedev blog: artículo de bienvenida creado (id=%s).", post.id)
 
 
