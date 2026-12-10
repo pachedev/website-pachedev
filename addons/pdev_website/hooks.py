@@ -52,22 +52,23 @@ def apply_style_values(env):
     (customización SCSS en ir.attachment). Se vuelve a aplicar después de quitar un
     tema, porque Odoo reinicia esa configuración.
     """
-    env["website.assets"].make_scss_customization(
-        "/website/static/src/scss/options/user_values.scss",
-        {
-            "color-palettes-name": "'pachedev-1'",
-            "font": "'Inter'",
-            "headings-font": "'Inter'",
-            "navbar-font": "'Inter'",
-            "buttons-font": "'Inter'",
-            "font-size-base": "1rem",
-            "link-underline": "'never'",
-            "logo-height": "2.25rem",
-            "header-template": "'default'",
-            "footer-template": "'default'",
-            "footer-scrolltop": "true",
-        },
-    )
+    values = {
+        "color-palettes-name": "'pachedev-1'",
+        "font": "'Inter'",
+        "headings-font": "'Inter'",
+        "navbar-font": "'Inter'",
+        "buttons-font": "'Inter'",
+        "font-size-base": "1rem",
+        "link-underline": "'never'",
+        "logo-height": "2.25rem",
+        "header-template": "'default'",
+        "footer-template": "'default'",
+        "footer-scrolltop": "true",
+    }
+    for website in env["website"].search([]):
+        env["website.assets"].with_context(host_id=website.id).make_scss_customization(
+            "/website/static/src/scss/options/user_values.scss", values.copy()
+        )
     _logger.info("Pachedev style values applied (palette pachedev-1, font Inter).")
 
 
@@ -79,6 +80,49 @@ HEADER_OPTIONS_OFF = (
 LAYOUT_OPTIONS_ON = (
     "website.option_footer_scrolltop",  # flecha "subir" sobre la barra de copyright
 )
+
+
+# Rutas que administra el Website Builder y que deben conservar un único
+# override por sitio. Odoo 20 resuelve los paths del manifest sin `/` inicial;
+# el builder los guardaba con `/`, lo que falla al desinstalar un tema que antes
+# ocultaba el problema y provoca un 500 al compilar los estilos.
+WEBSITE_BUILDER_SCSS_URLS = (
+    "/website/static/src/scss/options/colors/user_theme_color_palette.scss",
+    "/website/static/src/scss/options/user_values.scss",
+)
+
+
+def repair_website_builder_assets(env):
+    """Elimina overrides duplicados y normaliza sus targets para Odoo 20.
+
+    Es idempotente y deliberadamente limitado a los dos assets de configuración
+    del builder. No toca CSS personalizado del usuario ni assets de módulos.
+    """
+    Asset = env["ir.asset"].with_context(active_test=False)
+    Attachment = env["ir.attachment"].with_context(active_test=False)
+    for website in env["website"].search([]):
+        for url in WEBSITE_BUILDER_SCSS_URLS:
+            custom_url = f"/_custom/web.assets_frontend{url}"
+            assets = Asset.search(
+                [("website_id", "in", [False, website.id]), ("path", "=", custom_url)],
+                order="website_id desc, id",
+            )
+            if assets:
+                # Se prefiere el override del website. Si solo existe uno
+                # global (caso de una instalación limpia), se vuelve propio
+                # del sitio para impedir un segundo `replace` posterior.
+                selected = assets.filtered("website_id")[:1] or assets[:1]
+                selected.write({"website_id": website.id, "target": url.lstrip("/")})
+                (assets - selected).unlink()
+            attachments = Attachment.search(
+                [("website_id", "in", [False, website.id]), ("url", "=", custom_url)],
+                order="website_id desc, id",
+            )
+            if attachments:
+                selected = attachments.filtered("website_id")[:1] or attachments[:1]
+                selected.write({"website_id": website.id})
+                (attachments - selected).unlink()
+    _logger.info("Pachedev: overrides SCSS del Website Builder reparados.")
 
 
 def setup_header_options(env):
@@ -98,6 +142,7 @@ def setup_header_options(env):
 def apply_pachedev_theme_values(env):
     """Post init hook: valores de estilo, idiomas, páginas, menú y traducciones."""
     setup_site_identity(env)
+    repair_website_builder_assets(env)
     apply_style_values(env)
     setup_header_options(env)
     setup_languages(env)

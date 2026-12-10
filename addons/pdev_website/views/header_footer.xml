@@ -19,6 +19,9 @@
                 _div_classes.f="pdev-lang-selector d-flex align-items-center"
                 _btn_class.f="btn btn-sm border-0 px-2 fw-semibold"/>
         </xpath>
+        <!-- El acceso administrativo permanece en /web/login; no forma parte
+             de la navegación pública de Pachedev (igual que en v19). -->
+        <xpath expr="//t[@t-call='portal.placeholder_user_sign_in']" position="replace"/>
     </template>
 
     <!-- El logo por defecto de Odoo es un placeholder de configuración. La

@@ -151,7 +151,9 @@ header .o_header_mobile {
     align-items: center;
     color: var(--pdev-primary);
     display: inline-flex;
-    font-size: 1.2rem;
+    // Equivale visualmente al wordmark de v19 y respeta el alto de logo
+    // configurado para el navbar; evita que el header parezca genérico.
+    font-size: 2.25rem;
     font-weight: 800;
     letter-spacing: -.08em;
     line-height: 1;
