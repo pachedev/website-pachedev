@@ -59,6 +59,8 @@ $container-max-widths: (
     sm: 540px,
     md: 720px,
     lg: 960px,
-    xl: 1140px,
-    xxl: 1200px,
+    // v19 usa 1200px desde desktop; xxl se incrementa 1px para que Sass
+    // conserve el mapa estrictamente ascendente sin alterar el diseño visible.
+    xl: 1200px,
+    xxl: 1201px,
 );

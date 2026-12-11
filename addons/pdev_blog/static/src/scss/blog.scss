@@ -6,6 +6,8 @@
 .pdev-blog-hero {
     h1 {
         letter-spacing: -.02em;
+        // En v20 fw-bold pesa más que el encabezado editorial original.
+        font-weight: 600 !important;
     }
 }
 
@@ -52,16 +54,22 @@
         padding: 1.25rem;
     }
 
-    // Título del artículo
-    .o_wblog_post_title,
-    h2 a,
-    h3 a {
+    // Título del artículo. Odoo 20 renderiza un <h2 class="h5">, pero la
+    // regla nativa del h2 gana sobre h5 y lo infla a 36 px. v19 usaba 20 px.
+    .o_blog_post_title {
         color: var(--pdev-primary);
-        font-weight: 700;
         letter-spacing: -.01em;
 
-        &:hover {
+        &:hover,
+        &:hover h2 {
             color: var(--pdev-secondary);
+        }
+
+        > h2 {
+            font-size: 1.25rem !important;
+            font-weight: 500 !important;
+            line-height: 1.15 !important;
+            margin: 0 !important;
         }
     }
 }
@@ -144,8 +152,7 @@
 // título, artículo y lateral a la cuadrícula editorial anterior en escritorio.
 @media (min-width: 1200px) {
     .pdev-blog-header.container,
-    #o_wblog_post_main > .container,
-    header .navbar > .container {
+    #o_wblog_post_main > .container {
         max-width: 1264px;
     }
 }
