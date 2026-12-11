@@ -1,17 +1,17 @@
-# Website Pachedev
+# Website Pachedev V20
 
-Instancia Odoo 19 gestionada con [saas-platform-cli](https://github.com/pachedev/saas-platform-cli).
+Instancia Odoo 20 gestionada con [saas-platform-cli](https://github.com/pachedev/saas-platform-cli).
 
 | | |
 |---|---|
-| **Proyecto** | `website-pachedev` |
+| **Proyecto** | `website-pachedev-v20` |
 | **Entorno** | `prod` |
-| **Odoo** | v19 |
-| **Contenedor** | `website-pachedev-odoo19` |
-| **Base de datos** | `website_pachedev_v19_prod` |
+| **Odoo** | v20 |
+| **Contenedor** | `website-pachedev-v20-odoo20` |
+| **Base de datos** | `website_pachedev_v20_prod` |
 | **PostgreSQL** | runtime compartido (`postgres-runtime:1920`) |
-| **Puerto HTTP** | `8100` |
-| **Puerto chat** | `8200` (`gevent_port`) |
+| **Puerto HTTP** | `8103` |
+| **Puerto chat** | `8203` (`gevent_port`) |
 | **Red Docker** | `proxy` |
 | **Idioma** | `es_MX` |
 | **Datos demo** | no |
@@ -21,7 +21,7 @@ Instancia Odoo 19 gestionada con [saas-platform-cli](https://github.com/pachedev
 ## Estructura
 
 ```
-website-pachedev/
+website-pachedev-v20/
 ├── docker-compose.yml    ← servicios de la instancia (rutas del host desde el .env)
 ├── .env                  ← secretos y rutas de ESTA máquina — NO se versiona
 ├── .env.example          ← plantilla documentada de las variables
@@ -43,8 +43,8 @@ cada host. Después de clonar:
 ```bash
 export PLATFORM_ROOT=/opt/platform        # el que aplique en este host
 
-render-odoo-env --project website-pachedev --env prod
-odoo-service --project website-pachedev --env prod --action start
+render-odoo-env --project website-pachedev-v20 --env prod
+odoo-service --project website-pachedev-v20 --env prod --action start
 ```
 
 `render-odoo-env` reconstruye el `.env` resolviendo las rutas contra el `PLATFORM_ROOT`
@@ -66,14 +66,14 @@ definida en el `.env`:
 | `/var/lib/odoo/filestore` | `HOST_FILESTORE_PATH` |
 | `/var/lib/odoo/sessions` | `HOST_SESSIONS_PATH` |
 
-Por defecto apuntan a `$PLATFORM_ROOT/shared/{filestore,sessions}/prod/website-pachedev`.
+Por defecto apuntan a `$PLATFORM_ROOT/shared/{filestore,sessions}/prod/website-pachedev-v20`.
 Pueden apuntar a otro disco sin tocar el `docker-compose.yml`.
 
 > Cambiar un `HOST_*_PATH` **no mueve datos**. Odoo arrancaría contra un directorio vacío
 > y los adjuntos dejarían de resolverse. Para mover el filestore: detén la instancia,
 > copia el directorio, actualiza el `.env`, levanta.
 
-La base de datos `website_pachedev_v19_prod` vive en `postgres-runtime`, fuera de este proyecto.
+La base de datos `website_pachedev_v20_prod` vive en `postgres-runtime`, fuera de este proyecto.
 
 ---
 
@@ -81,19 +81,19 @@ La base de datos `website_pachedev_v19_prod` vive en `postgres-runtime`, fuera d
 
 ```bash
 # Servicio
-odoo-service --project website-pachedev --env prod --action start|stop|restart|status
+odoo-service --project website-pachedev-v20 --env prod --action start|stop|restart|status
 
 # Logs
-odoo-service --project website-pachedev --env prod --action logs          # log de Odoo
-odoo-service --project website-pachedev --env prod --action logs-docker   # log del contenedor
+odoo-service --project website-pachedev-v20 --env prod --action logs          # log de Odoo
+odoo-service --project website-pachedev-v20 --env prod --action logs-docker   # log del contenedor
 
 # Actualizar módulos
-odoo-service --project website-pachedev --env prod --action update --module <modulo>
-odoo-service --project website-pachedev --env prod --action update-all
+odoo-service --project website-pachedev-v20 --env prod --action update --module <modulo>
+odoo-service --project website-pachedev-v20 --env prod --action update-all
 
 # Backup / restauración
-backup-odoo  --project website-pachedev --env prod
-restore-odoo --project website-pachedev --env prod --dump <archivo.sql> --stop
+backup-odoo  --project website-pachedev-v20 --env prod
+restore-odoo --project website-pachedev-v20 --env prod --dump <archivo.sql> --stop
 ```
 
 `update` y `update-all` corren Odoo con `--stop-after-init`; el script reinicia el
@@ -107,7 +107,7 @@ Se colocan en `addons/`, montado como `/mnt/extra-addons`. Tras agregar o modifi
 un módulo:
 
 ```bash
-odoo-service --project website-pachedev --env prod --action update --module <modulo>
+odoo-service --project website-pachedev-v20 --env prod --action update --module <modulo>
 ```
 
 Dependencias Python extra: agrégalas a `etc/requirements.txt` — `entrypoint.sh` las
@@ -120,8 +120,8 @@ instala en cada arranque del contenedor.
 | Campo | Valor |
 |---|---|
 | Esquema | `http` |
-| Host de reenvío | `website-pachedev-odoo19` |
-| Puerto | `8100` |
+| Host de reenvío | `website-pachedev-v20-odoo20` |
+| Puerto | `8103` |
 | Websockets | activado |
 | Forzar SSL / HTTP/2 | activado |
 
@@ -129,7 +129,7 @@ Ubicación personalizada para el chat:
 
 ```nginx
 location /websocket {
-    proxy_pass http://website-pachedev-odoo19:8200/websocket;
+    proxy_pass http://website-pachedev-v20-odoo20:8203/websocket;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
