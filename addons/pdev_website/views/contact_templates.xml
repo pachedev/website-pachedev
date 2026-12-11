@@ -150,7 +150,7 @@
                         </p>
                         <div class="d-flex justify-content-center gap-2">
                             <a href="/" class="btn btn-outline-primary">Volver al inicio</a>
-                            <a href="/blog" class="btn btn-primary">Visitar el blog</a>
+                            <a href="/blog/blog-1" class="btn btn-primary">Visitar el blog</a>
                         </div>
                     </div>
                 </section>

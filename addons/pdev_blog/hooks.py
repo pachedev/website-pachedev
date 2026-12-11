@@ -71,7 +71,7 @@ BLOG_VALUES = {
         "Ideas, experiencias y conocimiento sobre Odoo, desarrollo de software, "
         "automatización, cloud y buenas prácticas."
     ),
-    "website_meta_title": "Blog | Pachedev",
+    "website_meta_title": "Blog de Odoo, software y automatización | Pachedev",
     "website_meta_description": (
         "Artículos de Gerardo Pacheco sobre Odoo, desarrollo de software, "
         "automatización, cloud y arquitectura."
@@ -86,7 +86,7 @@ BLOG_VALUES_EN = {
         "Ideas, experiences and knowledge about Odoo, software development, "
         "automation, cloud and best practices."
     ),
-    "website_meta_title": "Blog | Pachedev",
+    "website_meta_title": "Odoo, Software & Automation Blog | Pachedev",
     "website_meta_description": (
         "Articles by Gerardo Pacheco about Odoo, software development, "
         "automation, cloud and architecture."
@@ -309,6 +309,10 @@ def translate_welcome_post(env):
     es_map = {t: t for t in es_terms}
     en_map = {es: en for es, en in zip(es_terms, en_terms)}
     post.update_field_translations("content", {"es_MX": es_map, "en_US": en_map})
+    # Odoo conserva algunos nodos inline (por ejemplo, texto seguido de un
+    # icono <i>) fuera del mapa de términos. Escribir la fuente EN completa
+    # en su contexto asegura que esos nodos también queden traducidos.
+    post.with_context(lang="en_US").write({"content": en_html})
     _logger.info("Pachedev blog: traducción EN del artículo cargada.")
 
 
@@ -318,7 +322,12 @@ def translate_welcome_post(env):
 BLOG_VIEW_TERMS = {
     "pdev_blog.pdev_blog_header": {
         "Volver al blog": "Back to blog",
+        "por": "by",
         "min de lectura": "min read",
+    },
+    "pdev_blog.pdev_blog_post_sidebar": {
+        "Compartir": "Share",
+        "Etiquetas": "Tags",
     },
     "pdev_blog.pdev_blog_post_info": {"min de lectura": "min read"},
     "pdev_blog.pdev_blog_toc": {"En esta página": "On this page"},

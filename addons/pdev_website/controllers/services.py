@@ -10,11 +10,18 @@ class PdevServicesController(http.Controller):
 
     @http.route("/services", type="http", auth="public", website=True, sitemap=True)
     def services_index(self, **kwargs):
+        meta_title = (
+            "Odoo, Software & Automation Services"
+            if request.env.lang == "en_US"
+            else "Servicios de Odoo, software y automatización"
+        )
         return request.render(
             "pdev_website.services_index",
             {
                 "services": self._get_published_services(),
-                "additional_title": "Services" if request.env.lang == "en_US" else "Servicios",
+                "additional_title": meta_title,
+                "pdev_meta_title": meta_title,
+                "disable_opengraph": True,
                 "pdev_meta_description": (
                     "Custom Odoo, software development, automation, integrations and cloud services for your business."
                     if request.env.lang == "en_US"

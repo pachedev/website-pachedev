@@ -6,9 +6,19 @@
          que ya administra Website. -->
     <template id="layout_controller_seo" inherit_id="website.layout" name="Pachedev controller SEO">
         <xpath expr="//head/meta[last()]" position="after">
+            <!-- Pantallas funcionales sin contenido editorial propio: se
+                 mantienen accesibles, pero no compiten en el índice con su
+                 página canónica de contenido o con resultados de conversión. -->
+            <t t-if="request.httprequest.path in ('/cookie-policy', '/en/cookie-policy', '/contact/thanks', '/en/contact/thanks')">
+                <meta name="robots" content="noindex, follow"/>
+            </t>
             <t t-if="pdev_meta_description">
                 <meta name="description" t-att-content="pdev_meta_description"/>
                 <meta property="og:description" t-att-content="pdev_meta_description"/>
+            </t>
+            <t t-if="pdev_meta_title">
+                <meta property="og:title" t-att-content="pdev_meta_title"/>
+                <meta name="twitter:title" t-att-content="pdev_meta_title"/>
             </t>
         </xpath>
     </template>

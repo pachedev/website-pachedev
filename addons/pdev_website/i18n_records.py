@@ -221,6 +221,17 @@ PROJECTS = {
     },
 }
 
+# Categorías del filtro público del portafolio. Son registros dinámicos (no
+# términos de una vista), por lo que deben cargarse explícitamente al inglés.
+CATEGORIES = {
+    "pdev_website.category_odoo": {"name": "Odoo"},
+    "pdev_website.category_automation": {"name": "Automation"},
+    "pdev_website.category_web": {"name": "Web Development"},
+    "pdev_website.category_integrations": {"name": "Integrations"},
+    "pdev_website.category_cloud": {"name": "Cloud & DevOps"},
+    "pdev_website.category_chatbots": {"name": "Chatbots"},
+}
+
 TESTIMONIALS = {
     "pdev_website.testimonial_conac": {
         "position": "Technical Secretary",

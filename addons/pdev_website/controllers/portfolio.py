@@ -13,6 +13,11 @@ class PdevPortfolioController(http.Controller):
         sitemap=True,
     )
     def portfolio_index(self, category=None, **kwargs):
+        meta_title = (
+            "Software & Automation Case Studies"
+            if request.env.lang == "en_US"
+            else "Casos de éxito de software y automatización"
+        )
         domain = [("is_published", "=", True)]
         if category:
             domain.append(("category_id", "=", category.id))
@@ -24,7 +29,9 @@ class PdevPortfolioController(http.Controller):
                 "projects": projects,
                 "categories": categories,
                 "current_category": category,
-                "additional_title": "Portfolio" if request.env.lang == "en_US" else "Portafolio",
+                "additional_title": meta_title,
+                "pdev_meta_title": meta_title,
+                "disable_opengraph": True,
                 "pdev_meta_description": (
                     "Case studies in Odoo, software development, automation and technology integrations by Pachedev."
                     if request.env.lang == "en_US"

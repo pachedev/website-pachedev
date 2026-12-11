@@ -66,7 +66,7 @@
                                     <li class="mb-2"><a href="/about">Sobre mí</a></li>
                                     <li class="mb-2"><a href="/services">Servicios</a></li>
                                     <li class="mb-2"><a href="/portfolio">Portafolio</a></li>
-                                    <li class="mb-2"><a href="/blog">Blog</a></li>
+                                    <li class="mb-2"><a href="/blog/blog-1">Blog</a></li>
                                     <li class="mb-2"><a href="/contact">Contacto</a></li>
                                 </ul>
                             </div>
@@ -84,7 +84,7 @@
                             <div class="col-6 col-lg-2">
                                 <h6 class="pdev-footer-title">Recursos</h6>
                                 <ul class="list-unstyled">
-                                    <li class="mb-2"><a href="/blog">Blog</a></li>
+                                    <li class="mb-2"><a href="/blog/blog-1">Blog</a></li>
                                     <li class="mb-2"><a href="/portfolio">Proyectos</a></li>
                                 </ul>
                             </div>

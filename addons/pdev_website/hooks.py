@@ -18,10 +18,21 @@ SITE_MENU = [
     ("Sobre mí", "/about", 20),
     ("Servicios", "/services", 30),
     ("Portafolio", "/portfolio", 35),
-    ("Blog", "/blog", 40),
+    # La ruta corta /blog pierde el prefijo de idioma al redirigir en Odoo 20.
+    # Se enlaza directamente al índice editorial para conservar /en/.
+    ("Blog", "/blog/blog-1", 40),
     # CTA del header (mockup): se estiliza como botón vía .pdev CSS
     ("Hablemos", "/contact", 50),
 ]
+
+SITE_MENU_EN = {
+    "Inicio": "Home",
+    "Sobre mí": "About",
+    "Servicios": "Services",
+    "Portafolio": "Portfolio",
+    "Blog": "Blog",
+    "Hablemos": "Let's talk",
+}
 
 # URLs en inglés de las páginas estáticas (los xmlids/vistas no cambian; solo
 # la url pública). Se aplican en DB por si la página ya existía (noupdate).
@@ -41,6 +52,10 @@ LEGACY_REDIRECTS = {
     "/aviso-de-privacidad": "/privacy-policy",
     "/terminos-y-condiciones": "/terms",
     "/politica-de-cookies": "/cookies",
+    # La barra nativa de cookies de Odoo 20 todavía puede emitir esta ruta de
+    # versiones anteriores; la política pública equivalente vive en /cookies.
+    "/website/cookies": "/cookies",
+    "/en/website/cookies": "/en/cookies",
     # Página nativa de Odoo (barra de cookies) que ya no usamos: unificamos en /cookies
     "/cookie-policy": "/cookies",
 }
@@ -190,14 +205,14 @@ def setup_seo_metadata(env):
     """Completa títulos y descripciones indexables del contenido seed."""
     static_pages = {
         "website.homepage": (
-            "Pachedev | Desarrollo de software, Odoo y automatización",
-            "Pachedev | Software development, Odoo and automation",
+            "Desarrollo de software, Odoo y automatización | Pachedev",
+            "Software Development, Odoo & Automation | Pachedev",
             "Desarrollo de software, Odoo y automatización para transformar procesos en soluciones digitales escalables.",
             "Software development, Odoo and automation to turn processes into scalable digital solutions.",
         ),
         "pdev_website.page_sobre_mi": (
-            "Sobre mí | Pachedev",
-            "About | Pachedev",
+            "Gerardo Pacheco | Odoo, software y automatización",
+            "Gerardo Pacheco | Odoo, Software & Automation",
             "Conoce a Gerardo Pacheco, especialista en Odoo, desarrollo de software, automatización y arquitectura cloud.",
             "Meet Gerardo Pacheco, specialist in Odoo, software development, automation and cloud architecture.",
         ),
@@ -231,6 +246,58 @@ def setup_seo_metadata(env):
             "website_meta_description", {"es_MX": desc_es, "en_US": desc_en}
         )
 
+    # El editor crea una copia por sitio (COW) de la homepage. Es la vista que
+    # realmente responde en v20; actualizar solo website.homepage genérica
+    # deja su descripción de muestra de Odoo en producción.
+    homepage_es, homepage_en, homepage_desc_es, homepage_desc_en = static_pages[
+        "website.homepage"
+    ]
+    View = env["ir.ui.view"].with_context(active_test=False)
+    Page = env["website.page"].with_context(active_test=False)
+
+    # Estas páginas nativas permanecen solo para redirigir URLs antiguas.
+    # No deben competir con los destinos canónicos ni aparecer en sitemap.
+    legacy_pages = Page.search([("url", "in", ("/contactus", "/privacy"))])
+    legacy_pages.filtered("website_indexed").write({"website_indexed": False})
+
+    for view in View.search([("key", "=", "website.homepage")]):
+        view.update_field_translations(
+            "website_meta_title", {"es_MX": homepage_es, "en_US": homepage_en}
+        )
+        view.update_field_translations(
+            "website_meta_description",
+            {"es_MX": homepage_desc_es, "en_US": homepage_desc_en},
+        )
+        for page in Page.search([("view_id", "=", view.id)]):
+            page.update_field_translations(
+                "website_meta_title", {"es_MX": homepage_es, "en_US": homepage_en}
+            )
+            page.update_field_translations(
+                "website_meta_description",
+                {"es_MX": homepage_desc_es, "en_US": homepage_desc_en},
+            )
+
+    # /cookies es la política legal indexable. /cookie-policy es el flujo
+    # funcional de consentimiento de Odoo; se describe como preferencias para
+    # que no compita semánticamente con la política detallada.
+    cookie_pref_es = "Preferencias de cookies | Pachedev"
+    cookie_pref_en = "Cookie Preferences | Pachedev"
+    cookie_pref_desc_es = (
+        "Administra tus preferencias de cookies y consentimientos para el sitio web de Pachedev."
+    )
+    cookie_pref_desc_en = (
+        "Manage your cookie preferences and consent settings for the Pachedev website."
+    )
+    for view in View.search([("key", "=", "website.cookie_policy")]):
+        for page in Page.search([("view_id", "=", view.id)]):
+            page.update_field_translations(
+                "website_meta_title", {"es_MX": cookie_pref_es, "en_US": cookie_pref_en}
+            )
+            page.update_field_translations(
+                "website_meta_description",
+                {"es_MX": cookie_pref_desc_es, "en_US": cookie_pref_desc_en},
+            )
+
     for model in ("pdev.service", "pdev.portfolio.project"):
         for record in env[model].search([]):
             name_es = record.with_context(lang="es_MX").name
@@ -239,7 +306,10 @@ def setup_seo_metadata(env):
             summary_en = record.with_context(lang="en_US").summary if model == "pdev.service" else record.with_context(lang="en_US").subtitle
             record.update_field_translations(
                 "website_meta_title",
-                {"es_MX": f"{name_es} | Pachedev", "en_US": f"{name_en} | Pachedev"},
+                {
+                    "es_MX": f"{name_es} | Pachedev",
+                    "en_US": f"{name_en} | Pachedev",
+                },
             )
             record.update_field_translations(
                 "website_meta_description",
@@ -256,9 +326,9 @@ def load_record_translations(env):
     los registros seed conocidos; el resto se traduce desde el backend.
     Ver traducciones en i18n_records.py.
     """
-    from .i18n_records import FAQS, PROJECTS, SERVICES, TESTIMONIALS
+    from .i18n_records import CATEGORIES, FAQS, PROJECTS, SERVICES, TESTIMONIALS
 
-    for group in (SERVICES, PROJECTS, FAQS, TESTIMONIALS):
+    for group in (SERVICES, PROJECTS, CATEGORIES, FAQS, TESTIMONIALS):
         for xmlid, fields_en in group.items():
             record = env.ref(xmlid, raise_if_not_found=False)
             if not record:
@@ -555,10 +625,14 @@ def setup_website_menu(env):
         # otro modo aparecen dos enlaces Blog en el encabezado.
         matches = top_menu.child_id.filtered(lambda m: m.url == url)
         if matches:
-            matches[:1].write(values)
+            menu = matches[:1]
+            menu.write(values)
             (matches - matches[:1]).unlink()
         else:
-            env["website.menu"].create(
+            menu = env["website.menu"].create(
                 {**values, "parent_id": top_menu.id, "website_id": website.id}
             )
+        menu.update_field_translations(
+            "name", {"es_MX": name, "en_US": SITE_MENU_EN[name]}
+        )
     _logger.info("Pachedev website menu configured.")

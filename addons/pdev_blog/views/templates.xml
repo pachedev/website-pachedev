@@ -37,9 +37,9 @@
                 <!-- Se declara aquí (en vez de depender del toggle COW de
                      Odoo) para conservar la ruta visual del detalle v19. -->
                 <nav class="pdev-blog-breadcrumb mb-3" aria-label="Ruta de navegación">
-                    <a href="/blog">Blog</a><span class="mx-2">/</span><span t-out="blog_post.name"/>
+                    <a href="/blog/blog-1">Blog</a><span class="mx-2">/</span><span t-out="blog_post.name"/>
                 </nav>
-                <a href="/blog" class="pdev-link small d-inline-flex align-items-center mb-3">
+                <a href="/blog/blog-1" class="pdev-link small d-inline-flex align-items-center mb-3">
                     <i class="fa fa-arrow-left me-1"/>Volver al blog
                 </a>
                 <!-- Estructura idéntica al detalle de servicio: gutter por
