@@ -176,9 +176,9 @@ def setup_header_options(env):
 def setup_home_section_visibility(env):
     """Alinea la portada con la copia de producción v19.
 
-    Servicios y proyectos se muestran en Inicio. Los testimonios generales se
-    conservan como datos internos, pero no se publican todavía en la portada;
-    los testimonios ligados a proyectos no se alteran.
+    La referencia v19 muestra seis servicios y cuatro proyectos en Inicio. Los
+    testimonios generales se conservan como datos internos, pero no se publican
+    todavía en la portada; los testimonios ligados a proyectos no se alteran.
     """
     View = env["ir.ui.view"].with_context(active_test=False)
     for key in ("pdev_website.home_services", "pdev_website.home_projects"):
@@ -186,12 +186,23 @@ def setup_home_section_visibility(env):
             {"active": True}
         )
 
+    # Se evita habilitar automáticamente contenido futuro: esta es la lista
+    # editorial que estaba publicada en la portada v19.
+    for xmlid in (
+        "pdev_website.service_consulting",
+        "pdev_website.project_odoo_erp",
+        "pdev_website.project_corporate",
+    ):
+        record = env.ref(xmlid, raise_if_not_found=False)
+        if record and not record.show_on_home:
+            record.write({"show_on_home": True})
+
     home_testimonials = env["pdev.testimonial"].with_context(
         active_test=False
     ).search([("usage", "=", "general")])
     home_testimonials.filtered("active").write({"active": False})
     _logger.info(
-        "Pachedev: Inicio con servicios/proyectos activos y %s testimonios generales inactivos.",
+        "Pachedev: tarjetas de Inicio alineadas a v19 y %s testimonios generales inactivos.",
         len(home_testimonials),
     )
 

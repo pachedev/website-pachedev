@@ -170,6 +170,7 @@ Diseño de bots resilientes ante cambios en sistemas de origen.</field>
         <field name="name">Implementación Odoo ERP</field>
         <field name="subtitle">Implementación y personalización de Odoo para gestión de ventas, inventario, compras y contabilidad.</field>
         <field name="sequence">50</field>
+        <field name="show_on_home" eval="True"/>
         <field name="category_id" ref="category_odoo"/>
         <field name="is_published" eval="True"/>
         <field name="industry">Comercio</field>
@@ -191,6 +192,7 @@ Migraciones de datos limpias ahorran meses de correcciones.</field>
         <field name="name">Plataforma Corporativa</field>
         <field name="subtitle">Desarrollo de sitio web corporativo responsive con enfoque en performance y SEO.</field>
         <field name="sequence">60</field>
+        <field name="show_on_home" eval="True"/>
         <field name="category_id" ref="category_web"/>
         <field name="is_published" eval="True"/>
         <field name="industry">Servicios</field>

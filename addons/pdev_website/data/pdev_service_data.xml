@@ -340,6 +340,7 @@ Lean</field>
         <field name="name">Consultoría IT</field>
         <field name="subtitle">Decisiones tecnológicas con dirección</field>
         <field name="sequence">60</field>
+        <field name="show_on_home" eval="True"/>
         <field name="icon">fa-lightbulb-o</field>
         <field name="is_published" eval="True"/>
         <field name="summary">Acompañamiento estratégico para tomar mejores decisiones tecnológicas.</field>
