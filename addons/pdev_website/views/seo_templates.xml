@@ -5,11 +5,23 @@
          descripción indexable sin duplicar las etiquetas de páginas/modelos
          que ya administra Website. -->
     <template id="layout_controller_seo" inherit_id="website.layout" name="Pachedev controller SEO">
+        <!-- La comparación nativa exige que el proxy entregue al proceso la
+             misma URL pública. Cloudflare/NPM terminan TLS antes de Odoo, por
+             lo que esa comparación resulta falsa aunque el canonical sea
+             correcto. Generamos equivalentes absolutos desde website.domain. -->
+        <xpath expr="//t[contains(@t-if, 'request.is_frontend_multilang') and contains(@t-if, 'website._is_canonical_url')]" position="replace">
+            <t t-if="len(frontend_languages) &gt; 1">
+                <t t-foreach="frontend_languages.values()" t-as="lg">
+                    <link rel="alternate" t-att-hreflang="lg.hreflang" t-att-href="url_localized(lang_code=lg.code, prefetch_langs=True, canonical_domain=website.get_base_url())"/>
+                </t>
+                <link rel="alternate" hreflang="x-default" t-att-href="url_localized(lang_code=website.default_lang_id.code, canonical_domain=website.get_base_url())"/>
+            </t>
+        </xpath>
         <xpath expr="//head/meta[last()]" position="after">
             <!-- Pantallas funcionales sin contenido editorial propio: se
                  mantienen accesibles, pero no compiten en el índice con su
                  página canónica de contenido o con resultados de conversión. -->
-            <t t-if="request.httprequest.path in ('/cookie-policy', '/en/cookie-policy', '/contact/thanks', '/en/contact/thanks')">
+            <t t-if="request.httprequest.path in ('/cookie-policy', '/en/cookie-policy', '/contact/thanks', '/en/contact/thanks') or request.httprequest.path.startswith('/portfolio/category/') or request.httprequest.path.startswith('/en/portfolio/category/')">
                 <meta name="robots" content="noindex, follow"/>
             </t>
             <t t-if="pdev_meta_description">
@@ -20,6 +32,25 @@
                 <meta property="og:title" t-att-content="pdev_meta_title"/>
                 <meta name="twitter:title" t-att-content="pdev_meta_title"/>
             </t>
+            <!-- Índices gestionados por controladores no tienen un
+                 website.seo.metadata propio; se usa una imagen de marca
+                 consistente, con URL absoluta, para compartirlos. -->
+            <t t-if="pdev_meta_title">
+                <meta property="og:type" content="website"/>
+                <meta property="og:image" t-att-content="website.get_base_url().rstrip('/') + '/pdev_website/static/src/img/home_hero.webp'"/>
+                <meta property="og:image:alt" t-att-content="pdev_meta_title"/>
+                <meta name="twitter:card" content="summary_large_image"/>
+                <meta name="twitter:image" t-att-content="website.get_base_url().rstrip('/') + '/pdev_website/static/src/img/home_hero.webp'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- NPM termina TLS antes de reenviar la petición al contenedor. El XML
+         estándar usaría el origen HTTP de ese salto; el sitemap debe publicar
+         exactamente el dominio HTTPS configurado para el sitio. -->
+    <template id="sitemap_https_urls" inherit_id="website.sitemap_locs" name="Pachedev sitemap HTTPS URLs">
+        <xpath expr="//loc" position="replace">
+            <loc><t t-out="website.get_base_url().rstrip('/')"/><t t-out="page['loc']"/></loc>
         </xpath>
     </template>
 </odoo>

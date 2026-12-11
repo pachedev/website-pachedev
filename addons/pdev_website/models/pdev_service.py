@@ -11,7 +11,11 @@ class PdevService(models.Model):
 
     _name = "pdev.service"
     _description = "Pachedev Service"
-    _inherit = ["website.seo.metadata", "website.published.mixin"]
+    _inherit = [
+        "website.seo.metadata",
+        "website.published.mixin",
+        "website.structured_data.mixin",
+    ]
     _order = "sequence, id"
 
     name = fields.Char(string="Service", required=True, translate=True)
@@ -83,6 +87,36 @@ class PdevService(models.Model):
             if service.id:
                 slug = self.env["ir.http"]._slug(service.with_context(lang=default_lang))
                 service.website_url = f"/services/{slug}"
+
+    def _prepare_jsonld_vals(self):
+        """Describe la landing como un servicio real, no solo como una URL."""
+        self.ensure_one()
+        base_url = self.env.website.get_base_url().rstrip("/")
+        schema = {
+            "@type": "Service",
+            "@id": self._get_localized_absolute_url(),
+            "name": self.name,
+            "serviceType": self.name,
+            "url": self._get_localized_absolute_url(),
+            "provider": {"@id": f"{base_url}/#organization"},
+        }
+        if self.description or self.summary:
+            schema["description"] = self.description or self.summary
+        if self.image:
+            schema["image"] = f"{base_url}/web/image/pdev.service/{self.id}/image"
+        return schema
+
+    def _get_jsonld_dict(self, is_detail_page=False):
+        return super()._get_jsonld_dict(is_detail_page=is_detail_page) + [
+            self._prepare_jsonld_vals()
+        ]
+
+    def _get_breadcrumb_items(self, is_detail_page=False):
+        items = super()._get_breadcrumb_items(is_detail_page=is_detail_page)
+        items.append((self.env._("Services"), "/services"))
+        if is_detail_page:
+            items.append((self.name, self.website_url))
+        return items
 
     @api.model
     def _split_lines(self, value):

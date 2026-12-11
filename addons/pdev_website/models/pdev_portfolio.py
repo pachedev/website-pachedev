@@ -19,7 +19,11 @@ class PdevPortfolioProject(models.Model):
 
     _name = "pdev.portfolio.project"
     _description = "Portfolio Project"
-    _inherit = ["website.seo.metadata", "website.published.mixin"]
+    _inherit = [
+        "website.seo.metadata",
+        "website.published.mixin",
+        "website.structured_data.mixin",
+    ]
     _order = "sequence, id"
 
     name = fields.Char(string="Project", required=True, translate=True)
@@ -71,6 +75,39 @@ class PdevPortfolioProject(models.Model):
             if project.id:
                 slug = self.env["ir.http"]._slug(project.with_context(lang=default_lang))
                 project.website_url = f"/portfolio/{slug}"
+
+    def _prepare_jsonld_vals(self):
+        """Expone cada proyecto como caso de estudio semántico y verificable."""
+        self.ensure_one()
+        base_url = self.env.website.get_base_url().rstrip("/")
+        schema = {
+            "@type": "CreativeWork",
+            "@id": self._get_localized_absolute_url(),
+            "name": self.name,
+            "url": self._get_localized_absolute_url(),
+            "publisher": {"@id": f"{base_url}/#organization"},
+        }
+        if self.subtitle:
+            schema["description"] = self.subtitle
+        if self.cover_image:
+            schema["image"] = (
+                f"{base_url}/web/image/pdev.portfolio.project/{self.id}/cover_image"
+            )
+        if self.client:
+            schema["about"] = {"@type": "Organization", "name": self.client}
+        return schema
+
+    def _get_jsonld_dict(self, is_detail_page=False):
+        return super()._get_jsonld_dict(is_detail_page=is_detail_page) + [
+            self._prepare_jsonld_vals()
+        ]
+
+    def _get_breadcrumb_items(self, is_detail_page=False):
+        items = super()._get_breadcrumb_items(is_detail_page=is_detail_page)
+        items.append((self.env._("Portfolio"), "/portfolio"))
+        if is_detail_page:
+            items.append((self.name, self.website_url))
+        return items
 
     @api.model
     def _split_lines(self, value):

@@ -7,6 +7,17 @@ from odoo.http import request
 
 
 class PdevWebsiteBlog(WebsiteBlog):
+    @http.route(
+        ['/blog/<model("blog.blog"):blog>/feed'],
+        type='http',
+        auth="public",
+        website=True,
+        sitemap=False,
+    )
+    def blog_feed(self, blog, limit='15', **kwargs):
+        """El feed sirve a suscriptores; no es una página HTML indexable."""
+        return super().blog_feed(blog=blog, limit=limit, **kwargs)
+
     @http.route()
     def blog(self, blog=None, tag=None, page=1, search=None, **opt):
         """Conserva el idioma al resolver el índice con un único blog.

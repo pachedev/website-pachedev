@@ -224,6 +224,7 @@ def apply_pachedev_theme_values(env):
     load_content_translations(env)
     load_record_translations(env)
     setup_seo_metadata(env)
+    clear_sitemap_cache(env)
 
 
 def setup_site_identity(env):
@@ -252,8 +253,8 @@ def setup_seo_metadata(env):
             "Meet Gerardo Pacheco, specialist in Odoo, software development, automation and cloud architecture.",
         ),
         "pdev_website.page_aviso_privacidad": (
-            "Aviso de privacidad | Pachedev",
-            "Privacy Policy | Pachedev",
+            "Aviso de privacidad y datos personales | Pachedev",
+            "Privacy Policy & Personal Data Notice | Pachedev",
             "Aviso de privacidad de Pachedev sobre el tratamiento de los datos enviados mediante este sitio web.",
             "Pachedev privacy policy for personal data submitted through this website.",
         ),
@@ -270,8 +271,8 @@ def setup_seo_metadata(env):
             ),
         ),
         "pdev_website.page_cookies": (
-            "Política de cookies | Pachedev",
-            "Cookie Policy | Pachedev",
+            "Política y preferencias de cookies | Pachedev",
+            "Cookie Preferences & Policy | Pachedev",
             "Información sobre las cookies esenciales y analíticas utilizadas por el sitio web de Pachedev.",
             "Information about the essential and analytics cookies used by the Pachedev website.",
         ),
@@ -355,21 +356,62 @@ def setup_seo_metadata(env):
                 description_en = record.with_context(lang="en_US").subtitle
                 fallback_es = name_es
                 fallback_en = name_en
+            if model == "pdev.service":
+                title_es = f"{name_es}: soluciones para empresas | Pachedev"
+                title_en = f"{name_en} Services for Business | Pachedev"
+                image_field = "image"
+            else:
+                title_es = f"{name_es}: caso de éxito tecnológico | Pachedev"
+                title_en = f"{name_en} Technology Case Study | Pachedev"
+                image_field = "cover_image"
             record.update_field_translations(
                 "website_meta_title",
-                {
-                    "es_MX": f"{name_es} | Pachedev",
-                    "en_US": f"{name_en} | Pachedev",
-                },
+                {"es_MX": title_es, "en_US": title_en},
             )
             record.update_field_translations(
                 "website_meta_description",
                 {
-                    "es_MX": description_es or fallback_es or name_es,
-                    "en_US": description_en or fallback_en or name_en,
+                    "es_MX": _seo_description(description_es, fallback_es or name_es),
+                    "en_US": _seo_description(description_en, fallback_en or name_en),
                 },
             )
+            # La imagen principal del registro también debe ser la que se
+            # comparte en redes. Si aún no hay una portada editorial, se usa
+            # el hero de marca antes que el logo cuadrado por defecto de Odoo.
+            record.website_meta_og_img = (
+                f"/web/image/{model}/{record.id}/{image_field}"
+                if record[image_field]
+                else "/pdev_website/static/src/img/home_hero.webp"
+            )
     _logger.info("Pachedev: metadatos SEO del contenido inicial configurados.")
+
+
+def _seo_description(value, fallback):
+    """Normaliza el extracto para resultados de búsqueda sin cortar palabras."""
+    description = re.sub(r"\s+", " ", value or fallback or "").strip()
+    if len(description) <= 155:
+        return description
+    shortened = description[:152].rsplit(" ", 1)[0].rstrip()
+    return f"{shortened}…"
+
+
+def clear_sitemap_cache(env):
+    """Invalida solo los sitemap generados de los sitios de esta base.
+
+    Odoo conserva el XML durante doce horas. Al cambiar reglas de indexación o
+    el dominio canónico, preservar el adjunto anterior dejaría URLs HTTP y
+    filtros no indexables expuestos a los crawlers hasta que venza ese plazo.
+    """
+    Attachment = env["ir.attachment"].sudo()
+    for website in env["website"].search([]):
+        attachments = Attachment.search(
+            [
+                ("type", "=", "binary"),
+                ("url", "=like", f"/sitemap-{website.id}-%"),
+            ]
+        )
+        attachments.unlink()
+    _logger.info("Pachedev: caché de sitemap invalidada.")
 
 
 def load_record_translations(env):

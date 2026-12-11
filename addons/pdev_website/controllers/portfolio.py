@@ -5,14 +5,7 @@ from odoo.http import request
 
 class PdevPortfolioController(http.Controller):
 
-    @http.route(
-        ["/portfolio", '/portfolio/category/<model("pdev.portfolio.category"):category>'],
-        type="http",
-        auth="public",
-        website=True,
-        sitemap=True,
-    )
-    def portfolio_index(self, category=None, **kwargs):
+    def _render_portfolio_index(self, category=None):
         meta_title = (
             "Software & Automation Case Studies"
             if request.env.lang == "en_US"
@@ -40,6 +33,21 @@ class PdevPortfolioController(http.Controller):
             },
         )
 
+    @http.route("/portfolio", type="http", auth="public", website=True, sitemap=True)
+    def portfolio_index(self, **kwargs):
+        return self._render_portfolio_index()
+
+    @http.route(
+        '/portfolio/category/<model("pdev.portfolio.category"):category>',
+        type="http",
+        auth="public",
+        website=True,
+        sitemap=False,
+    )
+    def portfolio_category(self, category, **kwargs):
+        """Los filtros ayudan a navegar, pero no son landing pages únicas."""
+        return self._render_portfolio_index(category=category)
+
     @http.route(
         '/portfolio/<model("pdev.portfolio.project"):project>',
         type="http",
@@ -58,5 +66,6 @@ class PdevPortfolioController(http.Controller):
                 "project": project,
                 "related_projects": project._get_related_projects(),
                 "main_object": project,
+                "structured_data": project._render_jsonld(is_detail_page=True),
             },
         )

@@ -45,5 +45,10 @@ class PdevServicesController(http.Controller):
         others = self._get_published_services() - service
         return request.render(
             "pdev_website.service_detail",
-            {"service": service, "other_services": others, "main_object": service},
+            {
+                "service": service,
+                "other_services": others,
+                "main_object": service,
+                "structured_data": service._render_jsonld(is_detail_page=True),
+            },
         )
