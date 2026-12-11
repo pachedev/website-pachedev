@@ -173,6 +173,29 @@ def setup_header_options(env):
     _logger.info("Pachedev: opciones del encabezado nativo ajustadas.")
 
 
+def setup_home_section_visibility(env):
+    """Alinea la portada con la copia de producción v19.
+
+    Servicios y proyectos se muestran en Inicio. Los testimonios generales se
+    conservan como datos internos, pero no se publican todavía en la portada;
+    los testimonios ligados a proyectos no se alteran.
+    """
+    View = env["ir.ui.view"].with_context(active_test=False)
+    for key in ("pdev_website.home_services", "pdev_website.home_projects"):
+        View.search([("key", "=", key)]).filtered(lambda view: not view.active).write(
+            {"active": True}
+        )
+
+    home_testimonials = env["pdev.testimonial"].with_context(
+        active_test=False
+    ).search([("usage", "=", "general")])
+    home_testimonials.filtered("active").write({"active": False})
+    _logger.info(
+        "Pachedev: Inicio con servicios/proyectos activos y %s testimonios generales inactivos.",
+        len(home_testimonials),
+    )
+
+
 def apply_pachedev_theme_values(env):
     """Post init hook: valores de estilo, idiomas, páginas, menú y traducciones."""
     setup_site_identity(env)
@@ -185,6 +208,7 @@ def apply_pachedev_theme_values(env):
     configure_cookie_footer_links(env)
     customize_cookie_policy_hero(env)
     load_homepage_content(env)
+    setup_home_section_visibility(env)
     setup_website_menu(env)
     load_content_translations(env)
     load_record_translations(env)

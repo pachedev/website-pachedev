@@ -41,6 +41,8 @@
         <field name="name">Fernando López Hernández</field>
         <field name="position">Secretario Técnico del CONAC</field>
         <field name="usage">general</field>
+        <!-- La copia v19 no publica todavía el carrusel de testimonios. -->
+        <field name="active" eval="False"/>
         <field name="sequence">10</field>
         <field name="text">Pachedev nos ayudó a implementar Odoo de forma exitosa. Su profesionalismo, comunicación y conocimiento técnico fueron clave para el éxito del proyecto.</field>
     </record>
@@ -48,6 +50,8 @@
         <field name="name">Director de Operaciones</field>
         <field name="company">Empresa del sector público</field>
         <field name="usage">general</field>
+        <!-- La copia v19 no publica todavía el carrusel de testimonios. -->
+        <field name="active" eval="False"/>
         <field name="sequence">20</field>
         <field name="text">La automatización de procesos que desarrolló nos permitió ahorrar cientos de horas de trabajo al mes y mejorar la calidad de nuestros reportes.</field>
     </record>
