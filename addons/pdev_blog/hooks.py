@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 import os
+import re
 
 _logger = logging.getLogger(__name__)
 
@@ -318,28 +319,44 @@ def translate_welcome_post(env):
     en_map = {es: en for es, en in zip(es_terms, en_terms)}
     post.update_field_translations("content", {"es_MX": es_map, "en_US": en_map})
 
-    # `xml_translate` normaliza <i/> distinto de la vista almacenada por
-    # Odoo (<i></i>). Se corrige el único texto inline del CTA usando el
-    # término exacto que reconoce el campo HTML, sin sobrescribir el snippet.
+    # Odoo serializa las etiquetas vacías del HTML guardado como <i></i>,
+    # mientras que xml_translate recibe <i/> desde el archivo. Se vuelven a
+    # asociar los términos por una forma normalizada y se preserva el markup
+    # almacenado: así se traducen CTA, puntos clave y cualquier bloque que
+    # combine un icono con texto sin sustituir el snippet completo.
+    def normalize_void_markup(term):
+        return re.sub(
+            r"<([a-zA-Z][\w:-]*)([^>]*)></\1>", r"<\1\2/>", term
+        )
+
+    def text_without_markup(term):
+        return re.sub(r"<[^>]+>", "", term)
+
+    translated_terms = {
+        normalize_void_markup(es_term): en_term
+        for es_term, en_term in zip(es_terms, en_terms)
+    }
     stored_terms, _context = post.get_field_translations(
         "content", langs=["es_MX", "en_US"]
     )
-    cta_source = next(
-        (
-            term["source"]
-            for term in stored_terms
-            if "Hablemos" in term.get("source", "")
-            and "fa-arrow-right" in term.get("source", "")
-        ),
-        None,
-    )
-    if cta_source:
+    stored_es_map, stored_en_map = {}, {}
+    for term in stored_terms:
+        source = term.get("source", "")
+        target_template = translated_terms.get(normalize_void_markup(source))
+        if not target_template:
+            continue
+        source_text = text_without_markup(source)
+        target_text = text_without_markup(target_template)
+        if not source_text or source_text not in source:
+            continue
+        target = source.replace(source_text, target_text)
+        if target != source:
+            stored_es_map[source] = source
+            stored_en_map[source] = target
+    if stored_en_map:
         post.update_field_translations(
             "content",
-            {
-                "es_MX": {cta_source: cta_source},
-                "en_US": {cta_source: cta_source.replace("Hablemos", "Let's talk")},
-            },
+            {"es_MX": stored_es_map, "en_US": stored_en_map},
             source_lang="en_US",
         )
     _logger.info("Pachedev blog: traducción EN del artículo cargada.")

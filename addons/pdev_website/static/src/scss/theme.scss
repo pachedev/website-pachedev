@@ -185,32 +185,6 @@ header.o_header_affixed {
     }
 }
 
-// ── CTA "Hablemos" del header (mockup: botón oscuro con flecha) ───────────
-header .navbar #top_menu .nav-link[href="/contact"] {
-    background-color: var(--pdev-primary);
-    color: #FFFFFF !important;
-    border-radius: .625rem;
-    padding: .5rem 1.25rem !important;
-    margin-left: .75rem;
-    font-weight: 600;
-    transition: all var(--pdev-transition);
-
-    &::after {
-        content: "\2192"; // →
-        margin-left: .5rem;
-        display: inline-block;
-        transition: transform var(--pdev-transition);
-    }
-
-    &:hover {
-        background-color: var(--pdev-secondary);
-
-        &::after {
-            transform: translateX(3px);
-        }
-    }
-}
-
 // ── Etiqueta de sección (pill con punto, ej. "● SERVICIOS") ────────────────
 .pdev-badge {
     display: inline-flex;
