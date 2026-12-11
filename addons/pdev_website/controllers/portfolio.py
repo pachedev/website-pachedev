@@ -11,7 +11,9 @@ class PdevPortfolioController(http.Controller):
             domain.append(("category_id", "=", category.id))
         projects = request.env["pdev.portfolio.project"].search(domain)
         categories = request.env["pdev.portfolio.category"].search([])
-        seo_view = request.env.ref("pdev_website.portfolio_index")
+        # The SEO object is an ``ir.ui.view`` and must be readable while this
+        # public route is rendered for an anonymous Website visitor.
+        seo_view = request.env.ref("pdev_website.portfolio_index").sudo()
         return request.render(
             "pdev_website.portfolio_index",
             {

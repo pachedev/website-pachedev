@@ -10,7 +10,10 @@ class PdevServicesController(http.Controller):
 
     @http.route("/services", type="http", auth="public", website=True, sitemap=True)
     def services_index(self, **kwargs):
-        seo_view = request.env.ref("pdev_website.services_index")
+        # ``ir.ui.view`` is not readable by the public Website user.  This
+        # object only supplies the native Website SEO metadata; sudo keeps the
+        # public controller renderable while the template itself stays public.
+        seo_view = request.env.ref("pdev_website.services_index").sudo()
         return request.render(
             "pdev_website.services_index",
             {

@@ -32,7 +32,9 @@ class PdevContactController(http.Controller):
             "cf.turnstile_site_key"
         )
         services = request.env["pdev.service"].search([("is_published", "=", True)])
-        seo_view = request.env.ref("pdev_website.contact_page")
+        # Website's public user cannot read ``ir.ui.view`` directly.  The
+        # record is passed exclusively as the native SEO metadata object.
+        seo_view = request.env.ref("pdev_website.contact_page").sudo()
         return request.render(
             "pdev_website.contact_page",
             {
