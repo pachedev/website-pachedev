@@ -32,22 +32,14 @@ class PdevContactController(http.Controller):
             "cf.turnstile_site_key"
         )
         services = request.env["pdev.service"].search([("is_published", "=", True)])
-        meta_title = self._localized_title(
-            "Contacto | Proyecto de software u Odoo",
-            "Contact | Odoo & Software Project",
-        )
+        seo_view = request.env.ref("pdev_website.contact_page")
         return request.render(
             "pdev_website.contact_page",
             {
                 "turnstile_site_key": site_key,
                 "services": services,
-                "additional_title": meta_title,
-                "pdev_meta_title": meta_title,
-                "disable_opengraph": True,
-                "pdev_meta_description": self._localized_title(
-                    "Cuéntame sobre tu proyecto y conversemos sobre la solución tecnológica que necesita tu negocio.",
-                    "Tell me about your project and let’s discuss the technology solution your business needs.",
-                ),
+                "main_object": seo_view,
+                "seo_object": seo_view,
                 **(values or {}),
             },
         )

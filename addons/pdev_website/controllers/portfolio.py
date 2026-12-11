@@ -6,30 +6,20 @@ from odoo.http import request
 class PdevPortfolioController(http.Controller):
 
     def _render_portfolio_index(self, category=None):
-        meta_title = (
-            "Software & Automation Case Studies"
-            if request.env.lang == "en_US"
-            else "Casos de éxito de software y automatización"
-        )
         domain = [("is_published", "=", True)]
         if category:
             domain.append(("category_id", "=", category.id))
         projects = request.env["pdev.portfolio.project"].search(domain)
         categories = request.env["pdev.portfolio.category"].search([])
+        seo_view = request.env.ref("pdev_website.portfolio_index")
         return request.render(
             "pdev_website.portfolio_index",
             {
                 "projects": projects,
                 "categories": categories,
                 "current_category": category,
-                "additional_title": meta_title,
-                "pdev_meta_title": meta_title,
-                "disable_opengraph": True,
-                "pdev_meta_description": (
-                    "Case studies in Odoo, software development, automation and technology integrations by Pachedev."
-                    if request.env.lang == "en_US"
-                    else "Casos de éxito de Odoo, desarrollo de software, automatización e integraciones tecnológicas de Pachedev."
-                ),
+                "main_object": seo_view,
+                "seo_object": seo_view,
             },
         )
 

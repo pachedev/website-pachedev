@@ -224,6 +224,7 @@ def apply_pachedev_theme_values(env):
     load_content_translations(env)
     load_record_translations(env)
     setup_seo_metadata(env)
+    setup_controller_seo_metadata(env)
     disable_obsolete_seo_overrides(env)
     clear_sitemap_cache(env)
 
@@ -246,18 +247,24 @@ def setup_seo_metadata(env):
             "Software Development, Odoo & Automation | Pachedev",
             "Desarrollo de software, Odoo y automatización para transformar procesos en soluciones digitales escalables.",
             "Software development, Odoo and automation to turn processes into scalable digital solutions.",
+            "desarrollo de software, Odoo, automatización, integraciones, cloud",
+            "software development, Odoo, automation, integrations, cloud",
         ),
         "pdev_website.page_sobre_mi": (
             "Gerardo Pacheco | Odoo, software y automatización",
             "Gerardo Pacheco | Odoo, Software & Automation",
             "Conoce a Gerardo Pacheco, especialista en Odoo, desarrollo de software, automatización y arquitectura cloud.",
             "Meet Gerardo Pacheco, specialist in Odoo, software development, automation and cloud architecture.",
+            "Gerardo Pacheco, Odoo, desarrollo de software, automatización, cloud",
+            "Gerardo Pacheco, Odoo, software development, automation, cloud",
         ),
         "pdev_website.page_aviso_privacidad": (
             "Aviso de privacidad y datos personales | Pachedev",
             "Privacy Policy & Personal Data Notice | Pachedev",
             "Aviso de privacidad de Pachedev sobre el tratamiento de los datos enviados mediante este sitio web.",
             "Pachedev privacy policy for personal data submitted through this website.",
+            "aviso de privacidad, datos personales, Pachedev",
+            "privacy policy, personal data, Pachedev",
         ),
         "pdev_website.page_terminos": (
             "Términos y condiciones | Pachedev",
@@ -270,15 +277,19 @@ def setup_seo_metadata(env):
                 "Terms and conditions governing use of the Pachedev website, its "
                 "professional content and intellectual property."
             ),
+            "términos y condiciones, propiedad intelectual, Pachedev",
+            "terms and conditions, intellectual property, Pachedev",
         ),
         "pdev_website.page_cookies": (
             "Política y preferencias de cookies | Pachedev",
             "Cookie Preferences & Policy | Pachedev",
             "Información sobre las cookies esenciales y analíticas utilizadas por el sitio web de Pachedev.",
             "Information about the essential and analytics cookies used by the Pachedev website.",
+            "política de cookies, preferencias de cookies, Pachedev",
+            "cookie policy, cookie preferences, Pachedev",
         ),
     }
-    for xmlid, (title_es, title_en, desc_es, desc_en) in static_pages.items():
+    for xmlid, (title_es, title_en, desc_es, desc_en, keywords_es, keywords_en) in static_pages.items():
         record = env.ref(xmlid, raise_if_not_found=False)
         if not record:
             continue
@@ -288,19 +299,27 @@ def setup_seo_metadata(env):
         record.update_field_translations(
             "website_meta_description", {"es_MX": desc_es, "en_US": desc_en}
         )
+        record.update_field_translations(
+            "website_meta_keywords", {"es_MX": keywords_es, "en_US": keywords_en}
+        )
 
     # El editor crea una copia por sitio (COW) de la homepage. Es la vista que
     # realmente responde en v20; actualizar solo website.homepage genérica
     # deja su descripción de muestra de Odoo en producción.
-    homepage_es, homepage_en, homepage_desc_es, homepage_desc_en = static_pages[
-        "website.homepage"
-    ]
+    (
+        homepage_es,
+        homepage_en,
+        homepage_desc_es,
+        homepage_desc_en,
+        homepage_keywords_es,
+        homepage_keywords_en,
+    ) = static_pages["website.homepage"]
     View = env["ir.ui.view"].with_context(active_test=False)
     Page = env["website.page"].with_context(active_test=False)
 
     # Estas páginas nativas permanecen solo para redirigir URLs antiguas.
     # No deben competir con los destinos canónicos ni aparecer en sitemap.
-    legacy_pages = Page.search([("url", "in", ("/contactus", "/privacy"))])
+    legacy_pages = Page.search([("url", "in", ("/contactus", "/contactus-thank-you", "/privacy"))])
     legacy_pages.filtered("website_indexed").write({"website_indexed": False})
 
     for view in View.search([("key", "=", "website.homepage")]):
@@ -311,6 +330,10 @@ def setup_seo_metadata(env):
             "website_meta_description",
             {"es_MX": homepage_desc_es, "en_US": homepage_desc_en},
         )
+        view.update_field_translations(
+            "website_meta_keywords",
+            {"es_MX": homepage_keywords_es, "en_US": homepage_keywords_en},
+        )
         for page in Page.search([("view_id", "=", view.id)]):
             page.update_field_translations(
                 "website_meta_title", {"es_MX": homepage_es, "en_US": homepage_en}
@@ -318,6 +341,10 @@ def setup_seo_metadata(env):
             page.update_field_translations(
                 "website_meta_description",
                 {"es_MX": homepage_desc_es, "en_US": homepage_desc_en},
+            )
+            page.update_field_translations(
+                "website_meta_keywords",
+                {"es_MX": homepage_keywords_es, "en_US": homepage_keywords_en},
             )
 
     # /cookies es la política legal indexable. /cookie-policy es el flujo
@@ -340,6 +367,51 @@ def setup_seo_metadata(env):
                 "website_meta_description",
                 {"es_MX": cookie_pref_desc_es, "en_US": cookie_pref_desc_en},
             )
+            page.update_field_translations(
+                "website_meta_keywords",
+                {
+                    "es_MX": "preferencias de cookies, consentimiento, Pachedev",
+                    "en_US": "cookie preferences, consent, Pachedev",
+                },
+            )
+
+    legacy_metadata = {
+        "/contactus": (
+            "Contacto | Pachedev",
+            "Contact | Pachedev",
+            "Ruta anterior de contacto de Pachedev. Consulta la página de contacto actual.",
+            "Former Pachedev contact route. Visit the current contact page.",
+            "contacto, proyecto de software, Pachedev",
+            "contact, software project, Pachedev",
+        ),
+        "/contactus-thank-you": (
+            "Gracias por tu mensaje | Pachedev",
+            "Thank you for your message | Pachedev",
+            "Confirmación de contacto de Pachedev.",
+            "Pachedev contact confirmation.",
+            "contacto, confirmación, Pachedev",
+            "contact, confirmation, Pachedev",
+        ),
+        "/privacy": (
+            "Aviso de privacidad | Pachedev",
+            "Privacy Policy | Pachedev",
+            "Ruta anterior del aviso de privacidad de Pachedev.",
+            "Former Pachedev privacy policy route.",
+            "aviso de privacidad, datos personales, Pachedev",
+            "privacy policy, personal data, Pachedev",
+        ),
+    }
+    for page in legacy_pages:
+        metadata = legacy_metadata[page.url]
+        page.update_field_translations(
+            "website_meta_title", {"es_MX": metadata[0], "en_US": metadata[1]}
+        )
+        page.update_field_translations(
+            "website_meta_description", {"es_MX": metadata[2], "en_US": metadata[3]}
+        )
+        page.update_field_translations(
+            "website_meta_keywords", {"es_MX": metadata[4], "en_US": metadata[5]}
+        )
 
     for model in ("pdev.service", "pdev.portfolio.project"):
         for record in env[model].search([]):
@@ -376,6 +448,22 @@ def setup_seo_metadata(env):
                     "en_US": _seo_description(description_en, fallback_en or name_en),
                 },
             )
+            record.update_field_translations(
+                "website_meta_keywords",
+                {
+                    "es_MX": (
+                        "Odoo, desarrollo de software, automatización, "
+                        "integraciones, cloud"
+                        if model == "pdev.service"
+                        else "caso de éxito, Odoo, desarrollo de software, automatización"
+                    ),
+                    "en_US": (
+                        "Odoo, software development, automation, integrations, cloud"
+                        if model == "pdev.service"
+                        else "case study, Odoo, software development, automation"
+                    ),
+                },
+            )
             # La imagen principal del registro también debe ser la que se
             # comparte en redes. Si aún no hay una portada editorial, se usa
             # el hero de marca antes que el logo cuadrado por defecto de Odoo.
@@ -385,6 +473,56 @@ def setup_seo_metadata(env):
                 else "/pdev_website/static/src/img/home_hero.webp"
             )
     _logger.info("Pachedev: metadatos SEO del contenido inicial configurados.")
+
+
+def setup_controller_seo_metadata(env):
+    """Materializa SEO editable para rutas que provienen de controladores.
+
+    Website no crea un ``website.page`` para /services, /portfolio ni
+    /contact. Sus vistas QWeb son el objeto SEO nativo que debe recibir el
+    editor para que «Optimizar SEO» pueda leer y modificar los metadatos.
+    """
+    controller_pages = {
+        "pdev_website.services_index": (
+            "Servicios de Odoo, software y automatización | Pachedev",
+            "Odoo, Software & Automation Services | Pachedev",
+            "Servicios de Odoo, desarrollo de software, automatización, integraciones y cloud para tu negocio.",
+            "Custom Odoo, software development, automation, integrations and cloud services for your business.",
+            "Odoo, desarrollo de software, automatización, integraciones, cloud",
+            "Odoo, software development, automation, integrations, cloud",
+        ),
+        "pdev_website.portfolio_index": (
+            "Casos de éxito de software y automatización | Pachedev",
+            "Software & Automation Case Studies | Pachedev",
+            "Casos de éxito de Odoo, desarrollo de software, automatización e integraciones tecnológicas de Pachedev.",
+            "Case studies in Odoo, software development, automation and technology integrations by Pachedev.",
+            "casos de éxito, Odoo, desarrollo de software, automatización",
+            "case studies, Odoo, software development, automation",
+        ),
+        "pdev_website.contact_page": (
+            "Contacto | Proyecto de software u Odoo | Pachedev",
+            "Contact | Odoo & Software Project | Pachedev",
+            "Cuéntame sobre tu proyecto y conversemos sobre la solución tecnológica que necesita tu negocio.",
+            "Tell me about your project and let’s discuss the technology solution your business needs.",
+            "contacto, proyecto de software, Odoo, automatización",
+            "contact, software project, Odoo, automation",
+        ),
+    }
+    for xmlid, metadata in controller_pages.items():
+        view = env.ref(xmlid, raise_if_not_found=False)
+        if not view:
+            continue
+        view.update_field_translations(
+            "website_meta_title", {"es_MX": metadata[0], "en_US": metadata[1]}
+        )
+        view.update_field_translations(
+            "website_meta_description", {"es_MX": metadata[2], "en_US": metadata[3]}
+        )
+        view.update_field_translations(
+            "website_meta_keywords", {"es_MX": metadata[4], "en_US": metadata[5]}
+        )
+        view.website_meta_og_img = "/pdev_website/static/src/img/home_hero.webp"
+    _logger.info("Pachedev: metadatos SEO de controladores configurados.")
 
 
 def _seo_description(value, fallback):

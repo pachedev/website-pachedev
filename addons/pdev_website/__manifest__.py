@@ -2,7 +2,7 @@
 {
     "name": "Pachedev - Website",
     "category": "Website/Website",
-    "version": "20.0.1.0.5",
+    "version": "20.0.1.0.6",
     "author": "Pachedev",
     "maintainer": "Pachedev",
     "company": "Pachedev",
