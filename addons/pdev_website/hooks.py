@@ -465,6 +465,7 @@ def load_content_translations(env):
     # las plantillas traen saltos de línea/sangría, así que el término extraído
     # no coincide literalmente con la clave de una sola línea.
     norm_map = {" ".join(k.split()): v for k, v in PAGES.items()}
+    translated_values = {" ".join(value.split()) for value in PAGES.values()}
 
     def _apply_terms(record, field):
         """Campos model_terms (arch_db).
@@ -482,6 +483,13 @@ def load_content_translations(env):
         es_map, en_map = {}, {}
         for term in {item["source"] for item in terms}:
             norm = " ".join(term.split())
+            # Tras una ejecución previa, Odoo conserva el valor en inglés
+            # como fuente técnica. No debe volver a pasar por la sustitución
+            # parcial: por ejemplo, "Rol" dentro de "Role" produciría
+            # erróneamente "Rolee".
+            plain_norm = " ".join(re.sub(r"<[^>]+>", " ", term).split())
+            if plain_norm in translated_values:
+                continue
             if norm in norm_map:
                 es_map[term] = term
                 en_map[term] = norm_map[norm]
