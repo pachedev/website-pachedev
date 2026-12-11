@@ -57,9 +57,12 @@
         <field name="name">SEvAC — Sistema de Evaluaciones de la Armonización Contable</field>
         <field name="subtitle">Plataforma web para la evaluación y seguimiento del cumplimiento de la armonización contable en los entes públicos de México.</field>
         <field name="sequence">10</field>
-        <field name="show_on_home" eval="True"/>
+        <!-- Inactivo en la copia local de producción v19: se conserva como
+             referencia interna, pero no migra como contenido público. -->
+        <field name="active" eval="False"/>
+        <field name="show_on_home" eval="False"/>
         <field name="category_id" ref="category_web"/>
-        <field name="is_published" eval="True"/>
+        <field name="is_published" eval="False"/>
         <field name="client">Consejo Nacional de Armonización Contable (CONAC)</field>
         <field name="industry">Sector Público</field>
         <field name="role">Desarrollador Full-Stack</field>
@@ -113,9 +116,12 @@ Integración de canales de mensajería con sistemas internos.</field>
         <field name="name">Norma, tu abogada</field>
         <field name="subtitle">Asistente digital creado por IMCO que brinda asesoría legal anónima vía SMS.</field>
         <field name="sequence">30</field>
-        <field name="show_on_home" eval="True"/>
+        <!-- Inactivo en la copia local de producción v19: se conserva como
+             referencia interna, pero no migra como contenido público. -->
+        <field name="active" eval="False"/>
+        <field name="show_on_home" eval="False"/>
         <field name="category_id" ref="category_chatbots"/>
-        <field name="is_published" eval="True"/>
+        <field name="is_published" eval="False"/>
         <field name="client">IMCO</field>
         <field name="industry">Organizaciones civiles</field>
         <field name="role">Desarrollador Backend</field>
