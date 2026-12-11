@@ -14,13 +14,15 @@ WELCOME_POST = {
         "reales sobre desarrollo de software, arquitectura, cloud, Odoo e inteligencia "
         "artificial."
     ),
-    "meta_title": "Bienvenido a Pachedev | Gerardo Pacheco",
+    "meta_title": "Bienvenido a Pachedev: software, Odoo y automatización",
     "meta_description": (
-        "Conoce la historia detrás de Pachedev, el blog donde Gerardo Pacheco comparte "
-        "experiencias reales sobre desarrollo de software, arquitectura, cloud, Odoo e "
-        "inteligencia artificial."
+        "Conoce por qué nace Pachedev: experiencias reales sobre desarrollo de software, "
+        "arquitectura, Odoo, automatización, cloud e inteligencia artificial."
     ),
-    "meta_keywords": "Pachedev, Gerardo Pacheco, Software Engineer México",
+    "meta_keywords": (
+        "Pachedev, Gerardo Pacheco, desarrollo de software, Odoo, automatización, "
+        "arquitectura de software"
+    ),
     # Excepción explícita a la migración sin datos: se preservan del artículo
     # público v19 su fecha de publicación y sus visualizaciones acumuladas.
     "published_date": "2026-07-24 20:15:39",
@@ -53,11 +55,14 @@ WELCOME_POST = {
         "experiences about software development, architecture, cloud, Odoo and "
         "artificial intelligence."
     ),
-    "meta_title_en": "Welcome to Pachedev | Gerardo Pacheco",
+    "meta_title_en": "Welcome to Pachedev: software, Odoo & automation",
     "meta_description_en": (
-        "Discover the story behind Pachedev, the blog where Gerardo Pacheco "
-        "shares real experiences about software development, architecture, cloud, "
-        "Odoo and artificial intelligence."
+        "Discover why Pachedev exists: practical insight into software development, "
+        "architecture, Odoo, automation, cloud and artificial intelligence."
+    ),
+    "meta_keywords_en": (
+        "Pachedev, Gerardo Pacheco, software development, Odoo, automation, "
+        "software architecture"
     ),
 }
 
@@ -111,6 +116,7 @@ def load_blog_posts(env):
     setup_blog(env)
     load_welcome_post(env)
     translate_welcome_post(env)
+    translate_blog_tags(env)
     translate_blog_view_terms(env)
 
 
@@ -285,6 +291,7 @@ def translate_welcome_post(env):
         "teaser_manual": WELCOME_POST["teaser_en"],
         "website_meta_title": WELCOME_POST["meta_title_en"],
         "website_meta_description": WELCOME_POST["meta_description_en"],
+        "website_meta_keywords": WELCOME_POST["meta_keywords_en"],
     }
     for field, en_value in simple_fields.items():
         es_value = post.with_context(lang="es_MX")[field]
@@ -310,10 +317,31 @@ def translate_welcome_post(env):
     es_map = {t: t for t in es_terms}
     en_map = {es: en for es, en in zip(es_terms, en_terms)}
     post.update_field_translations("content", {"es_MX": es_map, "en_US": en_map})
-    # Odoo conserva algunos nodos inline (por ejemplo, texto seguido de un
-    # icono <i>) fuera del mapa de términos. Escribir la fuente EN completa
-    # en su contexto asegura que esos nodos también queden traducidos.
-    post.with_context(lang="en_US").write({"content": en_html})
+
+    # `xml_translate` normaliza <i/> distinto de la vista almacenada por
+    # Odoo (<i></i>). Se corrige el único texto inline del CTA usando el
+    # término exacto que reconoce el campo HTML, sin sobrescribir el snippet.
+    stored_terms, _context = post.get_field_translations(
+        "content", langs=["es_MX", "en_US"]
+    )
+    cta_source = next(
+        (
+            term["source"]
+            for term in stored_terms
+            if "Hablemos" in term.get("source", "")
+            and "fa-arrow-right" in term.get("source", "")
+        ),
+        None,
+    )
+    if cta_source:
+        post.update_field_translations(
+            "content",
+            {
+                "es_MX": {cta_source: cta_source},
+                "en_US": {cta_source: cta_source.replace("Hablemos", "Let's talk")},
+            },
+            source_lang="en_US",
+        )
     _logger.info("Pachedev blog: traducción EN del artículo cargada.")
 
 
@@ -332,7 +360,86 @@ BLOG_VIEW_TERMS = {
     },
     "pdev_blog.pdev_blog_post_info": {"min de lectura": "min read"},
     "pdev_blog.pdev_blog_toc": {"En esta página": "On this page"},
+    "pdev_blog.s_pdev_blog_callout": {
+        "Nota": "Note",
+        "Texto de la nota: un matiz, una advertencia o un dato que complementa el párrafo anterior sin interrumpir la lectura.": (
+            "Note text: a nuance, a warning or information that complements the previous "
+            "paragraph without interrupting the reading."
+        ),
+    },
+    "pdev_blog.s_pdev_blog_cta": {
+        "¿Tienes un proyecto en mente?": "Do you have a project in mind?",
+        "Cuéntame qué necesitas y vemos cómo resolverlo.": (
+            "Tell me what you need and let's see how we can solve it."
+        ),
+        "Hablemos": "Let's talk",
+    },
+    "pdev_blog.s_pdev_blog_faq": {
+        "Primera pregunta frecuente": "First frequently asked question",
+        "Segunda pregunta frecuente": "Second frequently asked question",
+        "Tercera pregunta frecuente": "Third frequently asked question",
+        "Respuesta breve y directa, de dos o tres líneas.": (
+            "A brief and straightforward answer, in two or three lines."
+        ),
+    },
+    "pdev_blog.s_pdev_blog_key_points": {
+        "Puntos clave": "Key points",
+        "Primera idea que el lector debe llevarse.": (
+            "First idea the reader should take away."
+        ),
+        "Segunda idea, redactada en una sola línea.": (
+            "Second idea, written in a single line."
+        ),
+        "Tercera idea: el porqué detrás de la decisión.": (
+            "Third idea: the reasoning behind the decision."
+        ),
+    },
+    "pdev_blog.s_pdev_blog_steps": {
+        "Primer paso": "First step",
+        "Segundo paso": "Second step",
+        "Tercer paso": "Third step",
+        "Cuarto paso": "Fourth step",
+        "Una línea que explica qué ocurre en esta etapa.": (
+            "One line explaining what happens at this stage."
+        ),
+    },
+    "pdev_blog.s_pdev_blog_toc": {
+        "Tabla de contenidos": "Table of contents",
+        "Introducción": "Introduction",
+        "Primera sección": "First section",
+        "Segunda sección": "Second section",
+        "Conclusión": "Conclusion",
+    },
+    "pdev_blog.s_pdev_blog_topic_cards": {
+        "Primer grupo": "First group",
+        "Segundo grupo": "Second group",
+        "Primer elemento": "First item",
+        "Segundo elemento": "Second item",
+        "Tercer elemento": "Third item",
+    },
 }
+
+
+BLOG_TAGS_EN = {
+    "Pachedev": "Pachedev",
+    "Desarrollo de Software": "Software Development",
+    "Arquitectura de Software": "Software Architecture",
+    "Odoo": "Odoo",
+    "Cloud": "Cloud",
+    "Inteligencia Artificial": "Artificial Intelligence",
+}
+
+
+def translate_blog_tags(env):
+    """Fija los nombres EN de las etiquetas editoriales de Pachedev."""
+    Tag = env["blog.tag"].with_context(active_test=False)
+    for es_name, en_name in BLOG_TAGS_EN.items():
+        tag = Tag.with_context(lang="es_MX").search([("name", "=", es_name)], limit=1)
+        if tag:
+            tag.update_field_translations(
+                "name", {"es_MX": es_name, "en_US": en_name}
+            )
+    _logger.info("Pachedev blog: etiquetas EN cargadas.")
 
 
 def translate_blog_view_terms(env):
@@ -357,6 +464,13 @@ def translate_blog_view_terms(env):
                 for es, en in term_map.items():
                     if es in en_term:
                         en_term = en_term.replace(es, en)
+                    # Las frases de los snippets pueden conservar saltos e
+                    # indentación del XML. Se comparan normalizadas, pero se
+                    # retiene la sangría exterior del término almacenado.
+                    elif " ".join(es.split()) in " ".join(en_term.split()):
+                        leading = en_term[: len(en_term) - len(en_term.lstrip())]
+                        trailing = en_term[len(en_term.rstrip()) :]
+                        en_term = f"{leading}{en}{trailing}"
                 if en_term != term:
                     es_map[term] = term
                     en_map[term] = en_term

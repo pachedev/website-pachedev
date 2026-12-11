@@ -225,8 +225,14 @@ def setup_seo_metadata(env):
         "pdev_website.page_terminos": (
             "Términos y condiciones | Pachedev",
             "Terms & Conditions | Pachedev",
-            "Términos y condiciones para el uso del sitio web y los contenidos de Pachedev.",
-            "Terms and conditions for using the Pachedev website and its content.",
+            (
+                "Términos y condiciones que regulan el uso del sitio web, contenidos "
+                "profesionales y propiedad intelectual de Pachedev."
+            ),
+            (
+                "Terms and conditions governing use of the Pachedev website, its "
+                "professional content and intellectual property."
+            ),
         ),
         "pdev_website.page_cookies": (
             "Política de cookies | Pachedev",
@@ -302,8 +308,18 @@ def setup_seo_metadata(env):
         for record in env[model].search([]):
             name_es = record.with_context(lang="es_MX").name
             name_en = record.with_context(lang="en_US").name
-            summary_es = record.with_context(lang="es_MX").summary if model == "pdev.service" else record.with_context(lang="es_MX").subtitle
-            summary_en = record.with_context(lang="en_US").summary if model == "pdev.service" else record.with_context(lang="en_US").subtitle
+            if model == "pdev.service":
+                # La descripción explica el servicio y aprovecha mejor el
+                # fragmento de resultados que el resumen corto de la tarjeta.
+                description_es = record.with_context(lang="es_MX").description
+                description_en = record.with_context(lang="en_US").description
+                fallback_es = record.with_context(lang="es_MX").summary
+                fallback_en = record.with_context(lang="en_US").summary
+            else:
+                description_es = record.with_context(lang="es_MX").subtitle
+                description_en = record.with_context(lang="en_US").subtitle
+                fallback_es = name_es
+                fallback_en = name_en
             record.update_field_translations(
                 "website_meta_title",
                 {
@@ -313,7 +329,10 @@ def setup_seo_metadata(env):
             )
             record.update_field_translations(
                 "website_meta_description",
-                {"es_MX": summary_es or name_es, "en_US": summary_en or name_en},
+                {
+                    "es_MX": description_es or fallback_es or name_es,
+                    "en_US": description_en or fallback_en or name_en,
+                },
             )
     _logger.info("Pachedev: metadatos SEO del contenido inicial configurados.")
 
