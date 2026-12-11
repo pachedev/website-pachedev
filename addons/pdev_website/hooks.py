@@ -224,6 +224,7 @@ def apply_pachedev_theme_values(env):
     load_content_translations(env)
     load_record_translations(env)
     setup_seo_metadata(env)
+    disable_obsolete_seo_overrides(env)
     clear_sitemap_cache(env)
 
 
@@ -412,6 +413,14 @@ def clear_sitemap_cache(env):
         )
         attachments.unlink()
     _logger.info("Pachedev: caché de sitemap invalidada.")
+
+
+def disable_obsolete_seo_overrides(env):
+    """Retira una herencia QWeb transitoria sustituida por el controlador."""
+    view = env.ref("pdev_website.robots_https_sitemap", raise_if_not_found=False)
+    if view and view.active:
+        view.write({"active": False})
+        _logger.info("Pachedev: override obsoleto de robots.txt desactivado.")
 
 
 def load_record_translations(env):

@@ -54,11 +54,4 @@
         </xpath>
     </template>
 
-    <!-- robots.txt también debe anunciar el mismo origen HTTPS. El proxy
-         termina TLS antes de Odoo y `url_root` puede conservar HTTP. -->
-    <template id="robots_https_sitemap" inherit_id="website.robots" name="Pachedev robots HTTPS sitemap">
-        <xpath expr="//t[@t-out='url_root']" position="replace">
-            <t t-out="website.get_base_url().rstrip('/') + '/'"/>
-        </xpath>
-    </template>
 </odoo>
