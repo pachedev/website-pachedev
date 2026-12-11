@@ -24,6 +24,17 @@
         <xpath expr="//t[@t-call='portal.placeholder_user_sign_in']" position="replace"/>
     </template>
 
+    <!-- Odoo solo considera activo un enlace cuando la URL es exactamente la
+         misma. Los detalles de servicios, proyectos y entradas del blog deben
+         conservar seleccionada su sección principal para orientar al visitante. -->
+    <template id="navbar_active_section_pachedev" inherit_id="website.submenu"
+              name="Pachedev Active Navbar Section">
+        <xpath expr="//li[not(@t-elif)]/a[@role='menuitem']" position="attributes">
+            <attribute name="t-attf-class">#{link_class or ''} #{(submenu._is_active() or (submenu._clean_url() != '/' and request.httprequest.path.startswith(submenu._clean_url().rstrip('/') + '/'))) and 'active'}</attribute>
+            <attribute name="t-att-aria-current">(submenu._is_active() or (submenu._clean_url() != '/' and request.httprequest.path.startswith(submenu._clean_url().rstrip('/') + '/'))) and 'page' or None</attribute>
+        </xpath>
+    </template>
+
     <!-- El logo por defecto de Odoo es un placeholder de configuración. La
          marca del sitio se mantiene como HTML/CSS para que sea nítida, no
          dependa de una imagen binaria de la BD y se conserve en el header
