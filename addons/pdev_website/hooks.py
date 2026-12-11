@@ -414,7 +414,9 @@ def setup_seo_metadata(env):
         )
 
     for model in ("pdev.service", "pdev.portfolio.project"):
-        for record in env[model].search([]):
+        # Los registros inactivos siguen siendo contenido administrable: se
+        # prepara su SEO para cuando se reactiven, sin publicarlos ni indexarlos.
+        for record in env[model].with_context(active_test=False).search([]):
             name_es = record.with_context(lang="es_MX").name
             name_en = record.with_context(lang="en_US").name
             if model == "pdev.service":
