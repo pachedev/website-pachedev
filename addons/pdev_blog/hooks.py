@@ -135,13 +135,14 @@ BLOG_POST_OPTIONS = {
     "website_blog.opt_blog_post_share_links_display": False,
     "website_blog.opt_blog_post_tags_display": False,
     "website_blog.opt_blog_post_large_container": True,
-    # El banner y la miniatura de Odoo usan una portada de muestra cuando el
-    # artículo no tiene imagen. El diseño Pachedev ya aporta su propia
-    # cabecera; evitamos bloques azules vacíos y contenido duplicado.
+    # El detalle usa su propia cabecera y no debe duplicar la portada nativa.
+    # En cambio, el listado sí debe mostrar la imagen de cada artículo para
+    # conservar las tarjetas editoriales y reflejar las portadas elegidas en
+    # el editor de Website.
     "website_blog.opt_blog_cover_post": False,
     "website_blog.opt_blog_cover_post_fullwidth_design": False,
     "website_blog.opt_blog_promoted_post": False,
-    "website_blog.opt_posts_loop_show_cover": False,
+    "website_blog.opt_posts_loop_show_cover": True,
 }
 
 
